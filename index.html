@@ -1188,6 +1188,24 @@
             display: inline;
             padding: 0
         }
+
+        /* contact form states (sending / success / error) – colours reused from the existing palette */
+        .note.ok {
+            color: #2EE6A6
+        }
+
+        .note.bad {
+            color: #ff8aa5
+        }
+
+        .btn[disabled] {
+            opacity: .7;
+            cursor: progress
+        }
+
+        #ts:not(:empty) {
+            margin-bottom: 16px
+        }
     </style>
 </head>
 
@@ -1290,7 +1308,10 @@
                     dopasowane do Twoich potrzeb.</p>
                 <div class="tabs"><span class="tab" id="t1" aria-selected="true">Napisz wiadomość</span></div>
 
-                <form class="form glass" id="p1" aria-labelledby="t1" novalidate>
+                <!-- FORMSPREE: form endpoint is set in action="" below (destination e-mail is configured in the Formspree dashboard).
+                     TURNSTILE (optional): put your Cloudflare Turnstile *site* key in data-turnstile-sitekey="" – leave empty to disable. -->
+                <form class="form glass" id="p1" aria-labelledby="t1" novalidate action="https://formspree.io/f/mdegrwew"
+                    method="POST" data-turnstile-sitekey="">
                     <div class="row">
                         <div class="f"><label for="n">Imię i nazwisko</label><input id="n" name="n" autocomplete="name"
                                 required>
@@ -1313,11 +1334,13 @@
                     <div class="f"><label for="m">Opis projektu</label><textarea id="m" name="m" required></textarea>
                         <div class="err"></div>
                     </div>
-                    <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div id="ts"></div>
                     <button class="btn pri" type="submit">Wyślij wiadomość</button>
-                    <div class="note" id="st" role="status" aria-live="polite">Po kliknięciu otworzy się Twój program
-                        pocztowy z gotową wiadomością. Wysyłka przez serwer wymaga podłączenia backendu (patrz uwaga
-                        poniżej).</div>
+                    <div class="note" id="st" role="status" aria-live="polite">Wiadomość trafi bezpośrednio do mnie – nie
+                        musisz otwierać programu pocztowego. Szczegóły przetwarzania danych znajdziesz w <a
+                            href="polityka-prywatnosci.html#formularz" style="color:inherit;text-decoration:underline">Polityce
+                            prywatności</a>.</div>
                 </form>
 
                 <p class="alt">Wolisz bezpośrednio? E-mail: <a href="mailto:webbly@example.com">webbly@example.com</a> ·
@@ -1389,16 +1412,62 @@
             addEventListener('pointermove', e => { const c = $('#cur'); c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px'; const a = $('#art'); a.style.transform = `translate(${(e.clientX / innerWidth - .5) * -18}px,${(e.clientY / innerHeight - .5) * -18}px)` }, { passive: true });
             document.querySelectorAll('.btn.pri').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .12}px,${(e.clientY - r.top - r.height / 2) * .2}px)` }); b.addEventListener('pointerleave', () => b.style.transform = '') })
         }
-        // forms: client validation; delivery via mailto (no fake success)
+        // forms: client validation + delivery via Formspree (fetch, no mail app). Success is shown ONLY after a 2xx response.
         const MAIL = 'webbly@example.com';
-        $('#p1').addEventListener('submit', e => {
-            e.preventDefault(); const f = e.target; if (f.web.value) return; let ok = true;
-            const chk = (el, msg, test) => { const er = el.parentNode.querySelector('.err'); const bad = !test(el.value.trim()); el.setAttribute('aria-invalid', bad); er.textContent = bad ? msg : ''; if (bad) ok = false };
-            chk(f.n, 'Podaj imię i nazwisko.', v => v.length > 1); chk(f.e, 'Podaj poprawny adres e-mail.', v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)); chk(f.s, 'Podaj temat wiadomości.', v => v.length > 2); chk(f.m, 'Opisz krótko swój projekt (min. 10 znaków).', v => v.length >= 10); chk(f.tel, 'Numer telefonu wygląda nieprawidłowo.', v => !v || /^[+\d\s()-]{7,}$/.test(v));
-            if (!ok) { $('#st').textContent = 'Popraw zaznaczone pola.'; return }
-            $('#st').textContent = 'Otwieram program pocztowy – wiadomość zostanie wysłana dopiero po jej zatwierdzeniu u Ciebie.';
-            location.href = `mailto:${MAIL}?subject=${encodeURIComponent(f.s.value)}&body=${encodeURIComponent(f.m.value + '\n\n' + f.n.value + '\n' + f.e.value + '\n' + f.tel.value)}`
-        });
+        (() => {
+            const f = $('#p1'), st = $('#st'), btn = f.querySelector('button[type=submit]'), label = btn.textContent;
+            const FIELDS = { name: f.n, email: f.e, phone: f.tel, subject: f.s, message: f.m }; // Formspree field → input
+            const configured = () => /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(f.action) && !/YOUR_FORM_ID/.test(f.action);
+            const say = (msg, kind) => { st.textContent = msg; st.classList.toggle('ok', kind === 'ok'); st.classList.toggle('bad', kind === 'bad') };
+            const fail = msg => say(msg + ` Spróbuj ponownie za chwilę lub napisz bezpośrednio na ${MAIL}.`, 'bad');
+            const setErr = (el, msg) => { el.setAttribute('aria-invalid', !!msg); el.parentNode.querySelector('.err').textContent = msg || '' };
+            let busy = false;
+
+            // optional Cloudflare Turnstile – loaded lazily on first interaction, only when a site key is set
+            const tsKey = (f.dataset.turnstileSitekey || '').trim(); let tsId = null, tsLoading = null;
+            const loadTs = () => {
+                if (!tsKey || tsLoading) return tsLoading; tsLoading = new Promise((res, rej) => {
+                    window.onTsLoad = () => { try { tsId = turnstile.render('#ts', { sitekey: tsKey, theme: 'dark', appearance: 'interaction-only', language: 'pl' }); res() } catch (er) { rej(er) } };
+                    const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTsLoad'; s.async = true; s.onerror = rej; document.head.appendChild(s)
+                }); tsLoading.catch(() => { tsLoading = null }); return tsLoading
+            };
+            if (tsKey) f.addEventListener('focusin', loadTs, { once: true });
+
+            f.addEventListener('submit', async e => {
+                e.preventDefault(); if (busy) return; if (f._gotcha.value) return; let ok = true;
+                const chk = (el, msg, test) => { const bad = !test(el.value.trim()); setErr(el, bad ? msg : ''); if (bad) ok = false };
+                chk(f.n, 'Podaj imię i nazwisko.', v => v.length > 1); chk(f.e, 'Podaj poprawny adres e-mail.', v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)); chk(f.s, 'Podaj temat wiadomości.', v => v.length > 2); chk(f.m, 'Opisz krótko swój projekt (min. 10 znaków).', v => v.length >= 10); chk(f.tel, 'Numer telefonu wygląda nieprawidłowo.', v => !v || /^[+\d\s()-]{7,}$/.test(v));
+                if (!ok) { say('Popraw zaznaczone pola.', 'bad'); (f.querySelector('[aria-invalid=true]') || f.n).focus(); return }
+                if (!configured()) { console.warn('[form] Formspree endpoint not configured – replace YOUR_FORM_ID in the form action.'); fail('Formularz nie jest jeszcze skonfigurowany – wiadomość nie została wysłana.'); return }
+
+                const data = { name: f.n.value.trim(), email: f.e.value.trim(), phone: f.tel.value.trim(), subject: f.s.value.trim(), message: f.m.value.trim(), _subject: 'Webbly – nowe zapytanie: ' + f.s.value.trim() };
+                busy = true; btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Wysyłanie…'; f.setAttribute('aria-busy', 'true'); say('Wysyłam wiadomość…');
+                const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 20000);
+                try {
+                    if (tsKey) {
+                        try { await loadTs() } catch (er) { throw { msg: 'Nie udało się załadować zabezpieczenia antyspamowego.' } }
+                        let token = turnstile.getResponse(tsId);
+                        for (let i = 0; !token && i < 40; i++) { await new Promise(r => setTimeout(r, 250)); token = turnstile.getResponse(tsId) } // wait up to 10 s
+                        if (!token) throw { msg: 'Weryfikacja antyspamowa nie została ukończona.' };
+                        data['cf-turnstile-response'] = token
+                    }
+                    const res = await fetch(f.action, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: ctrl.signal });
+                    let body = null; try { body = await res.json() } catch (er) { /* non-JSON body */ }
+                    if (res.ok) { f.reset(); Object.values(FIELDS).forEach(el => setErr(el, '')); say('Dziękuję! Wiadomość została wysłana. Odpowiem najszybciej, jak to możliwe.', 'ok'); return }
+                    // Formspree validation errors: { errors: [{ field, message, code }] }
+                    const errs = (body && Array.isArray(body.errors)) ? body.errors : [];
+                    const PL = { TYPE_EMAIL: 'Podaj poprawny adres e-mail.', REQUIRED_FIELD_MISSING: 'To pole jest wymagane.', REQUIRED_FIELD_EMPTY: 'To pole jest wymagane.' };
+                    let mapped = false; errs.forEach(x => { const el = FIELDS[x.field]; if (el) { setErr(el, PL[x.code] || x.message || 'Nieprawidłowa wartość.'); mapped = true } });
+                    if (mapped) { say('Popraw zaznaczone pola.', 'bad'); return }
+                    throw { msg: res.status === 429 ? 'Wysłano zbyt wiele wiadomości.' : 'Nie udało się wysłać wiadomości (błąd ' + res.status + ').' }
+                } catch (er) {
+                    fail(er && er.msg ? er.msg : er && er.name === 'AbortError' ? 'Serwer nie odpowiada.' : 'Nie udało się wysłać wiadomości – sprawdź połączenie z internetem.')
+                } finally {
+                    clearTimeout(timer); busy = false; btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = label; f.removeAttribute('aria-busy');
+                    if (tsKey && tsId !== null && window.turnstile) try { turnstile.reset(tsId) } catch (er) { }
+                }
+            });
+        })();
         new IntersectionObserver((es, o) => es.forEach(x => { if (x.isIntersecting) x.target.classList.add('in') }), { threshold: .4 }).observe($('#steps'));
         // portfolio modal
         (() => {

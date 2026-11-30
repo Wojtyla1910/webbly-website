@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Nie znaleziono strony – Webbly</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#040612">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <style>
+        :root {
+            --bg: #040612;
+            --t1: #F5F7FF;
+            --t2: #A5B0C8;
+            --cy: #69E6FF;
+            --g: linear-gradient(110deg, #00A8FF, #703BFF 60%, #A855F7);
+            --bd: rgba(130, 150, 255, .18);
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: radial-gradient(ellipse at 70% 30%, #0B1026, #040612 70%);
+            color: var(--t1);
+            font: 400 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+            text-align: center
+        }
+
+        img {
+            display: block;
+            height: 58px;
+            width: auto;
+            margin: 0 auto 28px
+        }
+
+        .code {
+            font-size: clamp(64px, 14vw, 120px);
+            font-weight: 700;
+            line-height: 1;
+            background: var(--g);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        h1 {
+            margin: 14px 0 10px;
+            font-size: clamp(26px, 5vw, 38px);
+            line-height: 1.15;
+            letter-spacing: -.02em
+        }
+
+        p {
+            margin: 0 auto 30px;
+            max-width: 46ch;
+            color: var(--t2)
+        }
+
+        a.btn {
+            display: inline-flex;
+            align-items: center;
+            min-height: 48px;
+            padding: 14px 26px;
+            border-radius: 999px;
+            background: var(--g);
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 10px 30px -8px rgba(112, 59, 255, .6)
+        }
+
+        a.btn:focus-visible {
+            outline: 2px solid var(--cy);
+            outline-offset: 3px
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <picture><source srcset="/img/kigi-640.webp" type="image/webp"><img src="/kigi.png" alt="Webbly" width="1520" height="434"></picture>
+        <div class="code" aria-hidden="true">404</div>
+        <h1>Nie znaleziono strony</h1>
+        <p>Strona, której szukasz, nie istnieje lub została przeniesiona. Przejdź na stronę główną, aby zobaczyć ofertę i realizacje.</p>
+        <a class="btn" href="/">Wróć na stronę główną</a>
+    </main>
+</body>
+
+</html>

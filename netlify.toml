@@ -9,3 +9,14 @@
   to = "/"
   status = 301
   force = true
+
+# Images: cache for 7 days (file names change when images are replaced, e.g. *-desktop.webp)
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TEMPORARY address – replace with the final domain after connecting it
+Sitemap: https://webblypl.netlify.app/sitemap.xml

@@ -4,11 +4,30 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <link rel="icon" type="image/png" href="favicon1.png">
-    <title>Webbly – nowoczesne strony internetowe</title>
-    <meta name="description" content="Webbly – projektuję nowoczesne strony internetowe, które wyróżniają Twoją markę.">
-    <meta property="og:title" content="Webbly – nowoczesne strony internetowe">
+    <!-- SITE ADDRESS: https://webblypl.netlify.app/ is the TEMPORARY Netlify address. After connecting your final domain, replace it in:
+         canonical, og:url, og:image and JSON-LD below, the same tags in polityka-prywatnosci.html, robots.txt and sitemap.xml. -->
+    <title>Tworzenie stron internetowych dla firm | Webbly</title>
+    <meta name="description" content="Projektuję i tworzę nowoczesne, responsywne strony internetowe dla firm: strony firmowe, landing page, redesign oraz strony dla gastronomii.">
+    <link rel="canonical" href="https://webblypl.netlify.app/">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#040612">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Webbly">
     <meta property="og:locale" content="pl_PL">
+    <meta property="og:title" content="Tworzenie stron internetowych dla firm | Webbly">
+    <meta property="og:description" content="Projektuję i tworzę nowoczesne, responsywne strony internetowe dla firm: strony firmowe, landing page, redesign oraz strony dla gastronomii.">
+    <meta property="og:url" content="https://webblypl.netlify.app/">
+    <meta property="og:image" content="https://webblypl.netlify.app/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Webbly – nowoczesne strony internetowe dla firm">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://webblypl.netlify.app/#organization","name":"Webbly","url":"https://webblypl.netlify.app/","logo":{"@type":"ImageObject","url":"https://webblypl.netlify.app/img/favicon-192.png","width":192,"height":192},"description":"Projektowanie i tworzenie nowoczesnych stron internetowych dla firm.","telephone":"+48505845107","contactPoint":{"@type":"ContactPoint","telephone":"+48505845107","contactType":"customer service","availableLanguage":"Polish"},"areaServed":{"@type":"Country","name":"Polska"},"knowsAbout":["Tworzenie stron internetowych","Projektowanie stron internetowych","Landing page","Projektowanie UI/UX","Redesign stron internetowych"]},{"@type":"WebSite","@id":"https://webblypl.netlify.app/#website","url":"https://webblypl.netlify.app/","name":"Webbly","inLanguage":"pl-PL","publisher":{"@id":"https://webblypl.netlify.app/#organization"}},{"@type":"WebPage","@id":"https://webblypl.netlify.app/#webpage","url":"https://webblypl.netlify.app/","name":"Tworzenie stron internetowych dla firm | Webbly","description":"Projektuję i tworzę nowoczesne, responsywne strony internetowe dla firm: strony firmowe, landing page, redesign oraz strony dla gastronomii.","inLanguage":"pl-PL","isPartOf":{"@id":"https://webblypl.netlify.app/#website"},"about":{"@id":"https://webblypl.netlify.app/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://webblypl.netlify.app/img/og-image.jpg","width":1200,"height":630}}]}</script>
+    <script>document.documentElement.classList.add('js')</script>
     <link rel="stylesheet" href="consent/consent.css">
     <script src="consent/consent.js"></script>
     <script src="consent/consent-ui.js" defer></script>
@@ -488,47 +507,6 @@
         }
 
         /* portfolio */
-        .shot {
-            border-radius: 14px 14px 0 0;
-            overflow: hidden;
-            border: 1px solid var(--bd);
-            border-bottom: 0;
-            background: #0B1026
-        }
-
-        .bar {
-            display: flex;
-            gap: 6px;
-            padding: 10px 12px;
-            border-bottom: 1px solid var(--bd)
-        }
-
-        .bar i {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #2a3358
-        }
-
-        .scr {
-            aspect-ratio: 16/10;
-            display: grid;
-            place-items: center;
-            font-size: 13px;
-            color: var(--t3);
-            text-align: center;
-            padding: 14px
-        }
-
-        .pf {
-            padding: 0;
-            overflow: hidden
-        }
-
-        .pf .in {
-            padding: 24px 26px 28px
-        }
-
         .pf .cat {
             font-size: 13px;
             color: var(--cy);
@@ -548,18 +526,6 @@
             border-radius: 999px;
             border: 1px solid var(--bd);
             color: var(--t2)
-        }
-
-        .s1 {
-            background: linear-gradient(135deg, #1a1230, #3a1d6e)
-        }
-
-        .s2 {
-            background: linear-gradient(135deg, #08243f, #0a5c8a)
-        }
-
-        .s3 {
-            background: linear-gradient(135deg, #240a2e, #5b1d8a)
         }
 
         /* why */
@@ -653,7 +619,8 @@
             min-height: 48px
         }
 
-        .tab[aria-selected=true] {
+        .tab[aria-selected=true],
+        .tab.on {
             background: var(--g);
             color: #fff;
             border-color: transparent
@@ -762,7 +729,12 @@
             gap: 36px
         }
 
-        .fg h4 {
+        .fg h4,
+        .fg .fh {
+            font-size: 1em;
+            line-height: inherit;
+            letter-spacing: normal;
+            font-weight: 700;
             margin: 0 0 12px;
             color: var(--t1)
         }
@@ -941,28 +913,7 @@
             }
         }
 
-        /* portfolio modal + hover (default look unchanged) */
-        .pf {
-            cursor: pointer
-        }
-
-        .pf .scr {
-            transition: transform .5s cubic-bezier(.2, .8, .2, 1)
-        }
-
-        .pf .shot {
-            overflow: hidden
-        }
-
-        .pf:hover .scr {
-            transform: scale(1.03)
-        }
-
-        .pf:focus-visible {
-            outline: 2px solid var(--cy);
-            outline-offset: 4px
-        }
-
+        /* portfolio modal */
         .mo {
             position: fixed;
             inset: 0;
@@ -986,7 +937,7 @@
 
         .md {
             position: relative;
-            width: min(1100px, 100%, calc((100svh - 190px)*1.6 + 44px));
+            width: min(1100px, 100%, calc((100svh - 230px)*1.43 + 44px));
             max-height: 100%;
             overflow: auto;
             padding: 22px;
@@ -996,16 +947,6 @@
 
         .mo.open .md {
             transform: none
-        }
-
-        .md .shot {
-            border-bottom: 1px solid var(--bd);
-            border-radius: 14px
-        }
-
-        .md .scr {
-            aspect-ratio: 16/10;
-            font-size: clamp(14px, 2vw, 20px)
         }
 
         .md .meta {
@@ -1105,10 +1046,6 @@
                 padding: 14px
             }
 
-            .md .scr {
-                aspect-ratio: 16/10
-            }
-
             .tabs .tab {
                 flex: 1 1 100%
             }
@@ -1131,7 +1068,8 @@
                 transition: none !important
             }
 
-            .pf:hover .scr {
+            .pf .dev-phone {
+                opacity: 1;
                 transform: none
             }
         }
@@ -1162,18 +1100,433 @@
             overflow-x: clip
         }
 
-        /* portfolio screenshots (fill the existing 16:10 preview box, anchored to the top of the page) */
-        .scr.has-img {
+
+        /* ---------- portfolio: desktop monitor + smartphone mockups ---------- */
+        .pf-list {
+            display: grid;
+            gap: 28px;
+            margin-top: 48px
+        }
+
+        .pf {
             padding: 0;
             overflow: hidden
         }
 
-        .scr.has-img img {
+        .pf-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+            align-items: center
+        }
+
+        .pf-row:nth-child(even) {
+            grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr)
+        }
+
+        .pf-row:nth-child(even) .pf-stage {
+            order: 2
+        }
+
+        .pf .in {
+            padding: 34px 40px 34px 8px
+        }
+
+        .pf-row:nth-child(even) .in {
+            padding: 34px 8px 34px 40px
+        }
+
+        .pf .in h3 {
+            font-size: clamp(24px, 2.6vw, 32px)
+        }
+
+        .pf-desc {
+            color: var(--t2);
+            margin: 12px 0 0;
+            font-size: 16px
+        }
+
+        .pf-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap
+        }
+
+        .pf-stage {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 36px 30px 32px;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: zoom-in
+        }
+
+        .pf-stage:focus-visible {
+            outline: 2px solid var(--cy);
+            outline-offset: -8px;
+            border-radius: 20px
+        }
+
+        .dev,
+        .dev span {
+            display: block
+        }
+
+        .dev {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 11.2;
+            container-type: inline-size
+        }
+
+        .dev-monitor {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 84%;
+            transition: transform .7s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .dev-bezel {
+            padding: 1.8cqw 1.8cqw 2.6cqw;
+            border-radius: 1.6cqw;
+            background: linear-gradient(160deg, #1b2244, #090d20);
+            border: 1px solid rgba(130, 150, 255, .22);
+            box-shadow: 0 30px 60px -28px #000, 0 0 50px -24px rgba(112, 59, 255, .6), inset 0 1px 0 rgba(255, 255, 255, .08)
+        }
+
+        .dev-screen {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            border-radius: .7cqw;
+            overflow: hidden;
+            background: var(--bg3)
+        }
+
+        .dev-screen::after,
+        .dev-phone-screen::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, rgba(255, 255, 255, .08), transparent 38%);
+            pointer-events: none
+        }
+
+        .dev-screen img,
+        .dev-phone-screen img {
             display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: top center
+            object-position: top center;
+            transition: transform .9s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .dev-neck {
+            width: 15%;
+            margin: 0 auto;
+            padding-top: 6.5%;
+            background: linear-gradient(180deg, #151b38, #0b1026);
+            clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%)
+        }
+
+        .dev-base {
+            width: 34%;
+            height: 1cqw;
+            min-height: 5px;
+            margin: 0 auto;
+            border-radius: .8cqw .8cqw .4cqw .4cqw;
+            background: linear-gradient(180deg, #1d2449, #0b1026);
+            border: 1px solid rgba(130, 150, 255, .18);
+            box-shadow: 0 14px 24px -10px #000
+        }
+
+        .dev-phone {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 23%;
+            transition: transform 1s .2s cubic-bezier(.2, .8, .2, 1), opacity .8s .2s
+        }
+
+        .pf.rv .dev-phone {
+            opacity: 0;
+            transform: translate(14%, 6%)
+        }
+
+        .pf.rv.in .dev-phone {
+            opacity: 1;
+            transform: none
+        }
+
+        .dev-phone-body {
+            padding: .9cqw;
+            border-radius: 3.6cqw;
+            background: linear-gradient(160deg, #222a52, #080b1c);
+            border: 1px solid rgba(130, 150, 255, .3);
+            box-shadow: -18px 26px 50px -18px rgba(0, 0, 0, .85), 0 0 40px -18px rgba(0, 168, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .1);
+            animation: pf-float 7s ease-in-out infinite
+        }
+
+        .dev-phone-screen {
+            position: relative;
+            aspect-ratio: 390 / 844;
+            border-radius: 2.8cqw;
+            overflow: hidden;
+            background: #000
+        }
+
+        .dev-phone-screen::before {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            top: .9cqw;
+            left: 50%;
+            width: 30%;
+            height: 1.3cqw;
+            transform: translateX(-50%);
+            border-radius: 99px;
+            background: #05060d
+        }
+
+        @keyframes pf-float {
+            50% {
+                transform: translateY(-.8cqw)
+            }
+        }
+
+        .pf-stage:hover .dev-monitor,
+        .pf-stage:focus-visible .dev-monitor {
+            transform: translateY(-.6cqw)
+        }
+
+        .pf-stage:hover .dev-screen img {
+            transform: scale(1.03)
+        }
+
+        .pf-stage:hover .dev-phone,
+        .pf-stage:focus-visible .dev-phone {
+            transform: translate(-1.2cqw, -1.6cqw)
+        }
+
+        .md .dev {
+            margin: 6px 0 4px
+        }
+
+        @media(max-width:960px) {
+
+            .pf-row,
+            .pf-row:nth-child(even) {
+                grid-template-columns: 1fr
+            }
+
+            .pf-row:nth-child(even) .pf-stage {
+                order: 0
+            }
+
+            .pf .in,
+            .pf-row:nth-child(even) .in {
+                padding: 4px 30px 30px
+            }
+
+            .pf-stage {
+                padding: 30px 30px 18px
+            }
+        }
+
+        @media(max-width:640px) {
+            .pf-stage {
+                padding: 22px 16px 10px
+            }
+
+            .dev {
+                aspect-ratio: 16 / 12.4
+            }
+
+            .dev-monitor {
+                width: 80%
+            }
+
+            .dev-phone {
+                width: 28%
+            }
+
+            .pf .in,
+            .pf-row:nth-child(even) .in {
+                padding: 4px 20px 24px
+            }
+        }
+
+        @media(max-width:400px) {
+            .pf-stage {
+                padding: 20px 10px 8px
+            }
+
+            .dev-phone {
+                width: 30%
+            }
+        }
+
+        /* ---------- FAQ accordion ---------- */
+        .lead a {
+            color: var(--cy);
+            text-decoration: underline;
+            text-underline-offset: 3px
+        }
+
+        .faq {
+            display: grid;
+            gap: 12px;
+            margin-top: 40px;
+            max-width: 900px
+        }
+
+        .faq-item {
+            background: var(--glass);
+            border: 1px solid var(--bd);
+            border-radius: 18px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+            transition: border-color .3s, box-shadow .3s
+        }
+
+        .faq-item.open {
+            border-color: rgba(168, 85, 247, .5);
+            box-shadow: 0 24px 50px -30px rgba(112, 59, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .06)
+        }
+
+        .faq-h {
+            margin: 0;
+            font-size: inherit;
+            line-height: inherit;
+            letter-spacing: normal
+        }
+
+        .faq-q {
+            width: 100%;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 18px 22px 18px 24px;
+            border: 0;
+            border-radius: 18px;
+            background: none;
+            color: var(--t1);
+            font: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.4;
+            text-align: left;
+            cursor: pointer
+        }
+
+        .faq-ic {
+            position: relative;
+            flex: 0 0 auto;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--bd);
+            transition: transform .4s cubic-bezier(.2, .8, .2, 1), background .3s, border-color .3s
+        }
+
+        .faq-ic::before,
+        .faq-ic::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 12px;
+            height: 2px;
+            margin: -1px 0 0 -6px;
+            border-radius: 2px;
+            background: var(--cy);
+            transition: transform .4s cubic-bezier(.2, .8, .2, 1), background .3s
+        }
+
+        .faq-ic::after {
+            transform: rotate(90deg)
+        }
+
+        .faq-q:hover .faq-ic {
+            border-color: var(--cy)
+        }
+
+        .faq-item.open .faq-ic {
+            background: var(--g);
+            border-color: transparent;
+            transform: rotate(180deg)
+        }
+
+        .faq-item.open .faq-ic::before,
+        .faq-item.open .faq-ic::after {
+            background: #fff
+        }
+
+        .faq-item.open .faq-ic::after {
+            transform: rotate(0)
+        }
+
+        .faq-in p {
+            margin: 0;
+            padding: 0 24px 22px;
+            max-width: 75ch;
+            color: var(--t2);
+            font-size: 16px
+        }
+
+        .faq-in a {
+            color: var(--cy);
+            text-decoration: underline
+        }
+
+        /* collapsed only when JS runs (without JS every answer stays readable) */
+        .js .faq-a {
+            display: grid;
+            grid-template-rows: 0fr;
+            visibility: hidden;
+            transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1), visibility 0s .45s
+        }
+
+        .js .faq-item.open .faq-a {
+            grid-template-rows: 1fr;
+            visibility: visible;
+            transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .faq-in {
+            overflow: hidden;
+            min-height: 0
+        }
+
+        @media(max-width:640px) {
+            .faq-q {
+                font-size: 16px;
+                padding: 16px 16px 16px 18px
+            }
+
+            .faq-in p {
+                padding: 0 18px 18px
+            }
+        }
+
+        .logo picture {
+            display: contents
         }
 
         /* single contact option: the former tab is now a static label */
@@ -1213,7 +1566,7 @@
     <div class="prog" id="prog" aria-hidden="true"></div>
     <div id="cur" aria-hidden="true"></div>
     <nav aria-label="Nawigacja główna">
-        <a href="#start" class="logo" aria-label="Webbly – strona główna"><img src="kigi.png" alt="" width="1520" height="434" decoding="async" fetchpriority="high"></a>
+        <a href="#start" class="logo" aria-label="Webbly – strona główna"><picture><source srcset="img/kigi-640.webp" type="image/webp"><img src="kigi.png" alt="" width="1520" height="434" decoding="async" fetchpriority="high"></picture></a>
         <div class="links" id="links">
             <a href="#start">Start</a><a href="#o-mnie">O mnie</a><a href="#uslugi">Usługi</a><a
                 href="#realizacje">Realizacje</a><a href="#dlaczego">Dlaczego ja?</a><a href="#kontakt">Kontakt</a>
@@ -1230,8 +1583,8 @@
                     <div class="tag">STRATEGIA • DESIGN • TECHNOLOGIA</div>
                     <h1><span class="l"><i>Tworzę strony,</i></span><span class="l"><i><span class="grad">które
                                     wyróżniają</span></i></span><span class="l"><i>Twoją markę.</i></span></h1>
-                    <p class="lead">Projektuję nowoczesne strony internetowe, które łączą wyjątkowy wygląd, intuicyjną
-                        obsługę i technologię dopasowaną do potrzeb Twojego biznesu.</p>
+                    <p class="lead">Projektuję i tworzę nowoczesne strony internetowe dla firm – łączę wyjątkowy wygląd,
+                        intuicyjną obsługę i technologię dopasowaną do potrzeb Twojego biznesu.</p>
                     <div class="ctas"><a class="btn pri" href="#kontakt">Stwórzmy coś razem →</a><a class="btn"
                             href="#realizacje">Zobacz realizacje</a></div>
                     <div class="avail"><span class="dot"></span>Dostępny do nowych projektów</div>
@@ -1270,7 +1623,17 @@
             <div class="wrap">
                 <div class="eyebrow">Usługi</div>
                 <h2 class="rv">W czym mogę Ci pomóc?</h2>
-                <div class="grid3" id="svc"></div>
+                <p class="lead rv">Zajmuję się projektowaniem i tworzeniem stron internetowych dla firm – od jednostronicowych
+                    landing page po strony firmowe. Każdą stronę przygotowuję na zamówienie, z myślą o Twoich klientach
+                    i celach.</p>
+                <div class="grid3" id="svc">
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg></div><h3>Strony internetowe</h3><p>Profesjonalne strony dopasowane do charakteru i potrzeb Twojej firmy.</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z"/></svg></div><h3>Landing Page</h3><p>Nowoczesne strony nastawione na prezentację oferty i pozyskiwanie klientów.</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></div><h3>Projektowanie UI/UX</h3><p>Intuicyjne interfejsy, estetyka i wygoda użytkowania.</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7M21 4v5h-5"/></svg></div><h3>Redesign stron</h3><p>Odświeżenie wyglądu i funkcjonalności istniejących witryn.</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a3 3 0 006 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"/></svg></div><h3>Strony dla gastronomii</h3><p>Eleganckie strony dla restauracji, kawiarni i lokali usługowych.</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a9 9 0 100-.1M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Wsparcie cyfrowe</h3><p>Pomoc w rozwoju obecności firmy w internecie.</p></article>
+                </div>
             </div>
         </section>
 
@@ -1279,7 +1642,53 @@
                 <div class="eyebrow">Portfolio</div>
                 <h2 class="rv">Wybrane realizacje</h2>
                 <p class="lead rv">Projekty, w których design spotyka się z funkcjonalnością.</p>
-                <div class="grid3" id="pf"></div>
+                <div class="pf-list" id="pf">
+                    <article class="glass card pf pf-row rv" aria-labelledby="pf-t1">
+                        <button class="pf-stage" type="button" aria-haspopup="dialog" aria-label="Powiększ podgląd projektu Trattoria Angelino">
+                            <span class="dev">
+                                <span class="dev-monitor"><span class="dev-bezel"><span class="dev-screen"><img src="img/trattoria-angelino-desktop.webp" alt="Strona Trattoria Angelino – widok na komputerze" width="1280" height="800" loading="lazy" decoding="async"></span></span><span class="dev-neck"></span><span class="dev-base"></span></span>
+                                <span class="dev-phone"><span class="dev-phone-body"><span class="dev-phone-screen"><img src="img/trattoria-angelino-mobile.webp" alt="Strona Trattoria Angelino – widok na smartfonie" width="390" height="844" loading="lazy" decoding="async"></span></span></span>
+                            </span>
+                        </button>
+                        <div class="in">
+                            <div class="cat">Gastronomia / Strona restauracji</div>
+                            <h3 id="pf-t1">Trattoria Angelino</h3>
+                            <p class="pf-desc">Strona włoskiej restauracji z sekcją o lokalu, menu podzielonym na kategorie – z cenami i opisami dań – oraz możliwością rezerwacji stolika.</p>
+                            <div class="tech"><span>Technologie: HTML, CSS, JavaScript</span></div>
+                            <div class="pf-links"><a class="btn pri" href="https://tarattori-angelino.netlify.app/" target="_blank" rel="noopener">Zobacz stronę ↗<span class="sr"> (otwiera się w nowej karcie)</span></a><a class="btn" href="#kontakt">Zapytaj o podobny projekt</a></div>
+                        </div>
+                    </article>
+                    <article class="glass card pf pf-row rv" aria-labelledby="pf-t2">
+                        <button class="pf-stage" type="button" aria-haspopup="dialog" aria-label="Powiększ podgląd projektu Niezłe Ziółko Cafe">
+                            <span class="dev">
+                                <span class="dev-monitor"><span class="dev-bezel"><span class="dev-screen"><img src="img/niezle-ziolko-cafe-desktop.webp" alt="Strona Niezłe Ziółko Cafe – widok na komputerze" width="1280" height="800" loading="lazy" decoding="async"></span></span><span class="dev-neck"></span><span class="dev-base"></span></span>
+                                <span class="dev-phone"><span class="dev-phone-body"><span class="dev-phone-screen"><img src="img/niezle-ziolko-cafe-mobile.webp" alt="Strona Niezłe Ziółko Cafe – widok na smartfonie" width="390" height="844" loading="lazy" decoding="async"></span></span></span>
+                            </span>
+                        </button>
+                        <div class="in">
+                            <div class="cat">Gastronomia / Strona kawiarni</div>
+                            <h3 id="pf-t2">Niezłe Ziółko Cafe</h3>
+                            <p class="pf-desc">Strona kawiarni i bistro prezentująca najpopularniejsze pozycje z karty, historię lokalu i opinie gości.</p>
+                            <div class="tech"><span>Technologie: HTML, CSS, JavaScript</span></div>
+                            <div class="pf-links"><a class="btn pri" href="https://admirable-duckanoo-206e18.netlify.app/" target="_blank" rel="noopener">Zobacz stronę ↗<span class="sr"> (otwiera się w nowej karcie)</span></a><a class="btn" href="#kontakt">Zapytaj o podobny projekt</a></div>
+                        </div>
+                    </article>
+                    <article class="glass card pf pf-row rv" aria-labelledby="pf-t3">
+                        <button class="pf-stage" type="button" aria-haspopup="dialog" aria-label="Powiększ podgląd projektu Little Hell Pub">
+                            <span class="dev">
+                                <span class="dev-monitor"><span class="dev-bezel"><span class="dev-screen"><img src="img/little-hell-desktop.webp" alt="Strona Little Hell Pub – widok na komputerze" width="1280" height="800" loading="lazy" decoding="async"></span></span><span class="dev-neck"></span><span class="dev-base"></span></span>
+                                <span class="dev-phone"><span class="dev-phone-body"><span class="dev-phone-screen"><img src="img/little-hell-mobile.webp" alt="Strona Little Hell Pub – widok na smartfonie" width="390" height="844" loading="lazy" decoding="async"></span></span></span>
+                            </span>
+                        </button>
+                        <div class="in">
+                            <div class="cat">Rozrywka / Strona baru</div>
+                            <h3 id="pf-t3">Little Hell Pub</h3>
+                            <p class="pf-desc">Strona baru koktajlowego z kartą drinków, sekcją rezerwacji, galerią zdjęć i informacjami kontaktowymi.</p>
+                            <div class="tech"><span>Technologie: HTML, CSS, JavaScript</span></div>
+                            <div class="pf-links"><a class="btn pri" href="https://little-hell-club.netlify.app/" target="_blank" rel="noopener">Zobacz stronę ↗<span class="sr"> (otwiera się w nowej karcie)</span></a><a class="btn" href="#kontakt">Zapytaj o podobny projekt</a></div>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
@@ -1287,7 +1696,12 @@
             <div class="wrap">
                 <div class="eyebrow">Dlaczego ja?</div>
                 <h2 class="rv">Nie tylko strona. <span class="grad">Przemyślane rozwiązanie.</span></h2>
-                <div class="why" id="why"></div>
+                <div class="why" id="why">
+                    <article class="glass card rv"><div class="num grad">01</div><div><h3>Strona, której klienci zaufają</h3><p>Pierwsze wrażenie decyduje, czy ktoś zostanie na stronie. Profesjonalny wygląd buduje wiarygodność Twojej firmy od pierwszego kliknięcia.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">02</div><div><h3>Projekt szyty na miarę Twojej marki</h3><p>Zaczynam od Twoich celów i klientów, dlatego strona wyróżnia Cię na tle konkurencji i nie przypomina gotowego szablonu.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">03</div><div><h3>Łatwiej Cię znaleźć i zapytać o ofertę</h3><p>Przejrzysta struktura prowadzi odwiedzających do tego, czego szukają, a strona wygląda i działa równie dobrze na telefonie, tablecie i komputerze.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">04</div><div><h3>Współpraca bez niepewności</h3><p>Rozmawiasz bezpośrednio ze mną, znasz kolejne etapy i zawsze wiesz, na jakim jesteśmy etapie – od pierwszej rozmowy po uruchomienie strony.</p></div></article>
+                </div>
             </div>
         </section>
 
@@ -1295,7 +1709,63 @@
             <div class="wrap">
                 <div class="eyebrow">Współpraca</div>
                 <h2 class="rv">Od pomysłu do gotowej strony.</h2>
-                <div class="steps rv" id="steps"></div>
+                <div class="steps rv" id="steps">
+                    <div class="step"><div class="n">01</div><h3>Rozmowa</h3><p>Poznaję Twoje potrzeby, pomysł i oczekiwania.</p></div>
+                    <div class="step"><div class="n">02</div><h3>Projekt</h3><p>Przygotowuję koncepcję wizualną i strukturę strony.</p></div>
+                    <div class="step"><div class="n">03</div><h3>Realizacja</h3><p>Buduję stronę, dopracowuję szczegóły i testuję funkcjonalność.</p></div>
+                    <div class="step"><div class="n">04</div><h3>Publikacja</h3><p>Wdrażam gotową stronę i pomagam w jej uruchomieniu.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-title">
+            <div class="wrap">
+                <div class="eyebrow">FAQ</div>
+                <h2 class="rv" id="faq-title">Najczęściej zadawane pytania</h2>
+                <p class="lead rv">Odpowiedzi na pytania, które najczęściej słyszę przed rozpoczęciem współpracy. Nie ma tu
+                    Twojego pytania? <a href="#kontakt">Napisz do mnie</a>.</p>
+                <div class="faq rv" id="faq-list">
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span>Ile kosztuje stworzenie strony internetowej?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq-in"><p>Cena zależy od rodzaju strony, liczby podstron, potrzebnych funkcji oraz indywidualnych wymagań projektu. Każdy projekt wyceniam indywidualnie – po rozmowie o Twoich potrzebach.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>Ile trwa wykonanie strony internetowej?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="faq-in"><p>Czas realizacji zależy od złożoności projektu i dostępności potrzebnych materiałów. Szacowany termin ustalamy przed rozpoczęciem prac.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>Czy strony są dostosowane do urządzeń mobilnych?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div class="faq-in"><p>Tak. Strony projektuję jako responsywne – dopasowują się do różnych rozmiarów ekranu: smartfonów, tabletów i komputerów.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>Czy mogę zobaczyć projekt strony przed jej ukończeniem?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="faq-in"><p>Tak. Projekt możesz oglądać na ustalonych etapach realizacji, zgłaszać uwagi i wspólnie wprowadzać poprawki.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>Czy pomożesz mi wybrać domenę i hosting?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="faq-in"><p>Tak. Pomogę wybrać odpowiednią domenę i dostawcę hostingu oraz pomogę w ich konfiguracji.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>Czy strony są zoptymalizowane pod Google?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="faq-in"><p>Strony tworzę z uwzględnieniem podstaw technicznego SEO i optymalizacji treści, dzięki czemu wyszukiwarki mogą je łatwiej znaleźć, zrozumieć i zaindeksować. Pozycja w wynikach wyszukiwania zależy jednak również od konkurencji i dalszej, regularnej optymalizacji.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7"><span>Czy będę mieć możliwość samodzielnej edycji strony?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div class="faq-in"><p>To zależy od technologii i rozwiązania wybranego dla projektu. Możliwości zarządzania treścią i późniejszej edycji omówimy przed rozpoczęciem prac.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8"><span>Czy oferujesz wsparcie po zakończeniu projektu?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8"><div class="faq-in"><p>Zakres wsparcia po uruchomieniu strony, jej utrzymania i dodatkowych zmian ustalamy indywidualnie.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q9" aria-expanded="false" aria-controls="faq-a9"><span>Co przygotować przed rozpoczęciem projektu?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a9" role="region" aria-labelledby="faq-q9"><div class="faq-in"><p>Przydadzą się informacje o firmie, jej usługach i grupie docelowej, a także zdjęcia, materiały brandingowe (np. logo) i inspiracje graficzne. Jeśli ich nie masz, wspólnie ustalimy, czego będzie potrzeba.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q10" aria-expanded="false" aria-controls="faq-a10"><span>Jak zamówić stronę internetową?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a10" role="region" aria-labelledby="faq-q10"><div class="faq-in"><p>Wystarczy skorzystać z <a href="#kontakt">formularza kontaktowego</a> i opisać swój projekt. Omówimy Twoje potrzeby i ustalimy kolejne kroki.</p></div></div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -1306,7 +1776,7 @@
                 <h2 class="rv">Masz pomysł na swoją stronę?</h2>
                 <p class="lead rv">Opowiedz mi o swoim projekcie. Porozmawiajmy o możliwościach i znajdźmy rozwiązanie
                     dopasowane do Twoich potrzeb.</p>
-                <div class="tabs"><span class="tab" id="t1" aria-selected="true">Napisz wiadomość</span></div>
+                <div class="tabs"><span class="tab on" id="t1">Napisz wiadomość</span></div>
 
                 <!-- FORMSPREE: form endpoint is set in action="" below (destination e-mail is configured in the Formspree dashboard).
                      TURNSTILE: public Cloudflare Turnstile SITE key in data-turnstile-sitekey (empty = disabled). Never put the secret key here. -->
@@ -1366,16 +1836,16 @@
         <div class="wrap">
             <div class="fg">
                 <div>
-                    <div class="logo" style="margin-bottom:12px"><img src="kigi.png" alt="Webbly" width="1520" height="434" loading="lazy" decoding="async"></div>
+                    <div class="logo" style="margin-bottom:12px"><picture><source srcset="img/kigi-640.webp" type="image/webp"><img src="kigi.png" alt="Webbly" width="1520" height="434" loading="lazy" decoding="async"></picture></div>
                     <p style="max-width:36ch;margin:0">Nowoczesne strony internetowe i kreatywne rozwiązania cyfrowe dla
                         biznesu.</p>
                 </div>
                 <div>
-                    <h4>Nawigacja</h4><a href="#o-mnie">O mnie</a><a href="#uslugi">Usługi</a><a
-                        href="#realizacje">Realizacje</a><a href="#kontakt">Kontakt</a>
+                    <h2 class="fh">Nawigacja</h2><a href="#o-mnie">O mnie</a><a href="#uslugi">Usługi</a><a
+                        href="#realizacje">Realizacje</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a>
                 </div>
                 <div>
-                    <h4>Kontakt</h4><span>e-mail: <a class="inl" href="mailto:webbly@example.com">webbly@example.com</a></span><br><span>nr tel.: <a class="inl" href="tel:+48505845107">+48 505 845 107</a></span><br><span>Social media:
+                    <h2 class="fh">Kontakt</h2><span>e-mail: <a class="inl" href="mailto:webbly@example.com">webbly@example.com</a></span><br><span>nr tel.: <a class="inl" href="tel:+48505845107">+48 505 845 107</a></span><br><span>Social media:
                         [LINKI]</span><br><span><a class="inl" href="polityka-prywatnosci.html">Polityka prywatności</a></span><br><span><button type="button" class="cc-link" data-cc-open aria-haspopup="dialog">Ustawienia cookies</button></span>
                 </div>
             </div>
@@ -1389,13 +1859,7 @@
         </div>
     </div>
     <script>
-        const $ = s => document.querySelector(s), ic = p => `<div class="ico"><svg viewBox="0 0 24 24">${p}</svg></div>`;
-        const S = [["M3 5h18v12H3zM8 21h8M12 17v4", "Strony internetowe", "Profesjonalne strony dopasowane do charakteru i potrzeb Twojej firmy."], ["M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z", "Landing Page", "Nowoczesne strony nastawione na prezentację oferty i pozyskiwanie klientów."], ["M4 4h16v16H4zM4 10h16M10 10v10", "Projektowanie UI/UX", "Intuicyjne interfejsy, estetyka i wygoda użytkowania."], ["M21 12a9 9 0 11-3-6.7M21 4v5h-5", "Redesign stron", "Odświeżenie wyglądu i funkcjonalności istniejących witryn."], ["M6 3v8a3 3 0 006 0V3M9 3v18M17 3c-2 2-2 6 0 8v10", "Strony dla gastronomii", "Eleganckie strony dla restauracji, kawiarni i lokali usługowych."], ["M12 12a9 9 0 100-.1M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", "Wsparcie cyfrowe", "Pomoc w rozwoju obecności firmy w internecie."]];
-        $('#svc').innerHTML = S.map(x => `<article class="glass card rv">${ic(`<path d="${x[0]}"/>`)}<h3>${x[1]}</h3><p>${x[2]}</p></article>`).join('');
-        const P = [["Trattoria Angelino", "Gastronomia / Strona restauracji", "s1", "img/trattoria-angelino.webp", 1893], ["Niezłe Ziółko Cafe", "Gastronomia / Strona kawiarni", "s2", "img/niezle-ziolko-cafe.webp", 1905], ["Little Hell Pub", "Rozrywka / Strona baru", "s3", "img/little-hell.webp", 1905]];
-        $('#pf').innerHTML = P.map(x => `<article class="glass card pf rv" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Powiększ podgląd: ${x[0]}"><div style="padding:22px 22px 0"><div class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="scr ${x[2]} has-img"><img src="${x[3]}" alt="Zrzut ekranu strony ${x[0]}" width="${x[4]}" height="1080" loading="lazy" decoding="async"></div></div></div><div class="in"><div class="cat">${x[1]}</div><h3>${x[0]}</h3><p style="color:var(--t2);margin:10px 0 0;font-size:16px">Opis projektu do uzupełnienia.</p><div class="tech"><span>Technologie: HTML, CSS, JavaScript</span></div><a class="btn" href="#kontakt">Zapytaj o podobny projekt</a></div></article>`).join('');
-        $('#why').innerHTML = [["Strona, której klienci zaufają", "Pierwsze wrażenie decyduje, czy ktoś zostanie na stronie. Profesjonalny wygląd buduje wiarygodność Twojej firmy od pierwszego kliknięcia."], ["Projekt szyty na miarę Twojej marki", "Zaczynam od Twoich celów i klientów, dlatego strona wyróżnia Cię na tle konkurencji i nie przypomina gotowego szablonu."], ["Łatwiej Cię znaleźć i zapytać o ofertę", "Przejrzysta struktura prowadzi odwiedzających do tego, czego szukają, a strona wygląda i działa równie dobrze na telefonie, tablecie i komputerze."], ["Współpraca bez niepewności", "Rozmawiasz bezpośrednio ze mną, znasz kolejne etapy i zawsze wiesz, na jakim jesteśmy etapie – od pierwszej rozmowy po uruchomienie strony."]].map((x, i) => `<article class="glass card rv"><div class="num grad">0${i + 1}</div><div><h3>${x[0]}</h3><p>${x[1]}</p></div></article>`).join('');
-        $('#steps').innerHTML = [["Rozmowa", "Poznaję Twoje potrzeby, pomysł i oczekiwania."], ["Projekt", "Przygotowuję koncepcję wizualną i strukturę strony."], ["Realizacja", "Buduję stronę, dopracowuję szczegóły i testuję funkcjonalność."], ["Publikacja", "Wdrażam gotową stronę i pomagam w jej uruchomieniu."]].map((x, i) => `<div class="step"><div class="n">0${i + 1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+        const $ = s => document.querySelector(s);
         // reveal
         const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15 });
         document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el) });
@@ -1497,12 +1961,21 @@
             });
         })();
         new IntersectionObserver((es, o) => es.forEach(x => { if (x.isIntersecting) x.target.classList.add('in') }), { threshold: .4 }).observe($('#steps'));
+        // FAQ accordion (buttons + aria-expanded; arrow keys / Home / End move between questions)
+        (() => {
+            const qs = [...document.querySelectorAll('.faq-q')];
+            const set = (b, o) => { b.closest('.faq-item').classList.toggle('open', o); b.setAttribute('aria-expanded', o) };
+            qs.forEach((b, i) => {
+                b.addEventListener('click', () => set(b, b.getAttribute('aria-expanded') !== 'true'));
+                b.addEventListener('keydown', e => { const k = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: qs.length - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); qs[(k + qs.length) % qs.length].focus() });
+            });
+        })();
         // portfolio modal
         (() => {
             const mo = $('#mo'), md = $('#md'), mb = $('#mb'), mx = $('#mx'); let last = null;
-            const open = c => { last = c; const sh = c.querySelector('.shot').cloneNode(true), inn = c.querySelector('.in').cloneNode(true); inn.className = 'meta'; inn.querySelector('h3').id = 'mt'; inn.querySelectorAll('a').forEach(a => a.remove()); mb.replaceChildren(sh, inn); mo.classList.add('open'); mo.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); md.scrollTop = 0; mx.focus() };
+            const open = c => { last = c.querySelector('.pf-stage'); const dev = c.querySelector('.dev').cloneNode(true), inn = c.querySelector('.in').cloneNode(true); dev.querySelectorAll('img').forEach(i => i.loading = 'eager'); inn.className = 'meta'; inn.querySelector('h3').id = 'mt'; inn.querySelectorAll('.pf-links, a').forEach(a => a.remove()); mb.replaceChildren(dev, inn); mo.classList.add('open'); mo.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); md.scrollTop = 0; mx.focus() };
             const close = () => { if (!mo.classList.contains('open')) return; mo.classList.remove('open'); mo.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); last && last.focus({ preventScroll: true }) };
-            document.querySelectorAll('.pf').forEach(c => { c.addEventListener('click', () => open(c)); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c) } }) });
+            document.querySelectorAll('.pf-stage').forEach(b => b.addEventListener('click', () => open(b.closest('.pf'))));
             mx.onclick = close; mo.addEventListener('click', e => { if (e.target === mo) close() });
             addEventListener('keydown', e => { if (!mo.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'Tab') { e.preventDefault(); mx.focus() } });
         })();

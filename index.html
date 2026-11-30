@@ -1309,9 +1309,9 @@
                 <div class="tabs"><span class="tab" id="t1" aria-selected="true">Napisz wiadomość</span></div>
 
                 <!-- FORMSPREE: form endpoint is set in action="" below (destination e-mail is configured in the Formspree dashboard).
-                     TURNSTILE (optional): put your Cloudflare Turnstile *site* key in data-turnstile-sitekey="" – leave empty to disable. -->
+                     TURNSTILE: public Cloudflare Turnstile SITE key in data-turnstile-sitekey (empty = disabled). Never put the secret key here. -->
                 <form class="form glass" id="p1" aria-labelledby="t1" novalidate action="https://formspree.io/f/mdegrwew"
-                    method="POST" data-turnstile-sitekey="">
+                    method="POST" data-turnstile-sitekey="0x4AAAAAAGaGRm3mRqm0-UMo">
                     <div class="row">
                         <div class="f"><label for="n">Imię i nazwisko</label><input id="n" name="n" autocomplete="name"
                                 required>
@@ -1423,15 +1423,40 @@
             const setErr = (el, msg) => { el.setAttribute('aria-invalid', !!msg); el.parentNode.querySelector('.err').textContent = msg || '' };
             let busy = false;
 
-            // optional Cloudflare Turnstile – loaded lazily on first interaction, only when a site key is set
-            const tsKey = (f.dataset.turnstileSitekey || '').trim(); let tsId = null, tsLoading = null;
+            // Cloudflare Turnstile (official script, explicit rendering) – loaded on the first interaction with the form,
+            // invisible unless Cloudflare needs an interactive challenge. Only the public SITE key lives here; the secret key
+            // belongs in the Formspree form settings (server-side verification).
+            const tsKey = (f.dataset.turnstileSitekey || '').trim(); let tsId = null, tsLoading = null, tsToken = '', tsErr = '', tsWake = null;
+            const tsSet = (token, err) => { tsToken = token || ''; tsErr = err || ''; if (tsWake) { const w = tsWake; tsWake = null; w() } };
+            const tsReset = () => { tsToken = ''; try { turnstile.reset(tsId) } catch (er) { } };
             const loadTs = () => {
                 if (!tsKey || tsLoading) return tsLoading; tsLoading = new Promise((res, rej) => {
-                    window.onTsLoad = () => { try { tsId = turnstile.render('#ts', { sitekey: tsKey, theme: 'dark', appearance: 'interaction-only', language: 'pl' }); res() } catch (er) { rej(er) } };
-                    const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTsLoad'; s.async = true; s.onerror = rej; document.head.appendChild(s)
+                    window.onTsLoad = () => {
+                        try {
+                            tsId = turnstile.render('#ts', {
+                                sitekey: tsKey, theme: 'dark', appearance: 'interaction-only', language: 'pl', action: 'contact',
+                                callback: t => tsSet(t),                         // token issued
+                                'expired-callback': () => tsSet(''),             // token expired (≈300 s) – Turnstile refreshes it automatically
+                                'timeout-callback': () => tsSet(''),             // interactive challenge not solved in time – refreshed automatically
+                                'error-callback': code => { tsSet('', String(code || 'error')) } // verification failed (Turnstile retries on its own)
+                            }); res()
+                        } catch (er) { rej(er) }
+                    };
+                    const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTsLoad'; s.async = true; s.defer = true;
+                    s.onerror = () => { s.remove(); rej(new Error('turnstile script')) }; document.head.appendChild(s)
                 }); tsLoading.catch(() => { tsLoading = null }); return tsLoading
             };
-            if (tsKey) f.addEventListener('focusin', loadTs, { once: true });
+            // Returns a fresh, unexpired token or throws a user-facing message.
+            const getToken = async () => {
+                try { await loadTs() } catch (er) { throw { msg: 'Nie udało się załadować zabezpieczenia antyspamowego (Cloudflare Turnstile).' } }
+                let expired = false; try { expired = turnstile.isExpired(tsId) } catch (er) { }
+                if (tsToken && !expired) return tsToken;
+                if (expired || tsErr) { tsErr = ''; tsReset() }                      // start a new verification
+                if (!tsToken) await new Promise(r => { tsWake = r; setTimeout(() => { if (tsWake === r) { tsWake = null; r() } }, 15000) });
+                if (tsToken) return tsToken;
+                throw { msg: tsErr ? 'Weryfikacja antyspamowa nie powiodła się (kod ' + tsErr + ').' : 'Weryfikacja antyspamowa nie została ukończona – jeśli nad przyciskiem pojawiło się pole weryfikacji, zaznacz je i wyślij ponownie.' }
+            };
+            if (tsKey) f.addEventListener('focusin', () => { const p = loadTs(); if (p) p.catch(() => { }) }, { once: true });
 
             f.addEventListener('submit', async e => {
                 e.preventDefault(); if (busy) return; if (f._gotcha.value) return; let ok = true;
@@ -1442,15 +1467,10 @@
 
                 const data = { name: f.n.value.trim(), email: f.e.value.trim(), phone: f.tel.value.trim(), subject: f.s.value.trim(), message: f.m.value.trim(), _subject: 'Webbly – nowe zapytanie: ' + f.s.value.trim() };
                 busy = true; btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Wysyłanie…'; f.setAttribute('aria-busy', 'true'); say('Wysyłam wiadomość…');
-                const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 20000);
+                const ctrl = new AbortController(); let timer = null;
                 try {
-                    if (tsKey) {
-                        try { await loadTs() } catch (er) { throw { msg: 'Nie udało się załadować zabezpieczenia antyspamowego.' } }
-                        let token = turnstile.getResponse(tsId);
-                        for (let i = 0; !token && i < 40; i++) { await new Promise(r => setTimeout(r, 250)); token = turnstile.getResponse(tsId) } // wait up to 10 s
-                        if (!token) throw { msg: 'Weryfikacja antyspamowa nie została ukończona.' };
-                        data['cf-turnstile-response'] = token
-                    }
+                    if (tsKey) data['cf-turnstile-response'] = await getToken();
+                    timer = setTimeout(() => ctrl.abort(), 20000);
                     const res = await fetch(f.action, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: ctrl.signal });
                     let body = null; try { body = await res.json() } catch (er) { /* non-JSON body */ }
                     if (res.ok) { f.reset(); Object.values(FIELDS).forEach(el => setErr(el, '')); say('Dziękuję! Wiadomość została wysłana. Odpowiem najszybciej, jak to możliwe.', 'ok'); return }
@@ -1459,12 +1479,14 @@
                     const PL = { TYPE_EMAIL: 'Podaj poprawny adres e-mail.', REQUIRED_FIELD_MISSING: 'To pole jest wymagane.', REQUIRED_FIELD_EMPTY: 'To pole jest wymagane.' };
                     let mapped = false; errs.forEach(x => { const el = FIELDS[x.field]; if (el) { setErr(el, PL[x.code] || x.message || 'Nieprawidłowa wartość.'); mapped = true } });
                     if (mapped) { say('Popraw zaznaczone pola.', 'bad'); return }
+                    if (errs.some(x => /captcha|turnstile/i.test((x.code || '') + ' ' + (x.message || ''))) || /captcha|turnstile/i.test((body && body.error) || ''))
+                        throw { msg: 'Weryfikacja antyspamowa została odrzucona.' };
                     throw { msg: res.status === 429 ? 'Wysłano zbyt wiele wiadomości.' : 'Nie udało się wysłać wiadomości (błąd ' + res.status + ').' }
                 } catch (er) {
                     fail(er && er.msg ? er.msg : er && er.name === 'AbortError' ? 'Serwer nie odpowiada.' : 'Nie udało się wysłać wiadomości – sprawdź połączenie z internetem.')
                 } finally {
                     clearTimeout(timer); busy = false; btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = label; f.removeAttribute('aria-busy');
-                    if (tsKey && tsId !== null && window.turnstile) try { turnstile.reset(tsId) } catch (er) { }
+                    if (tsKey && tsId !== null && window.turnstile) tsReset(); // tokens are single-use → prepare a fresh one
                 }
             });
         })();

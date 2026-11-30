@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="icon" type="image/png" href="favicon1.png">
+    <title>Webbly – nowoczesne strony internetowe</title>
+    <meta name="description" content="Webbly – projektuję nowoczesne strony internetowe, które wyróżniają Twoją markę.">
+    <meta property="og:title" content="Webbly – nowoczesne strony internetowe">
+    <meta property="og:locale" content="pl_PL">
+    <link rel="stylesheet" href="consent/consent.css">
+    <script src="consent/consent.js"></script>
+    <script src="consent/consent-ui.js" defer></script>
+    <style>
+        :root {
+            --bg: #040612;
+            --bg2: #070B1B;
+            --bg3: #0B1026;
+            --b1: #087BFF;
+            --b2: #00A8FF;
+            --p1: #703BFF;
+            --p2: #A855F7;
+            --cy: #69E6FF;
+            --t1: #F5F7FF;
+            --t2: #A5B0C8;
+            --t3: #75829E;
+            --g: linear-gradient(110deg, #00A8FF, #703BFF 60%, #A855F7);
+            --glass: rgba(16, 22, 48, .55);
+            --bd: rgba(130, 150, 255, .18);
+            color-scheme: dark;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--t1);
+            font: 400 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+            overflow-x: hidden
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Segoe UI", system-ui, sans-serif;
+            line-height: 1.08;
+            margin: 0;
+            letter-spacing: -.02em
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--cy);
+            outline-offset: 3px;
+            border-radius: 6px
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        section {
+            position: relative;
+            padding: 110px 0
+        }
+
+        .glass {
+            background: var(--glass);
+            border: 1px solid var(--bd);
+            border-radius: 22px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 20px 50px -20px #000, inset 0 1px 0 rgba(255, 255, 255, .08)
+        }
+
+        .grad {
+            background: var(--g);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: sh 6s linear infinite
+        }
+
+        @keyframes sh {
+            to {
+                background-position: -200% 0
+            }
+        }
+
+        .eyebrow {
+            font-size: 13px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--cy);
+            margin-bottom: 16px
+        }
+
+        h2 {
+            font-size: clamp(32px, 5vw, 54px);
+            margin-bottom: 18px
+        }
+
+        .lead {
+            color: var(--t2);
+            max-width: 60ch
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 26px;
+            border-radius: 999px;
+            font-weight: 600;
+            border: 1px solid var(--bd);
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--t1);
+            background: transparent;
+            transition: transform .2s, box-shadow .3s;
+            min-height: 48px
+        }
+
+        .btn.pri {
+            background: var(--g);
+            border-color: transparent;
+            box-shadow: 0 10px 30px -8px rgba(112, 59, 255, .6)
+        }
+
+        .btn:hover {
+            box-shadow: 0 12px 34px -8px rgba(0, 168, 255, .55)
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            opacity: .35
+        }
+
+        /* nav */
+        nav {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1100px, calc(100% - 24px));
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px 10px 20px;
+            border-radius: 999px;
+            background: rgba(7, 11, 27, .6);
+            border: 1px solid var(--bd);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 0 30px -10px rgba(112, 59, 255, .5)
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -.02em
+        }
+
+        .logo svg {
+            width: 30px;
+            height: 30px
+        }
+
+        .links {
+            display: flex;
+            gap: 4px
+        }
+
+        .links a {
+            padding: 8px 14px;
+            border-radius: 999px;
+            color: var(--t2);
+            font-size: 15px;
+            transition: .2s
+        }
+
+        .links a:hover,
+        .links a.on {
+            color: var(--t1);
+            background: rgba(112, 59, 255, .18)
+        }
+
+        .menu {
+            display: none;
+            background: none;
+            border: 1px solid var(--bd);
+            color: var(--t1);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer
+        }
+
+        .nav-cta {
+            padding: 10px 20px;
+            min-height: 44px
+        }
+
+        .prog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--g);
+            width: 0;
+            z-index: 60
+        }
+
+        /* hero */
+        #start {
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            padding: 130px 0 70px;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 70% 30%, #0B1026, #040612 70%)
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 40px;
+            align-items: center
+        }
+
+        h1 {
+            font-size: clamp(40px, 6.2vw, 76px)
+        }
+
+        h1 span.l {
+            display: block;
+            overflow: hidden
+        }
+
+        h1 span.l i {
+            display: block;
+            font-style: normal;
+            transform: translateY(105%);
+            animation: up .9s cubic-bezier(.2, .8, .2, 1) forwards
+        }
+
+        h1 span.l:nth-child(2) i {
+            animation-delay: .12s
+        }
+
+        h1 span.l:nth-child(3) i {
+            animation-delay: .24s
+        }
+
+        @keyframes up {
+            to {
+                transform: none
+            }
+        }
+
+        .tag {
+            font-size: 13px;
+            letter-spacing: .22em;
+            color: var(--cy);
+            margin-bottom: 22px
+        }
+
+        .hero p.lead {
+            margin: 26px 0 32px;
+            font-size: 19px
+        }
+
+        .ctas {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .avail {
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--t2);
+            font-size: 15px
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #2EE6A6;
+            box-shadow: 0 0 0 0 rgba(46, 230, 166, .6);
+            animation: pu 2s infinite
+        }
+
+        @keyframes pu {
+            70% {
+                box-shadow: 0 0 0 10px transparent
+            }
+        }
+
+        .art {
+            position: relative;
+            aspect-ratio: 1;
+            max-width: 520px;
+            width: 100%;
+            margin: 0 auto;
+            transition: transform .2s
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, .55), rgba(105, 230, 255, .18) 30%, rgba(112, 59, 255, .3) 65%, rgba(8, 123, 255, .12));
+            border: 1px solid rgba(255, 255, 255, .2);
+            box-shadow: inset -10px -14px 40px rgba(112, 59, 255, .4), 0 30px 60px -20px rgba(8, 123, 255, .5);
+            animation: fl 7s ease-in-out infinite
+        }
+
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(105, 230, 255, .35);
+            inset: 8%;
+            transform: rotateX(70deg) rotateZ(0);
+            animation: rot 18s linear infinite
+        }
+
+        .ring.r2 {
+            inset: 18%;
+            border-color: rgba(168, 85, 247, .45);
+            animation-duration: 26s;
+            animation-direction: reverse
+        }
+
+        @keyframes rot {
+            to {
+                transform: rotateX(70deg) rotateZ(360deg)
+            }
+        }
+
+        @keyframes fl {
+            50% {
+                transform: translateY(-18px)
+            }
+        }
+
+        .panel {
+            position: absolute;
+            padding: 14px 16px;
+            border-radius: 16px;
+            font-size: 13px;
+            color: var(--t2);
+            animation: fl 9s ease-in-out infinite
+        }
+
+        .panel b {
+            display: block;
+            color: var(--t1);
+            font-size: 15px
+        }
+
+        .trail {
+            position: absolute;
+            height: 2px;
+            width: 46%;
+            background: linear-gradient(90deg, transparent, var(--b2), var(--p2));
+            border-radius: 2px;
+            transform: rotate(-24deg);
+            opacity: .7
+        }
+
+        /* about */
+        .split {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 56px;
+            align-items: center
+        }
+
+        .portrait {
+            aspect-ratio: 4/5;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 30px;
+            color: var(--t3);
+            border-style: dashed;
+            font-size: 15px
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 26px
+        }
+
+        .chips span {
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--bd);
+            background: rgba(112, 59, 255, .1);
+            font-size: 15px
+        }
+
+        /* cards */
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 48px
+        }
+
+        .card {
+            padding: 30px;
+            transition: transform .3s, border-color .3s, box-shadow .3s;
+            position: relative;
+            overflow: hidden
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(139, 92, 246, .6);
+            box-shadow: 0 30px 60px -25px rgba(112, 59, 255, .7)
+        }
+
+        .ico {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, rgba(8, 123, 255, .25), rgba(168, 85, 247, .25));
+            border: 1px solid var(--bd);
+            margin-bottom: 20px
+        }
+
+        .ico svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--cy);
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .card h3 {
+            font-size: 21px;
+            margin-bottom: 10px
+        }
+
+        .card p {
+            color: var(--t2);
+            margin: 0;
+            font-size: 16px
+        }
+
+        /* portfolio */
+        .shot {
+            border-radius: 14px 14px 0 0;
+            overflow: hidden;
+            border: 1px solid var(--bd);
+            border-bottom: 0;
+            background: #0B1026
+        }
+
+        .bar {
+            display: flex;
+            gap: 6px;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--bd)
+        }
+
+        .bar i {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #2a3358
+        }
+
+        .scr {
+            aspect-ratio: 16/10;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            color: var(--t3);
+            text-align: center;
+            padding: 14px
+        }
+
+        .pf {
+            padding: 0;
+            overflow: hidden
+        }
+
+        .pf .in {
+            padding: 24px 26px 28px
+        }
+
+        .pf .cat {
+            font-size: 13px;
+            color: var(--cy);
+            margin-bottom: 6px
+        }
+
+        .tech {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 16px 0 20px
+        }
+
+        .tech span {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--bd);
+            color: var(--t2)
+        }
+
+        .s1 {
+            background: linear-gradient(135deg, #1a1230, #3a1d6e)
+        }
+
+        .s2 {
+            background: linear-gradient(135deg, #08243f, #0a5c8a)
+        }
+
+        .s3 {
+            background: linear-gradient(135deg, #240a2e, #5b1d8a)
+        }
+
+        /* why */
+        .why {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 48px
+        }
+
+        .why .card {
+            display: flex;
+            gap: 22px
+        }
+
+        .num {
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1
+        }
+
+        /* steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-top: 60px;
+            position: relative
+        }
+
+        .steps::before {
+            content: "";
+            position: absolute;
+            top: 22px;
+            left: 5%;
+            height: 2px;
+            width: 0;
+            background: var(--g);
+            transition: width 1.6s ease;
+            z-index: 0
+        }
+
+        .steps.in::before {
+            width: 90%
+        }
+
+        .step {
+            position: relative;
+            z-index: 1
+        }
+
+        .step .n {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--bg3);
+            border: 1px solid var(--p2);
+            font-weight: 700;
+            margin-bottom: 18px
+        }
+
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 8px
+        }
+
+        .step p {
+            margin: 0;
+            color: var(--t2);
+            font-size: 16px
+        }
+
+        /* contact */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin: 38px 0 22px;
+            flex-wrap: wrap
+        }
+
+        .tab {
+            padding: 12px 22px;
+            border-radius: 999px;
+            border: 1px solid var(--bd);
+            background: none;
+            color: var(--t2);
+            cursor: pointer;
+            font-size: 16px;
+            min-height: 48px
+        }
+
+        .tab[aria-selected=true] {
+            background: var(--g);
+            color: #fff;
+            border-color: transparent
+        }
+
+        .form {
+            padding: 34px;
+            max-width: 780px
+        }
+
+        .form[hidden] {
+            display: none
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            color: var(--t2);
+            margin: 0 0 6px
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px 15px;
+            border-radius: 12px;
+            border: 1px solid var(--bd);
+            background: rgba(4, 6, 18, .6);
+            color: var(--t1);
+            font: inherit;
+            font-size: 16px
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical
+        }
+
+        .f {
+            margin-bottom: 16px
+        }
+
+        .err {
+            color: #ff8aa5;
+            font-size: 13px;
+            min-height: 18px;
+            margin-top: 4px
+        }
+
+        input[aria-invalid=true],
+        textarea[aria-invalid=true] {
+            border-color: #ff5f86
+        }
+
+        .hp {
+            position: absolute;
+            left: -9999px
+        }
+
+        .note {
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--t3)
+        }
+
+        .alt {
+            margin-top: 28px;
+            color: var(--t2)
+        }
+
+        .alt a {
+            color: var(--cy);
+            text-decoration: underline
+        }
+
+        .final {
+            padding: 70px 40px;
+            text-align: center;
+            overflow: hidden;
+            position: relative
+        }
+
+        .final h2 {
+            max-width: 18ch;
+            margin: 0 auto 16px
+        }
+
+        footer {
+            border-top: 1px solid var(--bd);
+            padding: 60px 0 40px;
+            background: var(--bg2);
+            color: var(--t2);
+            font-size: 15px
+        }
+
+        .fg {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 36px
+        }
+
+        .fg h4 {
+            margin: 0 0 12px;
+            color: var(--t1)
+        }
+
+        .fg a {
+            display: block;
+            padding: 4px 0
+        }
+
+        .fg a:hover {
+            color: var(--cy)
+        }
+
+        .copy {
+            margin-top: 40px;
+            color: var(--t3);
+            font-size: 14px
+        }
+
+        .rv {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .8s, transform .8s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        #cur {
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            margin: -210px 0 0 -210px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(112, 59, 255, .16), transparent 65%);
+            pointer-events: none;
+            z-index: 1;
+            left: -999px;
+            top: 0
+        }
+
+        @media(max-width:960px) {
+
+            .hero,
+            .split {
+                grid-template-columns: 1fr
+            }
+
+            .grid3 {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                padding-left: 8px
+            }
+
+            .steps::before {
+                left: 30px;
+                top: 0;
+                width: 2px;
+                height: 0;
+                transition: height 1.6s
+            }
+
+            .steps.in::before {
+                width: 2px;
+                height: 92%
+            }
+
+            .step {
+                padding-left: 64px
+            }
+
+            .step .n {
+                position: absolute;
+                left: 0;
+                top: 0
+            }
+
+            .fg {
+                grid-template-columns: 1fr
+            }
+
+            .art {
+                max-width: 380px
+            }
+
+            .portrait {
+                max-width: 340px
+            }
+        }
+
+        @media(max-width:960px) {
+            .links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                padding: 12px;
+                border-radius: 22px;
+                background: rgba(7, 11, 27, .94);
+                border: 1px solid var(--bd)
+            }
+
+            .links.open {
+                display: flex
+            }
+
+            .menu {
+                display: block
+            }
+
+            .nav-cta {
+                display: none
+            }
+
+            .links a {
+                padding: 14px 16px
+            }
+        }
+
+        @media(max-width:640px) {
+            section {
+                padding: 76px 0
+            }
+
+            .grid3,
+            .why,
+            .row {
+                grid-template-columns: 1fr
+            }
+
+            .form {
+                padding: 22px
+            }
+
+            .final {
+                padding: 48px 22px
+            }
+
+            #cur {
+                display: none
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important
+            }
+
+            .rv {
+                opacity: 1;
+                transform: none
+            }
+
+            h1 span.l i {
+                transform: none
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+
+        /* portfolio modal + hover (default look unchanged) */
+        .pf {
+            cursor: pointer
+        }
+
+        .pf .scr {
+            transition: transform .5s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .pf .shot {
+            overflow: hidden
+        }
+
+        .pf:hover .scr {
+            transform: scale(1.03)
+        }
+
+        .pf:focus-visible {
+            outline: 2px solid var(--cy);
+            outline-offset: 4px
+        }
+
+        .mo {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+            background: rgba(2, 3, 10, .78);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .3s, visibility 0s .3s
+        }
+
+        .mo.open {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity .3s
+        }
+
+        .md {
+            position: relative;
+            width: min(1100px, 100%, calc((100svh - 190px)*1.6 + 44px));
+            max-height: 100%;
+            overflow: auto;
+            padding: 22px;
+            transform: scale(.95);
+            transition: transform .35s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .mo.open .md {
+            transform: none
+        }
+
+        .md .shot {
+            border-bottom: 1px solid var(--bd);
+            border-radius: 14px
+        }
+
+        .md .scr {
+            aspect-ratio: 16/10;
+            font-size: clamp(14px, 2vw, 20px)
+        }
+
+        .md .meta {
+            padding: 18px 4px 4px
+        }
+
+        .md .cat {
+            font-size: 13px;
+            color: var(--cy);
+            margin-bottom: 6px
+        }
+
+        .md h3 {
+            font-size: clamp(22px, 3vw, 30px)
+        }
+
+        .md .btn {
+            display: none
+        }
+
+        .mx {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 2;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--bd);
+            background: rgba(7, 11, 27, .85);
+            color: var(--t1);
+            font-size: 20px;
+            cursor: pointer
+        }
+
+        .mx:hover {
+            border-color: var(--p2)
+        }
+
+        body.lock {
+            overflow: hidden
+        }
+
+        @media(max-width:400px) {
+            .wrap {
+                padding: 0 18px
+            }
+
+            h1 {
+                font-size: clamp(28px, 9vw, 40px)
+            }
+
+            h2 {
+                font-size: clamp(26px, 8vw, 32px)
+            }
+
+            .hero p.lead {
+                font-size: 17px
+            }
+
+            .card {
+                padding: 22px
+            }
+
+            .why .card {
+                flex-direction: column;
+                gap: 10px
+            }
+
+            .form {
+                padding: 18px
+            }
+
+            .final {
+                padding: 40px 16px
+            }
+
+            .logo {
+                font-size: 17px
+            }
+        }
+
+        @media(max-width:960px) and (orientation:landscape) {
+            #start {
+                padding-top: 110px
+            }
+        }
+
+        @media(min-width:1600px) {
+            .wrap {
+                max-width: 1280px
+            }
+        }
+
+        @media(max-width:640px) {
+            .md {
+                padding: 14px
+            }
+
+            .md .scr {
+                aspect-ratio: 16/10
+            }
+
+            .tabs .tab {
+                flex: 1 1 100%
+            }
+        }
+
+        .fg>div {
+            min-width: 0;
+            overflow-wrap: anywhere
+        }
+
+        img,
+        svg {
+            max-width: 100%
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .mo,
+            .md {
+                transition: none !important
+            }
+
+            .pf:hover .scr {
+                transform: none
+            }
+        }
+
+        /* brand logo (kigi.png has built-in transparent padding, so it is offset with negative margins instead of cropping the file) */
+        .logo img {
+            --lh: 58px;
+            display: block;
+            height: var(--lh);
+            width: auto;
+            max-width: none;
+            aspect-ratio: 1520 / 434;
+            margin: -6px 0 -6px calc(var(--lh) * -.36)
+        }
+
+        nav .logo {
+            flex: 0 0 auto
+        }
+
+        @media(max-width:400px) {
+            .logo img {
+                --lh: 52px
+            }
+        }
+
+        /* contact glow (right:-120px) was widening the layout on phones; clip horizontally only */
+        #kontakt {
+            overflow-x: clip
+        }
+
+        /* portfolio screenshots (fill the existing 16:10 preview box, anchored to the top of the page) */
+        .scr.has-img {
+            padding: 0;
+            overflow: hidden
+        }
+
+        .scr.has-img img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center
+        }
+
+        /* single contact option: the former tab is now a static label */
+        span.tab {
+            display: inline-flex;
+            align-items: center;
+            cursor: default
+        }
+
+        /* inline contact links in the footer keep the line layout */
+        .fg a.inl {
+            display: inline;
+            padding: 0
+        }
+    </style>
+</head>
+
+<body>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+    <div id="cur" aria-hidden="true"></div>
+    <nav aria-label="Nawigacja główna">
+        <a href="#start" class="logo" aria-label="Webbly – strona główna"><img src="kigi.png" alt="" width="1520" height="434" decoding="async" fetchpriority="high"></a>
+        <div class="links" id="links">
+            <a href="#start">Start</a><a href="#o-mnie">O mnie</a><a href="#uslugi">Usługi</a><a
+                href="#realizacje">Realizacje</a><a href="#dlaczego">Dlaczego ja?</a><a href="#kontakt">Kontakt</a>
+        </div>
+        <a href="#kontakt" class="btn pri nav-cta">Porozmawiajmy</a>
+        <button class="menu" id="menu" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+    </nav>
+    <main>
+        <section id="start">
+            <div class="glow" style="width:500px;height:500px;background:var(--b1);top:-120px;right:-80px"></div>
+            <div class="glow" style="width:420px;height:420px;background:var(--p1);bottom:-100px;left:-100px"></div>
+            <div class="wrap hero">
+                <div>
+                    <div class="tag">STRATEGIA • DESIGN • TECHNOLOGIA</div>
+                    <h1><span class="l"><i>Tworzę strony,</i></span><span class="l"><i><span class="grad">które
+                                    wyróżniają</span></i></span><span class="l"><i>Twoją markę.</i></span></h1>
+                    <p class="lead">Projektuję nowoczesne strony internetowe, które łączą wyjątkowy wygląd, intuicyjną
+                        obsługę i technologię dopasowaną do potrzeb Twojego biznesu.</p>
+                    <div class="ctas"><a class="btn pri" href="#kontakt">Stwórzmy coś razem →</a><a class="btn"
+                            href="#realizacje">Zobacz realizacje</a></div>
+                    <div class="avail"><span class="dot"></span>Dostępny do nowych projektów</div>
+                </div>
+                <div class="art" id="art" aria-hidden="true">
+                    <div class="ring"></div>
+                    <div class="ring r2"></div>
+                    <div class="trail" style="top:30%;left:4%"></div>
+                    <div class="trail" style="top:68%;left:40%;transform:rotate(-30deg)"></div>
+                    <div class="orb" style="width:46%;height:46%;top:22%;left:26%"></div>
+                    <div class="orb" style="width:16%;height:16%;top:8%;left:66%;animation-delay:-2s"></div>
+                    <div class="orb" style="width:11%;height:11%;top:74%;left:12%;animation-delay:-4s"></div>
+                    <div class="panel glass" style="top:6%;left:2%"><b>Wydajność</b>szybkie ładowanie</div>
+                    <div class="panel glass" style="bottom:8%;right:0;animation-delay:-3s"><b>Responsywność</b>każdy
+                        ekran</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="o-mnie">
+            <div class="wrap split">
+                <div class="glass portrait rv">Miejsce na Twoje zdjęcie profesjonalne<br>(edytowalny placeholder)</div>
+                <div class="rv">
+                    <div class="eyebrow">O mnie</div>
+                    <h2>Za każdą dobrą stroną stoi <span class="grad">dobry pomysł.</span></h2>
+                    <p class="lead">Łączę kreatywne podejście do projektowania z techniczną wiedzą i dbałością o
+                        szczegóły. Zależy mi na tym, aby każda realizacja nie tylko dobrze wyglądała, ale przede
+                        wszystkim odpowiadała na realne potrzeby biznesu.</p>
+                    <div class="chips"><span>Indywidualne podejście</span><span>Dbałość o detale</span><span>Nowoczesne
+                            rozwiązania</span><span>Przemyślany design</span><span>Bezpośrednia komunikacja</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="uslugi" style="background:var(--bg2)">
+            <div class="wrap">
+                <div class="eyebrow">Usługi</div>
+                <h2 class="rv">W czym mogę Ci pomóc?</h2>
+                <div class="grid3" id="svc"></div>
+            </div>
+        </section>
+
+        <section id="realizacje">
+            <div class="wrap">
+                <div class="eyebrow">Portfolio</div>
+                <h2 class="rv">Wybrane realizacje</h2>
+                <p class="lead rv">Projekty, w których design spotyka się z funkcjonalnością.</p>
+                <div class="grid3" id="pf"></div>
+            </div>
+        </section>
+
+        <section id="dlaczego" style="background:var(--bg2)">
+            <div class="wrap">
+                <div class="eyebrow">Dlaczego ja?</div>
+                <h2 class="rv">Nie tylko strona. <span class="grad">Przemyślane rozwiązanie.</span></h2>
+                <div class="why" id="why"></div>
+            </div>
+        </section>
+
+        <section id="proces">
+            <div class="wrap">
+                <div class="eyebrow">Współpraca</div>
+                <h2 class="rv">Od pomysłu do gotowej strony.</h2>
+                <div class="steps rv" id="steps"></div>
+            </div>
+        </section>
+
+        <section id="kontakt" style="background:var(--bg2)">
+            <div class="glow" style="width:420px;height:420px;background:var(--b1);right:-120px;top:10%"></div>
+            <div class="wrap">
+                <div class="eyebrow">Kontakt</div>
+                <h2 class="rv">Masz pomysł na swoją stronę?</h2>
+                <p class="lead rv">Opowiedz mi o swoim projekcie. Porozmawiajmy o możliwościach i znajdźmy rozwiązanie
+                    dopasowane do Twoich potrzeb.</p>
+                <div class="tabs"><span class="tab" id="t1" aria-selected="true">Napisz wiadomość</span></div>
+
+                <form class="form glass" id="p1" aria-labelledby="t1" novalidate>
+                    <div class="row">
+                        <div class="f"><label for="n">Imię i nazwisko</label><input id="n" name="n" autocomplete="name"
+                                required>
+                            <div class="err"></div>
+                        </div>
+                        <div class="f"><label for="e">Adres e-mail</label><input id="e" name="e" type="email"
+                                autocomplete="email" required>
+                            <div class="err"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="f"><label for="tel">Numer telefonu (opcjonalnie)</label><input id="tel" name="tel"
+                                type="tel" autocomplete="tel">
+                            <div class="err"></div>
+                        </div>
+                        <div class="f"><label for="s">Temat wiadomości</label><input id="s" name="s" required>
+                            <div class="err"></div>
+                        </div>
+                    </div>
+                    <div class="f"><label for="m">Opis projektu</label><textarea id="m" name="m" required></textarea>
+                        <div class="err"></div>
+                    </div>
+                    <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <button class="btn pri" type="submit">Wyślij wiadomość</button>
+                    <div class="note" id="st" role="status" aria-live="polite">Po kliknięciu otworzy się Twój program
+                        pocztowy z gotową wiadomością. Wysyłka przez serwer wymaga podłączenia backendu (patrz uwaga
+                        poniżej).</div>
+                </form>
+
+                <p class="alt">Wolisz bezpośrednio? E-mail: <a href="mailto:webbly@example.com">webbly@example.com</a> ·
+                    Telefon: <a href="tel:+48505845107">+48 505 845 107</a></p>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap">
+                <div class="glass final">
+                    <div class="glow" style="width:420px;height:420px;background:var(--p1);left:-100px;top:-160px">
+                    </div>
+                    <div class="glow" style="width:420px;height:420px;background:var(--b1);right:-100px;bottom:-180px">
+                    </div>
+                    <h2 class="rv">Twoja marka zasługuje na <span class="grad">dobrą stronę.</span></h2>
+                    <p class="lead rv" style="margin:0 auto 28px">Zróbmy razem kolejny krok w stronę profesjonalnej
+                        obecności w internecie.</p><a class="btn pri" href="#kontakt">Porozmawiajmy o projekcie</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div class="fg">
+                <div>
+                    <div class="logo" style="margin-bottom:12px"><img src="kigi.png" alt="Webbly" width="1520" height="434" loading="lazy" decoding="async"></div>
+                    <p style="max-width:36ch;margin:0">Nowoczesne strony internetowe i kreatywne rozwiązania cyfrowe dla
+                        biznesu.</p>
+                </div>
+                <div>
+                    <h4>Nawigacja</h4><a href="#o-mnie">O mnie</a><a href="#uslugi">Usługi</a><a
+                        href="#realizacje">Realizacje</a><a href="#kontakt">Kontakt</a>
+                </div>
+                <div>
+                    <h4>Kontakt</h4><span>e-mail: <a class="inl" href="mailto:webbly@example.com">webbly@example.com</a></span><br><span>nr tel.: <a class="inl" href="tel:+48505845107">+48 505 845 107</a></span><br><span>Social media:
+                        [LINKI]</span><br><span><a class="inl" href="polityka-prywatnosci.html">Polityka prywatności</a></span><br><span><button type="button" class="cc-link" data-cc-open aria-haspopup="dialog">Ustawienia cookies</button></span>
+                </div>
+            </div>
+            <div class="copy">© 2026 Webbly. Wszelkie prawa zastrzeżone.</div>
+        </div>
+    </footer>
+    <div class="mo" id="mo" aria-hidden="true">
+        <div class="md glass" role="dialog" aria-modal="true" aria-labelledby="mt" id="md"><button class="mx" id="mx"
+                aria-label="Zamknij podgląd">✕</button>
+            <div id="mb"></div>
+        </div>
+    </div>
+    <script>
+        const $ = s => document.querySelector(s), ic = p => `<div class="ico"><svg viewBox="0 0 24 24">${p}</svg></div>`;
+        const S = [["M3 5h18v12H3zM8 21h8M12 17v4", "Strony internetowe", "Profesjonalne strony dopasowane do charakteru i potrzeb Twojej firmy."], ["M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z", "Landing Page", "Nowoczesne strony nastawione na prezentację oferty i pozyskiwanie klientów."], ["M4 4h16v16H4zM4 10h16M10 10v10", "Projektowanie UI/UX", "Intuicyjne interfejsy, estetyka i wygoda użytkowania."], ["M21 12a9 9 0 11-3-6.7M21 4v5h-5", "Redesign stron", "Odświeżenie wyglądu i funkcjonalności istniejących witryn."], ["M6 3v8a3 3 0 006 0V3M9 3v18M17 3c-2 2-2 6 0 8v10", "Strony dla gastronomii", "Eleganckie strony dla restauracji, kawiarni i lokali usługowych."], ["M12 12a9 9 0 100-.1M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", "Wsparcie cyfrowe", "Pomoc w rozwoju obecności firmy w internecie."]];
+        $('#svc').innerHTML = S.map(x => `<article class="glass card rv">${ic(`<path d="${x[0]}"/>`)}<h3>${x[1]}</h3><p>${x[2]}</p></article>`).join('');
+        const P = [["Trattoria Angelino", "Gastronomia / Strona restauracji", "s1", "img/trattoria-angelino.webp", 1893], ["Niezłe Ziółko Cafe", "Gastronomia / Strona kawiarni", "s2", "img/niezle-ziolko-cafe.webp", 1905], ["Little Hell Pub", "Rozrywka / Strona baru", "s3", "img/little-hell.webp", 1905]];
+        $('#pf').innerHTML = P.map(x => `<article class="glass card pf rv" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Powiększ podgląd: ${x[0]}"><div style="padding:22px 22px 0"><div class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="scr ${x[2]} has-img"><img src="${x[3]}" alt="Zrzut ekranu strony ${x[0]}" width="${x[4]}" height="1080" loading="lazy" decoding="async"></div></div></div><div class="in"><div class="cat">${x[1]}</div><h3>${x[0]}</h3><p style="color:var(--t2);margin:10px 0 0;font-size:16px">Opis projektu do uzupełnienia.</p><div class="tech"><span>Technologie: HTML, CSS, JavaScript</span></div><a class="btn" href="#kontakt">Zapytaj o podobny projekt</a></div></article>`).join('');
+        $('#why').innerHTML = [["Strona, której klienci zaufają", "Pierwsze wrażenie decyduje, czy ktoś zostanie na stronie. Profesjonalny wygląd buduje wiarygodność Twojej firmy od pierwszego kliknięcia."], ["Projekt szyty na miarę Twojej marki", "Zaczynam od Twoich celów i klientów, dlatego strona wyróżnia Cię na tle konkurencji i nie przypomina gotowego szablonu."], ["Łatwiej Cię znaleźć i zapytać o ofertę", "Przejrzysta struktura prowadzi odwiedzających do tego, czego szukają, a strona wygląda i działa równie dobrze na telefonie, tablecie i komputerze."], ["Współpraca bez niepewności", "Rozmawiasz bezpośrednio ze mną, znasz kolejne etapy i zawsze wiesz, na jakim jesteśmy etapie – od pierwszej rozmowy po uruchomienie strony."]].map((x, i) => `<article class="glass card rv"><div class="num grad">0${i + 1}</div><div><h3>${x[0]}</h3><p>${x[1]}</p></div></article>`).join('');
+        $('#steps').innerHTML = [["Rozmowa", "Poznaję Twoje potrzeby, pomysł i oczekiwania."], ["Projekt", "Przygotowuję koncepcję wizualną i strukturę strony."], ["Realizacja", "Buduję stronę, dopracowuję szczegóły i testuję funkcjonalność."], ["Publikacja", "Wdrażam gotową stronę i pomagam w jej uruchomieniu."]].map((x, i) => `<div class="step"><div class="n">0${i + 1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+        // reveal
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15 });
+        document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el) });
+        // nav active
+        const secs = [...document.querySelectorAll('.links a')], map = new Map(secs.map(a => [a.getAttribute('href').slice(1), a]));
+        const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { secs.forEach(a => a.classList.remove('on')); const a = map.get(e.target.id); a && a.classList.add('on') } }), { rootMargin: '-45% 0px -50% 0px' });
+        ['start', 'o-mnie', 'uslugi', 'realizacje', 'dlaczego', 'kontakt'].forEach(id => so.observe(document.getElementById(id)));
+        // mobile menu
+        const mb = $('#menu'), lk = $('#links'); mb.onclick = () => { const o = lk.classList.toggle('open'); mb.setAttribute('aria-expanded', o) }; lk.onclick = e => { if (e.target.tagName === 'A') { lk.classList.remove('open'); mb.setAttribute('aria-expanded', false) } };
+        // progress + cursor light + parallax
+        addEventListener('scroll', () => { const h = document.documentElement; $('#prog').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%' }, { passive: true });
+        const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+        if (!rm) {
+            addEventListener('pointermove', e => { const c = $('#cur'); c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px'; const a = $('#art'); a.style.transform = `translate(${(e.clientX / innerWidth - .5) * -18}px,${(e.clientY / innerHeight - .5) * -18}px)` }, { passive: true });
+            document.querySelectorAll('.btn.pri').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .12}px,${(e.clientY - r.top - r.height / 2) * .2}px)` }); b.addEventListener('pointerleave', () => b.style.transform = '') })
+        }
+        // forms: client validation; delivery via mailto (no fake success)
+        const MAIL = 'webbly@example.com';
+        $('#p1').addEventListener('submit', e => {
+            e.preventDefault(); const f = e.target; if (f.web.value) return; let ok = true;
+            const chk = (el, msg, test) => { const er = el.parentNode.querySelector('.err'); const bad = !test(el.value.trim()); el.setAttribute('aria-invalid', bad); er.textContent = bad ? msg : ''; if (bad) ok = false };
+            chk(f.n, 'Podaj imię i nazwisko.', v => v.length > 1); chk(f.e, 'Podaj poprawny adres e-mail.', v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)); chk(f.s, 'Podaj temat wiadomości.', v => v.length > 2); chk(f.m, 'Opisz krótko swój projekt (min. 10 znaków).', v => v.length >= 10); chk(f.tel, 'Numer telefonu wygląda nieprawidłowo.', v => !v || /^[+\d\s()-]{7,}$/.test(v));
+            if (!ok) { $('#st').textContent = 'Popraw zaznaczone pola.'; return }
+            $('#st').textContent = 'Otwieram program pocztowy – wiadomość zostanie wysłana dopiero po jej zatwierdzeniu u Ciebie.';
+            location.href = `mailto:${MAIL}?subject=${encodeURIComponent(f.s.value)}&body=${encodeURIComponent(f.m.value + '\n\n' + f.n.value + '\n' + f.e.value + '\n' + f.tel.value)}`
+        });
+        new IntersectionObserver((es, o) => es.forEach(x => { if (x.isIntersecting) x.target.classList.add('in') }), { threshold: .4 }).observe($('#steps'));
+        // portfolio modal
+        (() => {
+            const mo = $('#mo'), md = $('#md'), mb = $('#mb'), mx = $('#mx'); let last = null;
+            const open = c => { last = c; const sh = c.querySelector('.shot').cloneNode(true), inn = c.querySelector('.in').cloneNode(true); inn.className = 'meta'; inn.querySelector('h3').id = 'mt'; inn.querySelectorAll('a').forEach(a => a.remove()); mb.replaceChildren(sh, inn); mo.classList.add('open'); mo.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); md.scrollTop = 0; mx.focus() };
+            const close = () => { if (!mo.classList.contains('open')) return; mo.classList.remove('open'); mo.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); last && last.focus({ preventScroll: true }) };
+            document.querySelectorAll('.pf').forEach(c => { c.addEventListener('click', () => open(c)); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c) } }) });
+            mx.onclick = close; mo.addEventListener('click', e => { if (e.target === mo) close() });
+            addEventListener('keydown', e => { if (!mo.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'Tab') { e.preventDefault(); mx.focus() } });
+        })();
+    </script>
+</body>
+
+</html>

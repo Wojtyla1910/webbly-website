@@ -1,0 +1,17 @@
+# Local Claude Code / editor settings
+.claude/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies / logs (not used by the site, kept out just in case)
+node_modules/
+*.log
+
+# Secrets
+.env
+.env.*

@@ -1,0 +1,11 @@
+# Static HTML site – no build step. index.html lives in the repository root.
+[build]
+  publish = "."
+  command = ""
+
+# Old homepage URL → new homepage (keeps existing links/bookmarks working)
+[[redirects]]
+  from = "/webbly.html"
+  to = "/"
+  status = 301
+  force = true

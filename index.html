@@ -1423,9 +1423,9 @@
             const setErr = (el, msg) => { el.setAttribute('aria-invalid', !!msg); el.parentNode.querySelector('.err').textContent = msg || '' };
             let busy = false;
 
-            // Cloudflare Turnstile (official script, explicit rendering) – loaded on the first interaction with the form,
-            // invisible unless Cloudflare needs an interactive challenge. Only the public SITE key lives here; the secret key
-            // belongs in the Formspree form settings (server-side verification).
+            // Cloudflare Turnstile (official script, explicit rendering) – loaded when the contact form approaches the viewport
+            // (or on first interaction) and always visible above the submit button. Only the public SITE key lives here; the
+            // secret key belongs in the Formspree form settings (server-side verification).
             const tsKey = (f.dataset.turnstileSitekey || '').trim(); let tsId = null, tsLoading = null, tsToken = '', tsErr = '', tsWake = null;
             const tsSet = (token, err) => { tsToken = token || ''; tsErr = err || ''; if (tsWake) { const w = tsWake; tsWake = null; w() } };
             const tsReset = () => { tsToken = ''; try { turnstile.reset(tsId) } catch (er) { } };
@@ -1434,7 +1434,9 @@
                     window.onTsLoad = () => {
                         try {
                             tsId = turnstile.render('#ts', {
-                                sitekey: tsKey, theme: 'dark', appearance: 'interaction-only', language: 'pl', action: 'contact',
+                                sitekey: tsKey, theme: 'dark', appearance: 'always', language: 'pl', action: 'contact',
+                                size: document.getElementById('ts').clientWidth >= 300 ? 'normal' : 'compact', // never overflow narrow phones
+                                'refresh-expired': 'auto', 'refresh-timeout': 'auto', retry: 'auto',
                                 callback: t => tsSet(t),                         // token issued
                                 'expired-callback': () => tsSet(''),             // token expired (≈300 s) – Turnstile refreshes it automatically
                                 'timeout-callback': () => tsSet(''),             // interactive challenge not solved in time – refreshed automatically
@@ -1456,7 +1458,11 @@
                 if (tsToken) return tsToken;
                 throw { msg: tsErr ? 'Weryfikacja antyspamowa nie powiodła się (kod ' + tsErr + ').' : 'Weryfikacja antyspamowa nie została ukończona – jeśli nad przyciskiem pojawiło się pole weryfikacji, zaznacz je i wyślij ponownie.' }
             };
-            if (tsKey) f.addEventListener('focusin', () => { const p = loadTs(); if (p) p.catch(() => { }) }, { once: true });
+            if (tsKey) {
+                const warm = () => { const p = loadTs(); if (p) p.catch(() => { }) };
+                f.addEventListener('focusin', warm, { once: true });
+                if ('IntersectionObserver' in window) { const tio = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { tio.disconnect(); warm() } }, { rootMargin: '300px 0px' }); tio.observe(f) } else warm();
+            }
 
             f.addEventListener('submit', async e => {
                 e.preventDefault(); if (busy) return; if (f._gotcha.value) return; let ok = true;

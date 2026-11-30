@@ -586,9 +586,9 @@
                         wyłącznie mnie i mojemu dostawcy poczty lub telefonii.</p>
                     <p>W celu ochrony przed spamem formularz zawiera ukryte pole-pułapkę, Formspree stosuje własne
                         mechanizmy filtrowania spamu, a dodatkowo korzystam z usługi <strong>Cloudflare Turnstile</strong>
-                        (Cloudflare, Inc.). Skrypt Turnstile jest ładowany dopiero wtedy, gdy zaczniesz wypełniać formularz.
-                        Analizuje on wybrane informacje techniczne o przeglądarce i urządzeniu, aby odróżnić człowieka od
-                        bota, i zwykle działa niewidocznie. Szczegóły: <a
+                        (Cloudflare, Inc.). Skrypt Turnstile jest ładowany dopiero wtedy, gdy przewiniesz stronę do formularza
+                        kontaktowego. Analizuje on wybrane informacje techniczne o przeglądarce i urządzeniu, aby odróżnić
+                        człowieka od bota; nad przyciskiem wysyłki widoczne jest wtedy pole weryfikacji. Szczegóły: <a
                             href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank"
                             rel="noopener">polityka prywatności Cloudflare Turnstile</a>. <span class="todo">[DO
                             WERYFIKACJI: podstawa prawna i ewentualne informacje zapisywane przez Turnstile w
@@ -689,8 +689,9 @@
 
                 <section id="zewnetrzne">
                     <h2><span class="n grad">10</span>Usługi zewnętrzne i odbiorcy danych</h2>
-                    <p>Strona nie ładuje skryptów, czcionek ani innych zasobów z serwerów firm trzecich podczas zwykłego
-                        przeglądania. Dane wpisane w formularz kontaktowy są wysyłane do usługi Formspree dopiero po
+                    <p>Strona nie ładuje skryptów, czcionek ani innych zasobów z serwerów firm trzecich, z wyjątkiem
+                        skryptu Cloudflare Turnstile, który jest ładowany po przewinięciu strony do formularza kontaktowego.
+                        Dane wpisane w formularz kontaktowy są wysyłane do usługi Formspree dopiero po
                         kliknięciu „Wyślij wiadomość”. Twoje dane mogą zostać udostępnione podmiotom, które świadczą na
                         moją rzecz usługi niezbędne do działania Strony i prowadzenia korespondencji:</p>
                     <ul>
@@ -699,7 +700,7 @@
                                 POTWIERDZENIA: podstawa przekazania danych poza EOG – sprawdź umowę powierzenia (DPA) i
                                 aktualny status dostawcy]</span>,</li>
                         <li><strong>Cloudflare, Inc.</strong> – ochrona formularza kontaktowego przed spamem (Cloudflare
-                            Turnstile), uruchamiana dopiero po rozpoczęciu wypełniania formularza. Dostawca ma siedzibę w
+                            Turnstile), uruchamiana dopiero po przewinięciu strony do formularza kontaktowego. Dostawca ma siedzibę w
                             USA <span class="todo">[DO POTWIERDZENIA: podstawa przekazania danych poza EOG]</span>,</li>
                         <li><strong>dostawca hostingu Strony</strong> – <span class="todo">[NAZWA DOSTAWCY – DO
                                 UZUPEŁNIENIA]</span>. Serwer hostingu może automatycznie rejestrować w logach dane

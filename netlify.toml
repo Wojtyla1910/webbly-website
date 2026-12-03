@@ -3,6 +3,15 @@
   publish = "."
   command = ""
 
+# Default Netlify subdomain → production domain (path and query string are kept).
+# Matches only the webblypl.netlify.app host, so webblystudio.pl, the www → apex redirect
+# and deploy previews (deploy-preview-N--webblypl.netlify.app) are not affected.
+[[redirects]]
+  from = "https://webblypl.netlify.app/*"
+  to = "https://webblystudio.pl/:splat"
+  status = 301
+  force = true
+
 # Old homepage URL → new homepage (keeps existing links/bookmarks working)
 [[redirects]]
   from = "/webbly.html"

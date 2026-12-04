@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Tworzenie stron internetowych dla firm – Białystok | Webbly</title>
+    <title>Tworzenie stron internetowych dla firm | Webbly</title>
     <meta name="description" content="Projektuję i tworzę strony internetowe dla firm z Białegostoku, Podlasia i całej Polski: strony firmowe, landing page, redesign i strony dla gastronomii.">
     <link rel="canonical" href="https://webblystudio.pl/">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Webbly">
     <meta property="og:locale" content="pl_PL">
-    <meta property="og:title" content="Tworzenie stron internetowych dla firm – Białystok | Webbly">
+    <meta property="og:title" content="Tworzenie stron internetowych dla firm | Webbly">
     <meta property="og:description" content="Projektuję i tworzę strony internetowe dla firm z Białegostoku, Podlasia i całej Polski: strony firmowe, landing page, redesign i strony dla gastronomii.">
     <meta property="og:url" content="https://webblystudio.pl/">
     <meta property="og:image" content="https://webblystudio.pl/img/og-image.jpg">
@@ -24,7 +24,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Webbly – nowoczesne strony internetowe dla firm">
     <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://webblystudio.pl/#organization","name":"Webbly","url":"https://webblystudio.pl/","logo":{"@type":"ImageObject","url":"https://webblystudio.pl/img/favicon-192.png","width":192,"height":192},"description":"Projektowanie i tworzenie nowoczesnych stron internetowych dla firm z Białegostoku, województwa podlaskiego i całej Polski.","founder":{"@type":"Person","name":"Wojciech Łoś"},"email":"kontakt@webblystudio.pl","telephone":"+48505845107","contactPoint":{"@type":"ContactPoint","telephone":"+48505845107","contactType":"customer service","availableLanguage":"Polish"},"areaServed":[{"@type":"City","name":"Białystok"},{"@type":"AdministrativeArea","name":"województwo podlaskie"},{"@type":"Country","name":"Polska"}],"knowsAbout":["Tworzenie stron internetowych","Projektowanie stron internetowych","Landing page","Projektowanie UI/UX","Redesign stron internetowych"]},{"@type":"WebSite","@id":"https://webblystudio.pl/#website","url":"https://webblystudio.pl/","name":"Webbly","inLanguage":"pl-PL","publisher":{"@id":"https://webblystudio.pl/#organization"}},{"@type":"WebPage","@id":"https://webblystudio.pl/#webpage","url":"https://webblystudio.pl/","name":"Tworzenie stron internetowych dla firm – Białystok | Webbly","description":"Projektuję i tworzę strony internetowe dla firm z Białegostoku, Podlasia i całej Polski: strony firmowe, landing page, redesign i strony dla gastronomii.","inLanguage":"pl-PL","isPartOf":{"@id":"https://webblystudio.pl/#website"},"about":{"@id":"https://webblystudio.pl/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://webblystudio.pl/img/og-image.jpg","width":1200,"height":630}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://webblystudio.pl/#organization","name":"Webbly","url":"https://webblystudio.pl/","logo":{"@type":"ImageObject","url":"https://webblystudio.pl/img/favicon-192.png","width":192,"height":192},"description":"Projektowanie i tworzenie nowoczesnych stron internetowych dla firm z Białegostoku, województwa podlaskiego i całej Polski.","founder":{"@type":"Person","name":"Wojciech Łoś"},"email":"kontakt@webblystudio.pl","telephone":"+48505845107","contactPoint":{"@type":"ContactPoint","telephone":"+48505845107","contactType":"customer service","availableLanguage":"Polish"},"areaServed":[{"@type":"City","name":"Białystok"},{"@type":"AdministrativeArea","name":"województwo podlaskie"},{"@type":"Country","name":"Polska"}],"knowsAbout":["Tworzenie stron internetowych","Projektowanie stron internetowych","Landing page","Projektowanie UI/UX","Redesign stron internetowych"]},{"@type":"WebSite","@id":"https://webblystudio.pl/#website","url":"https://webblystudio.pl/","name":"Webbly","inLanguage":"pl-PL","publisher":{"@id":"https://webblystudio.pl/#organization"}},{"@type":"WebPage","@id":"https://webblystudio.pl/#webpage","url":"https://webblystudio.pl/","name":"Tworzenie stron internetowych dla firm | Webbly","description":"Projektuję i tworzę strony internetowe dla firm z Białegostoku, Podlasia i całej Polski: strony firmowe, landing page, redesign i strony dla gastronomii.","inLanguage":"pl-PL","isPartOf":{"@id":"https://webblystudio.pl/#website"},"about":{"@id":"https://webblystudio.pl/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://webblystudio.pl/img/og-image.jpg","width":1200,"height":630}}]}</script>
     <script>document.documentElement.classList.add('js')</script>
     <link rel="stylesheet" href="consent/consent.css">
     <script src="consent/consent.js"></script>
@@ -526,6 +526,21 @@
             line-height: 1.6
         }
 
+        /* contextual link to a landing page inside a service card */
+        .card .more {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--cy);
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px
+        }
+
+        .card .more:hover {
+            color: var(--t1)
+        }
+
         .price-note {
             color: var(--t3);
             font-size: 14px;
@@ -752,7 +767,7 @@
 
         .fg {
             display: grid;
-            grid-template-columns: 1.4fr 1fr 1fr;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
             gap: 36px
         }
 
@@ -1644,8 +1659,9 @@
                         projektowania i tworzenia stron internetowych. Każdą stronę osobiście projektuję, koduję
                         i nadzoruję – od pierwszej rozmowy po publikację. Rozmawiasz bezpośrednio z osobą, która
                         odpowiada za Twój projekt, a każda realizacja dostaje moją pełną uwagę.</p>
-                    <p class="lead">Z klientami z Białegostoku i okolic mogę spotkać się osobiście, a z firmami
-                        z całego województwa podlaskiego i całej Polski współpracuję zdalnie.</p>
+                    <p class="lead">Z klientami z <a href="/strony-internetowe-bialystok">Białegostoku i okolic</a> mogę
+                        spotkać się osobiście, a z firmami z całego województwa podlaskiego i całej Polski współpracuję
+                        zdalnie.</p>
                     <div class="chips"><span>Projekt i kod osobiście</span><span>Bezpośredni kontakt</span><span>Osobista
                             odpowiedzialność</span><span>Indywidualne podejście</span><span>Dbałość o detale</span></div>
                 </div>
@@ -1664,7 +1680,7 @@
                     <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z"/></svg></div><h3>Landing Page</h3><p>Nowoczesne strony nastawione na prezentację oferty i pozyskiwanie klientów.</p><p class="price">1&nbsp;000&#8288;–&#8288;1&nbsp;600&nbsp;zł</p></article>
                     <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></div><h3>Projektowanie UI/UX</h3><p>Intuicyjne interfejsy, estetyka i wygoda użytkowania.</p></article>
                     <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7M21 4v5h-5"/></svg></div><h3>Redesign stron</h3><p>Odświeżenie wyglądu i funkcjonalności istniejących witryn.</p><p class="price">od&nbsp;1&nbsp;300&nbsp;zł</p></article>
-                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a3 3 0 006 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"/></svg></div><h3>Strony dla gastronomii</h3><p>Eleganckie strony dla restauracji, kawiarni i lokali usługowych.</p><p class="price">1&nbsp;300&#8288;–&#8288;2&nbsp;600&nbsp;zł</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a3 3 0 006 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"/></svg></div><h3>Strony dla gastronomii</h3><p>Eleganckie strony dla restauracji, kawiarni i lokali usługowych.</p><p class="price">1&nbsp;300&#8288;–&#8288;2&nbsp;600&nbsp;zł</p><a class="more" href="/strony-dla-restauracji">Więcej o stronach dla restauracji →</a></article>
                     <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a9 9 0 100-.1M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Domena, hosting i wsparcie</h3><p>Pomagam skonfigurować domenę, hosting i DNS na Twoich kontach, publikuję stronę i podłączam ją do domeny. Wsparcie po publikacji ustalamy indywidualnie.</p><p class="price">wycena indywidualna</p></article>
                 </div>
                 <p class="price-note rv">Podane kwoty to orientacyjne widełki cenowe, a nie stała cena każdego projektu.
@@ -1679,7 +1695,8 @@
                 <p class="lead rv">Autorskie projekty koncepcyjne – strony, które zaprojektowałem i zbudowałem z własnej inicjatywy
                     dla istniejących lokali, a nie na ich zlecenie. Pokazują, jak pracuję i co mogę przygotować dla Twojej firmy.
                     Dane kontaktowe na stronach demonstracyjnych są przykładowe, a formularze rezerwacji pełnią wyłącznie
-                    funkcję demonstracyjną.</p>
+                    funkcję demonstracyjną. Więcej o tym, co przygotowuję dla lokali, przeczytasz na stronie
+                    <a href="/strony-dla-restauracji">strony internetowe dla restauracji</a>.</p>
                 <div class="pf-list" id="pf">
                     <article class="glass card pf pf-row rv" aria-labelledby="pf-t1">
                         <button class="pf-stage" type="button" aria-haspopup="dialog" aria-label="Powiększ podgląd projektu Trattoria Angelino">
@@ -1893,6 +1910,9 @@
                 <div>
                     <h2 class="fh">Nawigacja</h2><a href="#o-mnie">O mnie</a><a href="#uslugi">Usługi</a><a
                         href="#realizacje">Realizacje</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a>
+                </div>
+                <div>
+                    <h2 class="fh">Oferta</h2><a href="/strony-internetowe-bialystok">Strony internetowe Białystok</a><a href="/strony-dla-restauracji">Strony dla restauracji</a>
                 </div>
                 <div>
                     <h2 class="fh">Kontakt</h2><span>e-mail: <a class="inl" href="mailto:kontakt@webblystudio.pl">kontakt@webblystudio.pl</a></span><br><span>nr tel.: <a class="inl" href="tel:+48505845107">+48 505 845 107</a></span><br><span><a class="inl" href="/polityka-prywatnosci">Polityka prywatności</a></span><br><span><button type="button" class="cc-link" data-cc-open aria-haspopup="dialog">Ustawienia cookies</button></span>

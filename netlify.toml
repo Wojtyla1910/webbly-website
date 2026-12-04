@@ -26,6 +26,19 @@
   status = 301
   force = true
 
+# Landing pages: old .html URLs → clean canonical URLs (query string is kept)
+[[redirects]]
+  from = "/strony-dla-restauracji.html"
+  to = "/strony-dla-restauracji"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/strony-internetowe-bialystok.html"
+  to = "/strony-internetowe-bialystok"
+  status = 301
+  force = true
+
 # Images: cache for 7 days (file names change when images are replaced, e.g. *-desktop.webp)
 [[headers]]
   for = "/img/*"

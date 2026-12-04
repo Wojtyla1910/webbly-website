@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Strony internetowe dla restauracji i kawiarni | Webbly</title>
+    <meta name="description" content="Strony dla restauracji, kawiarni i barów: menu czytelne na telefonie, godziny, dojazd i zapytania o rezerwację. Zobacz projekty koncepcyjne i ceny.">
+    <link rel="canonical" href="https://webblystudio.pl/strony-dla-restauracji">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#040612">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Webbly">
+    <meta property="og:locale" content="pl_PL">
+    <meta property="og:title" content="Strony internetowe dla restauracji i kawiarni | Webbly">
+    <meta property="og:description" content="Menu czytelne na telefonie, godziny, dojazd i zapytania o rezerwację – strony dla restauracji, kawiarni i barów z całej Polski.">
+    <meta property="og:url" content="https://webblystudio.pl/strony-dla-restauracji">
+    <meta property="og:image" content="https://webblystudio.pl/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Webbly – nowoczesne strony internetowe dla firm">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://webblystudio.pl/strony-dla-restauracji#webpage","url":"https://webblystudio.pl/strony-dla-restauracji","name":"Strony internetowe dla restauracji i kawiarni | Webbly","description":"Strony dla restauracji, kawiarni i barów: menu czytelne na telefonie, godziny, dojazd i zapytania o rezerwację. Zobacz projekty koncepcyjne i ceny.","inLanguage":"pl-PL","isPartOf":{"@id":"https://webblystudio.pl/#website"},"about":{"@id":"https://webblystudio.pl/strony-dla-restauracji#service"},"breadcrumb":{"@id":"https://webblystudio.pl/strony-dla-restauracji#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://webblystudio.pl/img/og-image.jpg","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://webblystudio.pl/strony-dla-restauracji#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://webblystudio.pl/"},{"@type":"ListItem","position":2,"name":"Strony dla restauracji","item":"https://webblystudio.pl/strony-dla-restauracji"}]},{"@type":"Service","@id":"https://webblystudio.pl/strony-dla-restauracji#service","name":"Strony internetowe dla restauracji, kawiarni i barów","serviceType":"Projektowanie i tworzenie stron internetowych dla gastronomii","description":"Projektowanie i kodowanie stron internetowych dla lokali gastronomicznych: menu jako tekst strony, godziny otwarcia, dojazd, galeria i formularz zapytania o rezerwację.","url":"https://webblystudio.pl/strony-dla-restauracji","provider":{"@id":"https://webblystudio.pl/#organization"},"areaServed":{"@type":"Country","name":"Polska"},"audience":{"@type":"BusinessAudience","audienceType":"Restauracje, kawiarnie i bary"}},{"@type":"Organization","@id":"https://webblystudio.pl/#organization","name":"Webbly","url":"https://webblystudio.pl/"}]}</script>
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="consent/consent.css">
+    <script src="consent/consent.js"></script>
+    <script src="consent/consent-ui.js" defer></script>
+    <style>
+        /* design tokens, base styles and shared components copied from index.html */
+        :root {
+            --bg: #040612;
+            --bg2: #070B1B;
+            --bg3: #0B1026;
+            --b1: #087BFF;
+            --b2: #00A8FF;
+            --p1: #703BFF;
+            --p2: #A855F7;
+            --cy: #69E6FF;
+            --t1: #F5F7FF;
+            --t2: #A5B0C8;
+            --t3: #75829E;
+            --g: linear-gradient(110deg, #00A8FF, #703BFF 60%, #A855F7);
+            --glass: rgba(16, 22, 48, .55);
+            --bd: rgba(130, 150, 255, .18);
+            color-scheme: dark;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--t1);
+            font: 400 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+            overflow-x: hidden
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Segoe UI", system-ui, sans-serif;
+            line-height: 1.08;
+            margin: 0;
+            letter-spacing: -.02em
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--cy);
+            outline-offset: 3px;
+            border-radius: 6px
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        section {
+            position: relative;
+            padding: 110px 0
+        }
+
+        .glass {
+            background: var(--glass);
+            border: 1px solid var(--bd);
+            border-radius: 22px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 20px 50px -20px #000, inset 0 1px 0 rgba(255, 255, 255, .08)
+        }
+
+        .grad {
+            background: var(--g);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: sh 6s linear infinite
+        }
+
+        @keyframes sh {
+            to {
+                background-position: -200% 0
+            }
+        }
+
+        .eyebrow {
+            font-size: 13px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--cy);
+            margin-bottom: 16px
+        }
+
+        h2 {
+            font-size: clamp(32px, 5vw, 54px);
+            margin-bottom: 18px
+        }
+
+        .lead {
+            color: var(--t2);
+            max-width: 60ch
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 26px;
+            border-radius: 999px;
+            font-weight: 600;
+            border: 1px solid var(--bd);
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--t1);
+            background: transparent;
+            transition: transform .2s, box-shadow .3s;
+            min-height: 48px
+        }
+
+        .btn.pri {
+            background: var(--g);
+            border-color: transparent;
+            box-shadow: 0 10px 30px -8px rgba(112, 59, 255, .6)
+        }
+
+        .btn:hover {
+            box-shadow: 0 12px 34px -8px rgba(0, 168, 255, .55)
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            opacity: .35
+        }
+
+        /* nav */
+        nav {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1100px, calc(100% - 24px));
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px 10px 20px;
+            border-radius: 999px;
+            background: rgba(7, 11, 27, .6);
+            border: 1px solid var(--bd);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 0 30px -10px rgba(112, 59, 255, .5)
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -.02em
+        }
+
+        .logo svg {
+            width: 30px;
+            height: 30px
+        }
+
+        .links {
+            display: flex;
+            gap: 4px
+        }
+
+        .links a {
+            padding: 8px 14px;
+            border-radius: 999px;
+            color: var(--t2);
+            font-size: 15px;
+            transition: .2s
+        }
+
+        .links a:hover,
+        .links a.on {
+            color: var(--t1);
+            background: rgba(112, 59, 255, .18)
+        }
+
+        .menu {
+            display: none;
+            background: none;
+            border: 1px solid var(--bd);
+            color: var(--t1);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer
+        }
+
+        .nav-cta {
+            padding: 10px 20px;
+            min-height: 44px
+        }
+
+        .prog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--g);
+            width: 0;
+            z-index: 60
+        }
+
+        /* about */
+        .split {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 56px;
+            align-items: center
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 26px
+        }
+
+        .chips span {
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--bd);
+            background: rgba(112, 59, 255, .1);
+            font-size: 15px
+        }
+
+        /* cards */
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 48px
+        }
+
+        .card {
+            padding: 30px;
+            transition: transform .3s, border-color .3s, box-shadow .3s;
+            position: relative;
+            overflow: hidden
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(139, 92, 246, .6);
+            box-shadow: 0 30px 60px -25px rgba(112, 59, 255, .7)
+        }
+
+        .ico {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, rgba(8, 123, 255, .25), rgba(168, 85, 247, .25));
+            border: 1px solid var(--bd);
+            margin-bottom: 20px
+        }
+
+        .ico svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--cy);
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .card h3 {
+            font-size: 21px;
+            margin-bottom: 10px
+        }
+
+        .card p {
+            color: var(--t2);
+            margin: 0;
+            font-size: 16px
+        }
+
+        /* approved starting price ranges in service cards */
+        .card .price {
+            margin-top: 14px;
+            color: var(--cy);
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6
+        }
+
+        .price-note {
+            color: var(--t3);
+            font-size: 14px;
+            max-width: 80ch;
+            margin: 28px 0 0
+        }
+
+        /* portfolio */
+        .pf .cat {
+            font-size: 13px;
+            color: var(--cy);
+            margin-bottom: 6px
+        }
+
+        .tech {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 16px 0 20px
+        }
+
+        .tech span {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--bd);
+            color: var(--t2)
+        }
+
+        /* why */
+        .why {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 48px
+        }
+
+        .why .card {
+            display: flex;
+            gap: 22px
+        }
+
+        .num {
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1
+        }
+
+        /* steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-top: 60px;
+            position: relative
+        }
+
+        .steps::before {
+            content: "";
+            position: absolute;
+            top: 22px;
+            left: 5%;
+            height: 2px;
+            width: 0;
+            background: var(--g);
+            transition: width 1.6s ease;
+            z-index: 0
+        }
+
+        .steps.in::before {
+            width: 90%
+        }
+
+        .step {
+            position: relative;
+            z-index: 1
+        }
+
+        .step .n {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--bg3);
+            border: 1px solid var(--p2);
+            font-weight: 700;
+            margin-bottom: 18px
+        }
+
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 8px
+        }
+
+        .step p {
+            margin: 0;
+            color: var(--t2);
+            font-size: 16px
+        }
+
+        .final {
+            padding: 70px 40px;
+            text-align: center;
+            overflow: hidden;
+            position: relative
+        }
+
+        .final h2 {
+            max-width: 18ch;
+            margin: 0 auto 16px
+        }
+
+        footer {
+            border-top: 1px solid var(--bd);
+            padding: 60px 0 40px;
+            background: var(--bg2);
+            color: var(--t2);
+            font-size: 15px
+        }
+
+        .fg {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 36px
+        }
+
+        .fg h4,
+        .fg .fh {
+            font-size: 1em;
+            line-height: inherit;
+            letter-spacing: normal;
+            font-weight: 700;
+            margin: 0 0 12px;
+            color: var(--t1)
+        }
+
+        .fg a {
+            display: block;
+            padding: 4px 0
+        }
+
+        .fg a:hover {
+            color: var(--cy)
+        }
+
+        .copy {
+            margin-top: 40px;
+            color: var(--t3);
+            font-size: 14px
+        }
+
+        .rv {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .8s, transform .8s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        #cur {
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            margin: -210px 0 0 -210px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(112, 59, 255, .16), transparent 65%);
+            pointer-events: none;
+            z-index: 1;
+            left: -999px;
+            top: 0
+        }
+
+        @media(max-width:960px) {
+
+            .hero,
+            .split {
+                grid-template-columns: 1fr
+            }
+
+            .grid3 {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                padding-left: 8px
+            }
+
+            .steps::before {
+                left: 30px;
+                top: 0;
+                width: 2px;
+                height: 0;
+                transition: height 1.6s
+            }
+
+            .steps.in::before {
+                width: 2px;
+                height: 92%
+            }
+
+            .step {
+                padding-left: 64px
+            }
+
+            .step .n {
+                position: absolute;
+                left: 0;
+                top: 0
+            }
+
+            .fg {
+                grid-template-columns: 1fr
+            }
+
+            .art {
+                max-width: 380px
+            }
+
+            .portrait {
+                max-width: 340px
+            }
+        }
+
+        @media(max-width:960px) {
+            .links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                padding: 12px;
+                border-radius: 22px;
+                background: rgba(7, 11, 27, .94);
+                border: 1px solid var(--bd)
+            }
+
+            .links.open {
+                display: flex
+            }
+
+            .menu {
+                display: block
+            }
+
+            .nav-cta {
+                display: none
+            }
+
+            .links a {
+                padding: 14px 16px
+            }
+        }
+
+        @media(max-width:640px) {
+            section {
+                padding: 76px 0
+            }
+
+            .grid3,
+            .why,
+            .row {
+                grid-template-columns: 1fr
+            }
+
+            .form {
+                padding: 22px
+            }
+
+            .final {
+                padding: 48px 22px
+            }
+
+            #cur {
+                display: none
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important
+            }
+
+            .rv {
+                opacity: 1;
+                transform: none
+            }
+
+            h1 span.l i {
+                transform: none
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+
+        @media(max-width:400px) {
+            .wrap {
+                padding: 0 18px
+            }
+
+            h1 {
+                font-size: clamp(28px, 9vw, 40px)
+            }
+
+            h2 {
+                font-size: clamp(26px, 8vw, 32px)
+            }
+
+            .hero p.lead {
+                font-size: 17px
+            }
+
+            .card {
+                padding: 22px
+            }
+
+            .why .card {
+                flex-direction: column;
+                gap: 10px
+            }
+
+            .form {
+                padding: 18px
+            }
+
+            .final {
+                padding: 40px 16px
+            }
+
+            .logo {
+                font-size: 17px
+            }
+        }
+
+        @media(min-width:1600px) {
+            .wrap {
+                max-width: 1280px
+            }
+        }
+
+        .fg>div {
+            min-width: 0;
+            overflow-wrap: anywhere
+        }
+
+        img,
+        svg {
+            max-width: 100%
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .mo,
+            .md {
+                transition: none !important
+            }
+
+            .pf .dev-phone {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        /* brand logo (kigi.png has built-in transparent padding, so it is offset with negative margins instead of cropping the file) */
+        .logo img {
+            --lh: 58px;
+            display: block;
+            height: var(--lh);
+            width: auto;
+            max-width: none;
+            aspect-ratio: 1520 / 434;
+            margin: -6px 0 -6px calc(var(--lh) * -.36)
+        }
+
+        nav .logo {
+            flex: 0 0 auto
+        }
+
+        @media(max-width:400px) {
+            .logo img {
+                --lh: 52px
+            }
+        }
+
+        /* ---------- portfolio: desktop monitor + smartphone mockups ---------- */
+        .pf-list {
+            display: grid;
+            gap: 28px;
+            margin-top: 48px
+        }
+
+        .pf {
+            padding: 0;
+            overflow: hidden
+        }
+
+        .pf-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+            align-items: center
+        }
+
+        .pf-row:nth-child(even) {
+            grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr)
+        }
+
+        .pf-row:nth-child(even) .pf-stage {
+            order: 2
+        }
+
+        .pf .in {
+            padding: 34px 40px 34px 8px
+        }
+
+        .pf-row:nth-child(even) .in {
+            padding: 34px 8px 34px 40px
+        }
+
+        .pf .in h3 {
+            font-size: clamp(24px, 2.6vw, 32px)
+        }
+
+        .pf-desc {
+            color: var(--t2);
+            margin: 12px 0 0;
+            font-size: 16px
+        }
+
+        .pf-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap
+        }
+
+        .pf-stage {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 36px 30px 32px;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: zoom-in
+        }
+
+        .pf-stage:focus-visible {
+            outline: 2px solid var(--cy);
+            outline-offset: -8px;
+            border-radius: 20px
+        }
+
+        .dev,
+        .dev span {
+            display: block
+        }
+
+        .dev {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 11.2;
+            container-type: inline-size
+        }
+
+        .dev-monitor {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 84%;
+            transition: transform .7s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .dev-bezel {
+            padding: 1.8cqw 1.8cqw 2.6cqw;
+            border-radius: 1.6cqw;
+            background: linear-gradient(160deg, #1b2244, #090d20);
+            border: 1px solid rgba(130, 150, 255, .22);
+            box-shadow: 0 30px 60px -28px #000, 0 0 50px -24px rgba(112, 59, 255, .6), inset 0 1px 0 rgba(255, 255, 255, .08)
+        }
+
+        .dev-screen {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            border-radius: .7cqw;
+            overflow: hidden;
+            background: var(--bg3)
+        }
+
+        .dev-screen::after,
+        .dev-phone-screen::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, rgba(255, 255, 255, .08), transparent 38%);
+            pointer-events: none
+        }
+
+        .dev-screen img,
+        .dev-phone-screen img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform .9s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .dev-neck {
+            width: 15%;
+            margin: 0 auto;
+            padding-top: 6.5%;
+            background: linear-gradient(180deg, #151b38, #0b1026);
+            clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%)
+        }
+
+        .dev-base {
+            width: 34%;
+            height: 1cqw;
+            min-height: 5px;
+            margin: 0 auto;
+            border-radius: .8cqw .8cqw .4cqw .4cqw;
+            background: linear-gradient(180deg, #1d2449, #0b1026);
+            border: 1px solid rgba(130, 150, 255, .18);
+            box-shadow: 0 14px 24px -10px #000
+        }
+
+        .dev-phone {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 23%;
+            transition: transform 1s .2s cubic-bezier(.2, .8, .2, 1), opacity .8s .2s
+        }
+
+        .pf.rv .dev-phone {
+            opacity: 0;
+            transform: translate(14%, 6%)
+        }
+
+        .pf.rv.in .dev-phone {
+            opacity: 1;
+            transform: none
+        }
+
+        .dev-phone-body {
+            padding: .9cqw;
+            border-radius: 3.6cqw;
+            background: linear-gradient(160deg, #222a52, #080b1c);
+            border: 1px solid rgba(130, 150, 255, .3);
+            box-shadow: -18px 26px 50px -18px rgba(0, 0, 0, .85), 0 0 40px -18px rgba(0, 168, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .1);
+            animation: pf-float 7s ease-in-out infinite
+        }
+
+        .dev-phone-screen {
+            position: relative;
+            aspect-ratio: 390 / 844;
+            border-radius: 2.8cqw;
+            overflow: hidden;
+            background: #000
+        }
+
+        .dev-phone-screen::before {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            top: .9cqw;
+            left: 50%;
+            width: 30%;
+            height: 1.3cqw;
+            transform: translateX(-50%);
+            border-radius: 99px;
+            background: #05060d
+        }
+
+        @keyframes pf-float {
+            50% {
+                transform: translateY(-.8cqw)
+            }
+        }
+
+        .pf-stage:hover .dev-monitor,
+        .pf-stage:focus-visible .dev-monitor {
+            transform: translateY(-.6cqw)
+        }
+
+        .pf-stage:hover .dev-screen img {
+            transform: scale(1.03)
+        }
+
+        .pf-stage:hover .dev-phone,
+        .pf-stage:focus-visible .dev-phone {
+            transform: translate(-1.2cqw, -1.6cqw)
+        }
+
+        .md .dev {
+            margin: 6px 0 4px
+        }
+
+        @media(max-width:960px) {
+
+            .pf-row,
+            .pf-row:nth-child(even) {
+                grid-template-columns: 1fr
+            }
+
+            .pf-row:nth-child(even) .pf-stage {
+                order: 0
+            }
+
+            .pf .in,
+            .pf-row:nth-child(even) .in {
+                padding: 4px 30px 30px
+            }
+
+            .pf-stage {
+                padding: 30px 30px 18px
+            }
+        }
+
+        @media(max-width:640px) {
+            .pf-stage {
+                padding: 22px 16px 10px
+            }
+
+            .dev {
+                aspect-ratio: 16 / 12.4
+            }
+
+            .dev-monitor {
+                width: 80%
+            }
+
+            .dev-phone {
+                width: 28%
+            }
+
+            .pf .in,
+            .pf-row:nth-child(even) .in {
+                padding: 4px 20px 24px
+            }
+        }
+
+        @media(max-width:400px) {
+            .pf-stage {
+                padding: 20px 10px 8px
+            }
+
+            .dev-phone {
+                width: 30%
+            }
+        }
+
+        /* ---------- FAQ accordion ---------- */
+        .lead a {
+            color: var(--cy);
+            text-decoration: underline;
+            text-underline-offset: 3px
+        }
+
+        .faq {
+            display: grid;
+            gap: 12px;
+            margin-top: 40px;
+            max-width: 900px
+        }
+
+        .faq-item {
+            background: var(--glass);
+            border: 1px solid var(--bd);
+            border-radius: 18px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+            transition: border-color .3s, box-shadow .3s
+        }
+
+        .faq-item.open {
+            border-color: rgba(168, 85, 247, .5);
+            box-shadow: 0 24px 50px -30px rgba(112, 59, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .06)
+        }
+
+        .faq-h {
+            margin: 0;
+            font-size: inherit;
+            line-height: inherit;
+            letter-spacing: normal
+        }
+
+        .faq-q {
+            width: 100%;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 18px 22px 18px 24px;
+            border: 0;
+            border-radius: 18px;
+            background: none;
+            color: var(--t1);
+            font: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.4;
+            text-align: left;
+            cursor: pointer
+        }
+
+        .faq-ic {
+            position: relative;
+            flex: 0 0 auto;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--bd);
+            transition: transform .4s cubic-bezier(.2, .8, .2, 1), background .3s, border-color .3s
+        }
+
+        .faq-ic::before,
+        .faq-ic::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 12px;
+            height: 2px;
+            margin: -1px 0 0 -6px;
+            border-radius: 2px;
+            background: var(--cy);
+            transition: transform .4s cubic-bezier(.2, .8, .2, 1), background .3s
+        }
+
+        .faq-ic::after {
+            transform: rotate(90deg)
+        }
+
+        .faq-q:hover .faq-ic {
+            border-color: var(--cy)
+        }
+
+        .faq-item.open .faq-ic {
+            background: var(--g);
+            border-color: transparent;
+            transform: rotate(180deg)
+        }
+
+        .faq-item.open .faq-ic::before,
+        .faq-item.open .faq-ic::after {
+            background: #fff
+        }
+
+        .faq-item.open .faq-ic::after {
+            transform: rotate(0)
+        }
+
+        .faq-in p {
+            margin: 0;
+            padding: 0 24px 22px;
+            max-width: 75ch;
+            color: var(--t2);
+            font-size: 16px
+        }
+
+        .faq-in a {
+            color: var(--cy);
+            text-decoration: underline
+        }
+
+        /* collapsed only when JS runs (without JS every answer stays readable) */
+        .js .faq-a {
+            display: grid;
+            grid-template-rows: 0fr;
+            visibility: hidden;
+            transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1), visibility 0s .45s
+        }
+
+        .js .faq-item.open .faq-a {
+            grid-template-rows: 1fr;
+            visibility: visible;
+            transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .faq-in {
+            overflow: hidden;
+            min-height: 0
+        }
+
+        @media(max-width:640px) {
+            .faq-q {
+                font-size: 16px;
+                padding: 16px 16px 16px 18px
+            }
+
+            .faq-in p {
+                padding: 0 18px 18px
+            }
+        }
+
+        .logo picture {
+            display: contents
+        }
+
+        /* inline contact links in the footer keep the line layout */
+        .fg a.inl {
+            display: inline;
+            padding: 0
+        }
+
+        /* ---------- landing pages (built only from the tokens and patterns above) ---------- */
+        .skip {
+            position: fixed;
+            left: 16px;
+            top: -80px;
+            z-index: 1000;
+            padding: 10px 18px;
+            border-radius: 12px;
+            background: var(--bg);
+            color: var(--t1);
+            border: 1px solid var(--cy);
+            font-weight: 600
+        }
+
+        .skip:focus {
+            top: 16px
+        }
+
+        .lp-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 150px 0 100px;
+            background: radial-gradient(ellipse at 70% 30%, #0B1026, #040612 70%)
+        }
+
+        .lp-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+            gap: 48px;
+            align-items: center
+        }
+
+        .lp-hero h1 {
+            font-size: clamp(36px, 5.2vw, 62px);
+            margin-bottom: 22px
+        }
+
+        .lp-hero .lead {
+            font-size: 19px;
+            margin: 0 0 30px
+        }
+
+        /* the breadcrumb is a <nav> too – undo the fixed top-bar styles of the main nav */
+        nav.crumbs {
+            position: static;
+            top: auto;
+            left: auto;
+            transform: none;
+            width: auto;
+            z-index: auto;
+            display: block;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            box-shadow: none
+        }
+
+        .crumbs {
+            margin-bottom: 26px;
+            font-size: 14px;
+            color: var(--t3)
+        }
+
+        .crumbs ol {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+            list-style: none
+        }
+
+        .crumbs li+li::before {
+            content: "›";
+            margin-right: 6px
+        }
+
+        .crumbs a {
+            color: var(--t2);
+            text-decoration: underline;
+            text-underline-offset: 3px
+        }
+
+        .crumbs a:hover {
+            color: var(--cy)
+        }
+
+        .crumbs [aria-current] {
+            color: var(--t1)
+        }
+
+        .hero-dev {
+            margin: 0;
+            padding: 30px 26px 22px
+        }
+
+        .hero-dev figcaption {
+            margin-top: 14px;
+            font-size: 14px;
+            color: var(--t3);
+            text-align: center
+        }
+
+        .facts {
+            margin: 0;
+            padding: 32px;
+            display: grid;
+            gap: 20px
+        }
+
+        .facts div {
+            display: grid;
+            gap: 4px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--bd)
+        }
+
+        .facts div:last-child {
+            padding-bottom: 0;
+            border-bottom: 0
+        }
+
+        .facts dt {
+            font-size: 13px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--cy)
+        }
+
+        .facts dd {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600
+        }
+
+        .list {
+            list-style: none;
+            margin: 16px 0 0;
+            padding: 0;
+            display: grid;
+            gap: 10px
+        }
+
+        .list li {
+            position: relative;
+            padding-left: 24px;
+            color: var(--t2);
+            font-size: 16px
+        }
+
+        .list li::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: .55em;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--g)
+        }
+
+        .card .price {
+            margin-top: 14px;
+            color: var(--cy);
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6
+        }
+
+        .price-note {
+            color: var(--t3);
+            font-size: 14px;
+            max-width: 80ch;
+            margin: 28px 0 0
+        }
+
+        .card .more,
+        .text-link {
+            color: var(--cy);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px
+        }
+
+        .card .more {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 15px
+        }
+
+        .text-link:hover,
+        .card .more:hover {
+            color: var(--t1)
+        }
+
+        .menu-demo {
+            margin: 0;
+            padding: 32px
+        }
+
+        .menu-demo figcaption {
+            font-size: 13px;
+            color: var(--t3);
+            margin-bottom: 20px
+        }
+
+        .menu-demo h3 {
+            font-size: 15px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--cy);
+            margin: 0 0 14px
+        }
+
+        .menu-demo h3:not(:first-of-type) {
+            margin-top: 26px
+        }
+
+        .menu-list {
+            margin: 0;
+            display: grid;
+            gap: 14px
+        }
+
+        .menu-list div {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 2px 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed var(--bd)
+        }
+
+        .menu-list dt {
+            font-weight: 600
+        }
+
+        .menu-list .mp {
+            margin: 0;
+            font-weight: 600;
+            white-space: nowrap
+        }
+
+        .menu-list .mds {
+            grid-column: 1 / -1;
+            margin: 0;
+            color: var(--t2);
+            font-size: 15px
+        }
+
+        .callout {
+            margin-top: 32px;
+            padding: 24px 26px;
+            max-width: 900px;
+            border-radius: 18px;
+            border: 1px solid rgba(105, 230, 255, .35);
+            background: rgba(8, 123, 255, .08);
+            color: var(--t2)
+        }
+
+        .callout h3 {
+            font-size: 21px;
+            color: var(--t1);
+            margin-bottom: 12px
+        }
+
+        .callout p {
+            margin: 12px 0 0
+        }
+
+        .callout strong {
+            color: var(--t1)
+        }
+
+        .callout ol {
+            margin: 0;
+            padding-left: 22px;
+            display: grid;
+            gap: 6px
+        }
+
+        .pf-stage.static {
+            cursor: default
+        }
+
+        .pf .list {
+            margin: 14px 0 24px
+        }
+
+        .pf .label {
+            margin: 18px 0 0;
+            color: var(--t1);
+            font-weight: 600;
+            font-size: 16px
+        }
+
+        .price-box {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: center;
+            margin-top: 48px;
+            padding: 44px 40px
+        }
+
+        .price-box .kicker {
+            margin: 0 0 6px;
+            color: var(--t2)
+        }
+
+        .price-big {
+            margin: 0;
+            font-size: clamp(36px, 5vw, 54px);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -.02em
+        }
+
+        .price-box .price-note {
+            margin-top: 16px
+        }
+
+        .price-box h3 {
+            font-size: 21px
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 48px
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 30px
+        }
+
+        .sec-note {
+            margin: 28px 0 0;
+            max-width: 75ch;
+            color: var(--t2)
+        }
+
+        .split-text h2 {
+            margin-bottom: 18px
+        }
+
+        .final .alt {
+            margin: 22px 0 0
+        }
+
+        .fg {
+            grid-template-columns: 1.4fr 1fr 1fr 1fr
+        }
+
+        @media(max-width:960px) {
+            .lp-hero {
+                padding: 130px 0 76px
+            }
+
+            .lp-grid,
+            .price-box,
+            .two {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            .hero-dev,
+            .facts {
+                max-width: 560px
+            }
+
+            .fg {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:640px) {
+            .lp-hero {
+                padding: 118px 0 60px
+            }
+
+            .lp-hero .lead {
+                font-size: 17px
+            }
+
+            .facts,
+            .menu-demo {
+                padding: 22px
+            }
+
+            .hero-dev {
+                padding: 18px 12px 14px
+            }
+
+            .price-box {
+                padding: 28px 22px;
+                gap: 26px
+            }
+
+            .callout {
+                padding: 20px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+    <div id="cur" aria-hidden="true"></div>
+    <header>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+    <nav aria-label="Nawigacja główna">
+        <a href="/" class="logo" aria-label="Webbly – strona główna"><picture><source srcset="img/kigi-640.webp" type="image/webp"><img src="kigi.png" alt="" width="1520" height="434" decoding="async" fetchpriority="high"></picture></a>
+        <div class="links" id="links">
+            <a href="/">Strona główna</a><a href="#funkcje">Funkcje</a><a href="#projekty">Projekty</a><a href="#cena">Cena</a><a href="#faq">FAQ</a><a href="/#kontakt">Kontakt</a>
+        </div>
+        <a href="/#kontakt" class="btn pri nav-cta">Zapytaj o wycenę</a>
+        <button class="menu" id="menu" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="links">☰</button>
+    </nav>
+    </header>
+
+    <main id="tresc">
+        <header class="lp-hero">
+            <div class="glow" style="width:500px;height:500px;background:var(--b1);top:-160px;right:-120px"></div>
+            <div class="glow" style="width:420px;height:420px;background:var(--p1);bottom:-220px;left:-140px"></div>
+            <div class="wrap lp-grid">
+                <div>
+                    <nav class="crumbs" aria-label="Ścieżka nawigacyjna">
+                        <ol>
+                            <li><a href="/">Strona główna</a></li>
+                            <li><span aria-current="page">Strony dla restauracji</span></li>
+                        </ol>
+                    </nav>
+                    <div class="eyebrow">Strony dla gastronomii</div>
+                    <h1>Strony internetowe dla <span class="grad">restauracji, kawiarni i barów</span></h1>
+                    <p class="lead">Goście sprawdzają menu, godziny otwarcia i dojazd na telefonie, zanim do Ciebie przyjdą.
+                        Projektuję i koduję strony dla lokali gastronomicznych tak, żeby te informacje były zawsze pod
+                        ręką – czytelne, szybkie i dopasowane do charakteru miejsca.</p>
+                    <div class="ctas"><a class="btn pri" href="/#kontakt">Zapytaj o stronę dla lokalu →</a><a class="btn" href="#projekty">Zobacz projekty</a></div>
+                    <div class="chips"><span>Menu jako tekst na stronie</span><span>Projekt od widoku mobilnego</span><span>Godziny, mapa, telefon</span><span>Zapytania o rezerwację</span></div>
+                </div>
+                <figure class="glass hero-dev">
+                    <span class="dev">
+                        <span class="dev-monitor"><span class="dev-bezel"><span class="dev-screen"><img src="img/trattoria-angelino-desktop.webp" alt="Strona restauracji Trattoria Angelino na komputerze – sekcja powitalna z nazwą lokalu" width="1280" height="800" decoding="async"></span></span><span class="dev-neck"></span><span class="dev-base"></span></span>
+                        <span class="dev-phone"><span class="dev-phone-body"><span class="dev-phone-screen"><img src="img/trattoria-angelino-mobile.webp" alt="Ta sama strona restauracji na smartfonie" width="390" height="844" decoding="async"></span></span></span>
+                    </span>
+                    <figcaption>Projekt koncepcyjny: Trattoria Angelino – wersja na komputer i telefon</figcaption>
+                </figure>
+            </div>
+        </header>
+
+        <section id="dla-gosci" style="background:var(--bg2)">
+            <div class="wrap">
+                <div class="eyebrow">Dlaczego strona</div>
+                <h2 class="rv">Czego szukają goście, zanim wybiorą lokal?</h2>
+                <p class="lead rv">Strona restauracji nie musi być rozbudowana. Musi szybko odpowiedzieć na kilka konkretnych
+                    pytań – zadawanych najczęściej na telefonie, w drodze albo tuż przed wyjściem z domu.</p>
+                <div class="grid3">
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></div><h3>Menu i ceny</h3><p>Aktualna karta z cenami i krótkimi opisami pomaga gościowi zdecydować, zanim przyjdzie lub zadzwoni.</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Godziny otwarcia</h3><p>Jasno podane godziny – także w weekendy i dni świąteczne – oszczędzają gościom zbędnych telefonów i rozczarowań.</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Adres i dojazd</h3><p>Adres z linkiem do mapy oraz informacja o dojeździe czy parkowaniu ułatwiają trafienie na miejsce.</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div><h3>Telefon jednym dotknięciem</h3><p>Na smartfonie numer działa jak przycisk – gość dzwoni bez przepisywania cyfr.</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9" r="1.5"/></svg></div><h3>Zdjęcia lokalu i dań</h3><p>Galeria pokazuje wnętrze, klimat i jedzenie – czyli to, czego nie oddadzą same opisy.</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Rezerwacja lub zamówienie</h3><p>Zapytanie o stolik, link do zamówień z dostawą albo do Profilu Firmy w Google – zależnie od tego, jak działa Twój lokal.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu-html">
+            <div class="wrap split">
+                <div class="split-text rv">
+                    <div class="eyebrow">Menu</div>
+                    <h2>Menu jako tekst na stronie, a nie tylko plik PDF</h2>
+                    <p class="lead">Menu w PDF na telefonie trzeba pobrać, powiększać i przesuwać. Menu zapisane jako tekst
+                        strony dopasowuje się do ekranu i jest czytelne od razu.</p>
+                    <ul class="list">
+                        <li>czytelne na każdym ekranie, bez pobierania plików;</li>
+                        <li>podzielone na kategorie, z cenami i krótkimi opisami;</li>
+                        <li>zapisane jako zwykły tekst, który wyszukiwarki mogą odczytać razem z resztą strony;</li>
+                        <li>aktualizowane przeze mnie – zakres zmian ustalamy przy współpracy;</li>
+                        <li>z czytelnym oznaczeniem alergenów, jeśli Twój lokal udostępnia takie informacje.</li>
+                    </ul>
+                </div>
+                <figure class="glass menu-demo rv">
+                    <figcaption>Przykład: fragment menu zapisanego jako tekst strony (pozycje i ceny przykładowe)</figcaption>
+                    <h3>Przystawki</h3>
+                    <dl class="menu-list">
+                        <div><dt>Bruschetta z pomidorami</dt><dd class="mp">24&nbsp;zł</dd><dd class="mds">pieczywo z pieca, pomidory, bazylia, oliwa</dd></div>
+                        <div><dt>Zupa dnia</dt><dd class="mp">19&nbsp;zł</dd><dd class="mds">zapytaj obsługę o dzisiejszą propozycję</dd></div>
+                    </dl>
+                    <h3>Dania główne</h3>
+                    <dl class="menu-list">
+                        <div><dt>Makaron z sosem pomidorowym</dt><dd class="mp">36&nbsp;zł</dd><dd class="mds">świeży makaron, sos z pomidorów, parmezan</dd></div>
+                    </dl>
+                </figure>
+            </div>
+        </section>
+
+        <section id="funkcje" style="background:var(--bg2)">
+            <div class="wrap">
+                <div class="eyebrow">Funkcje</div>
+                <h2 class="rv">Co może zawierać strona Twojego lokalu</h2>
+                <p class="lead rv">Zakres dopasowuję do lokalu – mała kawiarnia potrzebuje czegoś innego niż restauracja
+                    z salą na przyjęcia. Najczęściej są to:</p>
+                <div class="why">
+                    <article class="glass card rv"><div class="num grad">01</div><div><h3>Menu z kategoriami</h3><p>Przystawki, dania główne, desery i napoje – z cenami i opisami, wygodne do czytania na telefonie.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">02</div><div><h3>Godziny, adres i kontakt</h3><p>Widoczne od razu: godziny otwarcia, adres z linkiem do mapy, telefon i e-mail.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">03</div><div><h3>Galeria</h3><p>Zdjęcia wnętrza, dań i wydarzeń, przygotowane tak, żeby nie spowalniały strony.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">04</div><div><h3>Zapytanie o rezerwację</h3><p>Formularz, w którym gość podaje datę, godzinę i liczbę osób. Zapytanie trafia do lokalu e-mailem.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">05</div><div><h3>Zamówienia online i Google</h3><p>Linki do serwisów z dostawą, z których korzystasz (np. Pyszne.pl, Glovo, Uber Eats), oraz do Profilu Firmy w Google.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">06</div><div><h3>Wersja mobilna i szybkość</h3><p>Projekt zaczynam od widoku na telefonie, a gotową stronę testuję na różnych ekranach.</p></div></article>
+                </div>
+                <div class="callout rv" id="rezerwacje">
+                    <h3>Jak działa formularz zapytania o rezerwację?</h3>
+                    <ol>
+                        <li>Gość wypełnia formularz: imię, dane kontaktowe, datę, godzinę i liczbę osób.</li>
+                        <li>Zapytanie trafia e-mailem do lokalu.</li>
+                        <li>Lokal sprawdza dostępność i sam potwierdza rezerwację – telefonicznie lub e-mailem.</li>
+                    </ol>
+                    <p><strong>To nie jest system rezerwacji.</strong> Formularz nie sprawdza dostępności stolików, nie
+                        potwierdza rezerwacji automatycznie i nie łączy się z kalendarzem. Komunikat po wysłaniu jasno
+                        informuje gościa, że wysłał zapytanie, a nie że ma potwierdzoną rezerwację. Sposób wysyłki zapytań
+                        ustalamy przy projekcie.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projekty">
+            <div class="wrap">
+                <div class="eyebrow">Projekty koncepcyjne</div>
+                <h2 class="rv">Jak to wygląda w praktyce</h2>
+                <p class="lead rv">Poniższe strony to moje autorskie projekty koncepcyjne. Zaprojektowałem i zbudowałem je
+                    z własnej inicjatywy dla istniejących lokali – lokale nie zamawiały ich u mnie. Pokazują, jak podchodzę
+                    do stron gastronomicznych i co mogę przygotować dla Twojego lokalu.</p>
+                <p class="callout rv">Dane kontaktowe na stronach demonstracyjnych są przykładowe, opinie gości to
+                    przykładowe treści, a formularze rezerwacji pełnią wyłącznie funkcję demonstracyjną.</p>
+                <div class="pf-list">
+                    <article class="glass card pf pf-row rv" aria-labelledby="pf-t1">
+                        <div class="pf-stage static">
+                            <span class="dev">
+                                <span class="dev-monitor"><span class="dev-bezel"><span class="dev-screen"><img src="img/trattoria-angelino-desktop.webp" alt="Strona Trattoria Angelino – widok na komputerze" width="1280" height="800" loading="lazy" decoding="async"></span></span><span class="dev-neck"></span><span class="dev-base"></span></span>
+                                <span class="dev-phone"><span class="dev-phone-body"><span class="dev-phone-screen"><img src="img/trattoria-angelino-mobile.webp" alt="Strona Trattoria Angelino – widok na smartfonie" width="390" height="844" loading="lazy" decoding="async"></span></span></span>
+                            </span>
+                        </div>
+                        <div class="in">
+                            <div class="cat">Projekt koncepcyjny · Gastronomia / Strona restauracji</div>
+                            <h3 id="pf-t1">Trattoria Angelino</h3>
+                            <p class="pf-desc">Koncepcja strony włoskiej restauracji, w której menu jest głównym bohaterem.</p>
+                            <p class="label">Co pokazuje projekt:</p>
+                            <ul class="list">
+                                <li>menu podzielone na kategorie, z cenami i opisami dań zapisanymi jako tekst strony;</li>
+                                <li>godziny otwarcia i mapę dojazdu;</li>
+                                <li>galerię zdjęć;</li>
+                                <li>demonstracyjny formularz rezerwacji stolika (data, godzina, liczba gości);</li>
+                                <li>sekcję z przykładowymi opiniami gości.</li>
+                            </ul>
+                            <div class="pf-links"><a class="btn pri" href="https://tarattori-angelino.netlify.app/" target="_blank" rel="noopener">Zobacz stronę ↗<span class="sr"> (otwiera się w nowej karcie)</span></a></div>
+                        </div>
+                    </article>
+                    <article class="glass card pf pf-row rv" aria-labelledby="pf-t2">
+                        <div class="pf-stage static">
+                            <span class="dev">
+                                <span class="dev-monitor"><span class="dev-bezel"><span class="dev-screen"><img src="img/niezle-ziolko-cafe-desktop.webp" alt="Strona Niezłe Ziółko Cafe – widok na komputerze" width="1280" height="800" loading="lazy" decoding="async"></span></span><span class="dev-neck"></span><span class="dev-base"></span></span>
+                                <span class="dev-phone"><span class="dev-phone-body"><span class="dev-phone-screen"><img src="img/niezle-ziolko-cafe-mobile.webp" alt="Strona Niezłe Ziółko Cafe – widok na smartfonie" width="390" height="844" loading="lazy" decoding="async"></span></span></span>
+                            </span>
+                        </div>
+                        <div class="in">
+                            <div class="cat">Projekt koncepcyjny · Gastronomia / Strona kawiarni</div>
+                            <h3 id="pf-t2">Niezłe Ziółko Cafe</h3>
+                            <p class="pf-desc">Koncepcja strony kawiarni i bistro o ciepłym, przytulnym charakterze.</p>
+                            <p class="label">Co pokazuje projekt:</p>
+                            <ul class="list">
+                                <li>najpopularniejsze pozycje z karty, z cenami;</li>
+                                <li>historię lokalu, która buduje jego charakter;</li>
+                                <li>godziny otwarcia i numer telefonu, który działa jednym dotknięciem;</li>
+                                <li>sekcję z przykładowymi opiniami gości.</li>
+                            </ul>
+                            <div class="pf-links"><a class="btn pri" href="https://admirable-duckanoo-206e18.netlify.app/" target="_blank" rel="noopener">Zobacz stronę ↗<span class="sr"> (otwiera się w nowej karcie)</span></a></div>
+                        </div>
+                    </article>
+                    <article class="glass card pf pf-row rv" aria-labelledby="pf-t3">
+                        <div class="pf-stage static">
+                            <span class="dev">
+                                <span class="dev-monitor"><span class="dev-bezel"><span class="dev-screen"><img src="img/little-hell-desktop.webp" alt="Strona Little Hell Club – widok na komputerze" width="1280" height="800" loading="lazy" decoding="async"></span></span><span class="dev-neck"></span><span class="dev-base"></span></span>
+                                <span class="dev-phone"><span class="dev-phone-body"><span class="dev-phone-screen"><img src="img/little-hell-mobile.webp" alt="Strona Little Hell Club – widok na smartfonie" width="390" height="844" loading="lazy" decoding="async"></span></span></span>
+                            </span>
+                        </div>
+                        <div class="in">
+                            <div class="cat">Projekt koncepcyjny · Rozrywka / Strona baru</div>
+                            <h3 id="pf-t3">Little Hell Club</h3>
+                            <p class="pf-desc">Koncepcja strony baru koktajlowego z wyrazistym, wieczornym klimatem.</p>
+                            <p class="label">Co pokazuje projekt:</p>
+                            <ul class="list">
+                                <li>kartę koktajli z cenami;</li>
+                                <li>demonstracyjną sekcję rezerwacji;</li>
+                                <li>galerię, mapę dojazdu i godziny otwarcia;</li>
+                                <li>sekcję z przykładowymi opiniami gości.</li>
+                            </ul>
+                            <div class="pf-links"><a class="btn pri" href="https://little-hell-club.netlify.app/" target="_blank" rel="noopener">Zobacz stronę ↗<span class="sr"> (otwiera się w nowej karcie)</span></a></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="cena" style="background:var(--bg2)">
+            <div class="wrap">
+                <div class="eyebrow">Cena</div>
+                <h2 class="rv">Ile kosztuje strona dla restauracji?</h2>
+                <div class="glass price-box rv">
+                    <div>
+                        <p class="kicker">Orientacyjne widełki cenowe</p>
+                        <p class="price-big grad">1&nbsp;300&#8288;–&#8288;2&nbsp;600&nbsp;zł</p>
+                        <p class="price-note">To punkt wyjścia, a nie stała cena. Ostateczna wycena zależy od zakresu, funkcji,
+                            złożoności i wymagań projektu – poznasz ją przed rozpoczęciem prac.</p>
+                        <div class="cta-row"><a class="btn pri" href="/#kontakt">Zapytaj o wycenę →</a></div>
+                    </div>
+                    <div>
+                        <h3>Co wpływa na wycenę?</h3>
+                        <ul class="list">
+                            <li>liczba podstron i sekcji;</li>
+                            <li>wielkość menu i liczba kategorii;</li>
+                            <li>formularz zapytania o rezerwację;</li>
+                            <li>galeria i przygotowanie zdjęć do publikacji;</li>
+                            <li>konfiguracja domeny i hostingu na Twoich kontach.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proces">
+            <div class="wrap">
+                <div class="eyebrow">Współpraca</div>
+                <h2 class="rv">Jak powstaje strona Twojego lokalu</h2>
+                <div class="steps rv" id="steps">
+                    <div class="step"><div class="n">01</div><h3>Rozmowa</h3><p>Poznaję lokal, jego gości i to, co strona ma ułatwić: rezerwacje, telefony czy odwiedziny.</p></div>
+                    <div class="step"><div class="n">02</div><h3>Projekt</h3><p>Przygotowuję układ i wygląd dopasowany do charakteru miejsca – najpierw w wersji na telefon.</p></div>
+                    <div class="step"><div class="n">03</div><h3>Realizacja</h3><p>Koduję stronę, wprowadzam menu, zdjęcia i dane kontaktowe, a potem testuję ją na różnych ekranach.</p></div>
+                    <div class="step"><div class="n">04</div><h3>Publikacja</h3><p>Publikuję stronę na Twojej domenie i hostingu. Wsparcie po publikacji ustalamy indywidualnie.</p></div>
+                </div>
+                <p class="sec-note rv">Harmonogram ustalamy indywidualnie – zależy od zakresu, złożoności, dostępności materiałów
+                    i mojego bieżącego obciążenia.</p>
+            </div>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-title" style="background:var(--bg2)">
+            <div class="wrap">
+                <div class="eyebrow">FAQ</div>
+                <h2 class="rv" id="faq-title">Pytania o strony dla gastronomii</h2>
+                <div class="faq rv">
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span>Czy mogę mieć menu na stronie zamiast pliku PDF?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq-in"><p>Tak. Menu zapisuję jako tekst strony – z kategoriami, cenami i opisami – dzięki czemu jest czytelne na telefonie bez pobierania plików. Jeśli masz też menu w PDF, możemy je dodatkowo podlinkować.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>Kto aktualizuje menu po publikacji strony?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="faq-in"><p>Zmiany wprowadzam osobiście – nie oferuję paneli do samodzielnej edycji treści, dzięki czemu strona pozostaje spójna i dopracowana technicznie. Zakres i warunki aktualizacji ustalamy indywidualnie, a dodatkowe prace mogą być rozliczane osobno – zawsze po wcześniejszym ustaleniu.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>Czy strona może przyjmować rezerwacje?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div class="faq-in"><p>Strona może mieć formularz zapytania o rezerwację, który wysyła zapytanie e-mailem do lokalu. Rezerwację potwierdzasz samodzielnie – telefonicznie lub e-mailem. To nie jest system rezerwacji: formularz nie sprawdza dostępności stolików, nie potwierdza rezerwacji automatycznie i nie łączy się z kalendarzem.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>Czy połączysz stronę z Profilem Firmy w Google?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="faq-in"><p>Mogę umieścić na stronie link do Twojego profilu i zadbać o to, żeby nazwa, adres, telefon i godziny otwarcia na stronie były spójne z danymi w profilu. Samym profilem zarządzasz Ty.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>Czy mogę dodać linki do zamówień z dostawą?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="faq-in"><p>Tak. Na stronie mogą się znaleźć linki do serwisów, z których korzysta Twój lokal, np. Pyszne.pl, Glovo czy Uber Eats.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>Ile kosztuje strona dla restauracji lub kawiarni?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="faq-in"><p>Orientacyjnie 1&nbsp;300&#8288;–&#8288;2&nbsp;600&nbsp;zł. To punkt wyjścia, a nie gwarantowana cena – ostateczna wycena zależy od zakresu, funkcji, złożoności i wymagań projektu. Przedstawię ją po rozmowie o Twoim lokalu, przed rozpoczęciem prac.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7"><span>Czy projekty w portfolio zostały wykonane na zlecenie lokali?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div class="faq-in"><p>Nie. To autorskie projekty koncepcyjne – zaprojektowałem i zbudowałem je z własnej inicjatywy, a lokale nie zamawiały ich u mnie. Dane kontaktowe na tych stronach są przykładowe, opinie gości to przykładowe treści, a formularze rezerwacji pełnią wyłącznie funkcję demonstracyjną.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8"><span>Czy pracujesz tylko z lokalami z Białegostoku?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8"><div class="faq-in"><p>Nie. Z lokalami z Białegostoku i okolic mogę spotkać się osobiście, a z lokalami z całej Polski współpracuję zdalnie. Więcej o współpracy na miejscu przeczytasz na stronie <a href="/strony-internetowe-bialystok">strony internetowe Białystok</a>.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap">
+                <div class="glass final">
+                    <div class="glow" style="width:420px;height:420px;background:var(--p1);left:-100px;top:-160px"></div>
+                    <div class="glow" style="width:420px;height:420px;background:var(--b1);right:-100px;bottom:-180px"></div>
+                    <h2 class="rv">Pokaż gościom swój lokal, <span class="grad">zanim przyjdą.</span></h2>
+                    <p class="lead rv" style="margin:0 auto 28px">Opowiedz mi o swoim lokalu – zaproponuję zakres strony
+                        i przygotuję wycenę.</p><a class="btn pri" href="/#kontakt">Zapytaj o stronę dla lokalu</a>
+                    <p class="alt">E-mail: <a href="mailto:kontakt@webblystudio.pl">kontakt@webblystudio.pl</a> · Telefon: <a href="tel:+48505845107">+48 505 845 107</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div class="fg">
+                <div>
+                    <div class="logo" style="margin-bottom:12px"><picture><source srcset="img/kigi-640.webp" type="image/webp"><img src="kigi.png" alt="Webbly" width="1520" height="434" loading="lazy" decoding="async"></picture></div>
+                    <p style="max-width:36ch;margin:0">Nowoczesne strony internetowe i kreatywne rozwiązania cyfrowe dla
+                        biznesu.</p>
+                </div>
+                <div>
+                    <h2 class="fh">Nawigacja</h2><a href="/#o-mnie">O mnie</a><a href="/#uslugi">Usługi</a><a
+                        href="/#realizacje">Realizacje</a><a href="/#faq">FAQ</a><a href="/#kontakt">Kontakt</a>
+                </div>
+                <div>
+                    <h2 class="fh">Oferta</h2><a href="/strony-internetowe-bialystok">Strony internetowe Białystok</a><a href="/strony-dla-restauracji" aria-current="page">Strony dla restauracji</a>
+                </div>
+                <div>
+                    <h2 class="fh">Kontakt</h2><span>e-mail: <a class="inl" href="mailto:kontakt@webblystudio.pl">kontakt@webblystudio.pl</a></span><br><span>nr tel.: <a class="inl" href="tel:+48505845107">+48 505 845 107</a></span><br><span><a class="inl" href="/polityka-prywatnosci">Polityka prywatności</a></span><br><span><button type="button" class="cc-link" data-cc-open aria-haspopup="dialog">Ustawienia cookies</button></span>
+                </div>
+            </div>
+            <div class="copy">© 2026 Webbly. Wszelkie prawa zastrzeżone.</div>
+        </div>
+    </footer>
+    <script>
+        const $ = s => document.querySelector(s);
+        // reveal (same behaviour as the homepage)
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15 });
+        document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el) });
+        // mobile menu (same markup and behaviour as the homepage)
+        const mb = $('#menu'), lk = $('#links');
+        const setMenu = o => { lk.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Zamknij menu' : 'Otwórz menu') };
+        mb.onclick = () => { const o = !lk.classList.contains('open'); setMenu(o); if (o) lk.querySelector('a').focus() };
+        lk.onclick = e => { if (e.target.tagName === 'A') setMenu(false) };
+        addEventListener('keydown', e => { if (e.key === 'Escape' && lk.classList.contains('open')) { setMenu(false); mb.focus() } });
+        // progress bar + cursor light + button hover (skipped with reduced motion)
+        addEventListener('scroll', () => { const h = document.documentElement; $('#prog').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%' }, { passive: true });
+        if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+            addEventListener('pointermove', e => { const c = $('#cur'); c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px' }, { passive: true });
+            document.querySelectorAll('.btn.pri').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * .12 + 'px,' + (e.clientY - r.top - r.height / 2) * .2 + 'px)' }); b.addEventListener('pointerleave', () => b.style.transform = '') })
+        }
+        // process timeline
+        const stp = $('#steps'); if (stp) new IntersectionObserver((es, o) => es.forEach(x => { if (x.isIntersecting) x.target.classList.add('in') }), { threshold: .4 }).observe(stp);
+        // FAQ accordion (buttons + aria-expanded; arrow keys / Home / End move between questions)
+        (() => {
+            const qs = [...document.querySelectorAll('.faq-q')];
+            const set = (b, o) => { b.closest('.faq-item').classList.toggle('open', o); b.setAttribute('aria-expanded', o) };
+            qs.forEach((b, i) => {
+                b.addEventListener('click', () => set(b, b.getAttribute('aria-expanded') !== 'true'));
+                b.addEventListener('keydown', e => { const k = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: qs.length - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); qs[(k + qs.length) % qs.length].focus() });
+            });
+        })();
+    </script>
+</body>
+
+</html>

@@ -557,6 +557,13 @@ html.cc-lock body {
     .cc-actions .cc-btn {
         flex: 1 1 0
     }
+
+    /* Netlify injects a fixed "Powered by Netlify" badge (iframe#nl-badge-frame, bottom 64px) on the
+       production site. On narrow screens it covered the "Ustawienia" button, so lift the banner above it —
+       only when the badge is actually present. */
+    html:has(#nl-badge-frame) .cc-banner {
+        bottom: calc(72px + env(safe-area-inset-bottom, 0px))
+    }
 }
 
 @media (max-width: 640px) {

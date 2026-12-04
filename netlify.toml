@@ -19,6 +19,13 @@
   status = 301
   force = true
 
+# Privacy policy: old .html URL → clean canonical URL (query string is kept)
+[[redirects]]
+  from = "/polityka-prywatnosci.html"
+  to = "/polityka-prywatnosci"
+  status = 301
+  force = true
+
 # Images: cache for 7 days (file names change when images are replaced, e.g. *-desktop.webp)
 [[headers]]
   for = "/img/*"

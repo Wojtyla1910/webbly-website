@@ -517,6 +517,22 @@
             font-size: 16px
         }
 
+        /* approved starting price ranges in service cards */
+        .card .price {
+            margin-top: 14px;
+            color: var(--cy);
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6
+        }
+
+        .price-note {
+            color: var(--t3);
+            font-size: 14px;
+            max-width: 80ch;
+            margin: 28px 0 0
+        }
+
         /* portfolio */
         .pf .cat {
             font-size: 13px;
@@ -1624,12 +1640,14 @@
                 <div class="rv">
                     <div class="eyebrow">O mnie</div>
                     <h2>Za każdą dobrą stroną stoi <span class="grad">dobry pomysł.</span></h2>
-                    <p class="lead">Łączę kreatywne podejście do projektowania z techniczną wiedzą i dbałością o
-                        szczegóły. Zależy mi na tym, aby każda realizacja nie tylko dobrze wyglądała, ale przede
-                        wszystkim odpowiadała na realne potrzeby biznesu. Działam w okolicach Białegostoku i współpracuję z firmami
-                        z całego województwa podlaskiego, a zdalnie – z całej Polski.</p>
-                    <div class="chips"><span>Indywidualne podejście</span><span>Dbałość o detale</span><span>Nowoczesne
-                            rozwiązania</span><span>Przemyślany design</span><span>Bezpośrednia komunikacja</span></div>
+                    <p class="lead">Nazywam się Wojciech Łoś, jestem studentem, a Webbly to moje osobiste studio
+                        projektowania i tworzenia stron internetowych. Każdą stronę osobiście projektuję, koduję
+                        i nadzoruję – od pierwszej rozmowy po publikację. Rozmawiasz bezpośrednio z osobą, która
+                        odpowiada za Twój projekt, a każda realizacja dostaje moją pełną uwagę.</p>
+                    <p class="lead">Z klientami z Białegostoku i okolic mogę spotkać się osobiście, a z firmami
+                        z całego województwa podlaskiego i całej Polski współpracuję zdalnie.</p>
+                    <div class="chips"><span>Projekt i kod osobiście</span><span>Bezpośredni kontakt</span><span>Osobista
+                            odpowiedzialność</span><span>Indywidualne podejście</span><span>Dbałość o detale</span></div>
                 </div>
             </div>
         </section>
@@ -1639,26 +1657,29 @@
                 <div class="eyebrow">Usługi</div>
                 <h2 class="rv">W czym mogę Ci pomóc?</h2>
                 <p class="lead rv">Zajmuję się projektowaniem i tworzeniem stron internetowych dla firm – od jednostronicowych
-                    landing page po strony firmowe. Każdą stronę przygotowuję na zamówienie, z myślą o Twoich klientach
-                    i celach.</p>
+                    landing page po strony firmowe. Każdą stronę przygotowuję osobiście i na zamówienie, z myślą o Twoich
+                    klientach i celach.</p>
                 <div class="grid3" id="svc">
-                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg></div><h3>Strony internetowe</h3><p>Profesjonalne strony dopasowane do charakteru i potrzeb Twojej firmy.</p></article>
-                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z"/></svg></div><h3>Landing Page</h3><p>Nowoczesne strony nastawione na prezentację oferty i pozyskiwanie klientów.</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg></div><h3>Strony internetowe</h3><p>Profesjonalne strony dopasowane do charakteru i potrzeb Twojej firmy.</p><p class="price">Strona firmowa (do 5 podstron): 2&nbsp;000&#8288;–&#8288;3&nbsp;300&nbsp;zł<br>Strona rozbudowana (6–10 podstron): 3&nbsp;300&#8288;–&#8288;5&nbsp;300&nbsp;zł</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z"/></svg></div><h3>Landing Page</h3><p>Nowoczesne strony nastawione na prezentację oferty i pozyskiwanie klientów.</p><p class="price">1&nbsp;000&#8288;–&#8288;1&nbsp;600&nbsp;zł</p></article>
                     <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></div><h3>Projektowanie UI/UX</h3><p>Intuicyjne interfejsy, estetyka i wygoda użytkowania.</p></article>
-                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7M21 4v5h-5"/></svg></div><h3>Redesign stron</h3><p>Odświeżenie wyglądu i funkcjonalności istniejących witryn.</p></article>
-                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a3 3 0 006 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"/></svg></div><h3>Strony dla gastronomii</h3><p>Eleganckie strony dla restauracji, kawiarni i lokali usługowych.</p></article>
-                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a9 9 0 100-.1M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Wsparcie cyfrowe</h3><p>Pomoc w rozwoju obecności firmy w internecie.</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7M21 4v5h-5"/></svg></div><h3>Redesign stron</h3><p>Odświeżenie wyglądu i funkcjonalności istniejących witryn.</p><p class="price">od&nbsp;1&nbsp;300&nbsp;zł</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a3 3 0 006 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"/></svg></div><h3>Strony dla gastronomii</h3><p>Eleganckie strony dla restauracji, kawiarni i lokali usługowych.</p><p class="price">1&nbsp;300&#8288;–&#8288;2&nbsp;600&nbsp;zł</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a9 9 0 100-.1M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Domena, hosting i wsparcie</h3><p>Pomagam skonfigurować domenę, hosting i DNS na Twoich kontach, publikuję stronę i podłączam ją do domeny. Wsparcie po publikacji ustalamy indywidualnie.</p><p class="price">wycena indywidualna</p></article>
                 </div>
+                <p class="price-note rv">Podane kwoty to orientacyjne widełki cenowe, a nie stała cena każdego projektu.
+                    Ostateczna wycena zależy od zakresu, funkcji, złożoności i wymagań – poznasz ją przed rozpoczęciem prac.</p>
             </div>
         </section>
 
         <section id="realizacje">
             <div class="wrap">
                 <div class="eyebrow">Portfolio</div>
-                <h2 class="rv">Wybrane realizacje</h2>
+                <h2 class="rv">Wybrane projekty</h2>
                 <p class="lead rv">Autorskie projekty koncepcyjne – strony, które zaprojektowałem i zbudowałem z własnej inicjatywy
                     dla istniejących lokali, a nie na ich zlecenie. Pokazują, jak pracuję i co mogę przygotować dla Twojej firmy.
-                    Dane kontaktowe na stronach demonstracyjnych są przykładowe.</p>
+                    Dane kontaktowe na stronach demonstracyjnych są przykładowe, a formularze rezerwacji pełnią wyłącznie
+                    funkcję demonstracyjną.</p>
                 <div class="pf-list" id="pf">
                     <article class="glass card pf pf-row rv" aria-labelledby="pf-t1">
                         <button class="pf-stage" type="button" aria-haspopup="dialog" aria-label="Powiększ podgląd projektu Trattoria Angelino">
@@ -1670,7 +1691,7 @@
                         <div class="in">
                             <div class="cat">Projekt koncepcyjny · Gastronomia / Strona restauracji</div>
                             <h3 id="pf-t1">Trattoria Angelino</h3>
-                            <p class="pf-desc">Strona włoskiej restauracji z sekcją o lokalu, menu podzielonym na kategorie – z cenami i opisami dań – oraz możliwością rezerwacji stolika.</p>
+                            <p class="pf-desc">Strona włoskiej restauracji z sekcją o lokalu, menu podzielonym na kategorie – z cenami i opisami dań – oraz demonstracyjnym formularzem rezerwacji stolika.</p>
                             <div class="tech"><span>Technologie: HTML, CSS, JavaScript</span></div>
                             <div class="pf-links"><a class="btn pri" href="https://tarattori-angelino.netlify.app/" target="_blank" rel="noopener">Zobacz stronę ↗<span class="sr"> (otwiera się w nowej karcie)</span></a><a class="btn" href="#kontakt">Zapytaj o podobny projekt</a></div>
                         </div>
@@ -1685,7 +1706,7 @@
                         <div class="in">
                             <div class="cat">Projekt koncepcyjny · Gastronomia / Strona kawiarni</div>
                             <h3 id="pf-t2">Niezłe Ziółko Cafe</h3>
-                            <p class="pf-desc">Strona kawiarni i bistro prezentująca najpopularniejsze pozycje z karty, historię lokalu i opinie gości.</p>
+                            <p class="pf-desc">Strona kawiarni i bistro prezentująca najpopularniejsze pozycje z karty, historię lokalu i przykładowe opinie gości.</p>
                             <div class="tech"><span>Technologie: HTML, CSS, JavaScript</span></div>
                             <div class="pf-links"><a class="btn pri" href="https://admirable-duckanoo-206e18.netlify.app/" target="_blank" rel="noopener">Zobacz stronę ↗<span class="sr"> (otwiera się w nowej karcie)</span></a><a class="btn" href="#kontakt">Zapytaj o podobny projekt</a></div>
                         </div>
@@ -1700,7 +1721,7 @@
                         <div class="in">
                             <div class="cat">Projekt koncepcyjny · Rozrywka / Strona baru</div>
                             <h3 id="pf-t3">Little Hell Club</h3>
-                            <p class="pf-desc">Strona baru koktajlowego z kartą drinków, sekcją rezerwacji, galerią zdjęć i informacjami kontaktowymi.</p>
+                            <p class="pf-desc">Strona baru koktajlowego z kartą drinków, demonstracyjną sekcją rezerwacji, galerią zdjęć i informacjami kontaktowymi.</p>
                             <div class="tech"><span>Technologie: HTML, CSS, JavaScript</span></div>
                             <div class="pf-links"><a class="btn pri" href="https://little-hell-club.netlify.app/" target="_blank" rel="noopener">Zobacz stronę ↗<span class="sr"> (otwiera się w nowej karcie)</span></a><a class="btn" href="#kontakt">Zapytaj o podobny projekt</a></div>
                         </div>
@@ -1730,7 +1751,7 @@
                     <div class="step"><div class="n">01</div><h3>Rozmowa</h3><p>Poznaję Twoje potrzeby, pomysł i oczekiwania.</p></div>
                     <div class="step"><div class="n">02</div><h3>Projekt</h3><p>Przygotowuję koncepcję wizualną i strukturę strony.</p></div>
                     <div class="step"><div class="n">03</div><h3>Realizacja</h3><p>Buduję stronę, dopracowuję szczegóły i testuję funkcjonalność.</p></div>
-                    <div class="step"><div class="n">04</div><h3>Publikacja</h3><p>Wdrażam gotową stronę i pomagam w jej uruchomieniu.</p></div>
+                    <div class="step"><div class="n">04</div><h3>Publikacja</h3><p>Wdrażam gotową stronę i podłączam ją do Twojej domeny i hostingu.</p></div>
                 </div>
             </div>
         </section>
@@ -1744,11 +1765,11 @@
                 <div class="faq rv" id="faq-list">
                     <div class="faq-item">
                         <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span>Ile kosztuje stworzenie strony internetowej?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
-                        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq-in"><p>Cena zależy od rodzaju strony, liczby podstron, potrzebnych funkcji oraz indywidualnych wymagań projektu. Każdy projekt wyceniam indywidualnie – po rozmowie o Twoich potrzebach.</p></div></div>
+                        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq-in"><p>Orientacyjne widełki cenowe: landing page 1&nbsp;000&#8288;–&#8288;1&nbsp;600&nbsp;zł, strona firmowa (do 5 podstron) 2&nbsp;000&#8288;–&#8288;3&nbsp;300&nbsp;zł, strona rozbudowana (6–10 podstron) 3&nbsp;300&#8288;–&#8288;5&nbsp;300&nbsp;zł, strona dla restauracji lub kawiarni 1&nbsp;300&#8288;–&#8288;2&nbsp;600&nbsp;zł, redesign od&nbsp;1&nbsp;300&nbsp;zł. To punkt wyjścia, a nie gwarantowana cena – ostateczna wycena zależy od zakresu, funkcji, złożoności i wymagań projektu. Przedstawię ją po rozmowie o Twoich potrzebach, przed rozpoczęciem prac.</p></div></div>
                     </div>
                     <div class="faq-item">
                         <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>Ile trwa wykonanie strony internetowej?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
-                        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="faq-in"><p>Czas realizacji zależy od złożoności projektu i dostępności potrzebnych materiałów. Szacowany termin ustalamy przed rozpoczęciem prac.</p></div></div>
+                        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="faq-in"><p>Każdy projekt ma indywidualnie ustalony harmonogram. Termin rozpoczęcia i oddania strony zależy od zakresu, złożoności, ustalonych wymagań, dostępności materiałów oraz mojego bieżącego obciążenia. Ustalamy go wspólnie przed rozpoczęciem prac.</p></div></div>
                     </div>
                     <div class="faq-item">
                         <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>Czy strony są dostosowane do urządzeń mobilnych?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
@@ -1760,7 +1781,7 @@
                     </div>
                     <div class="faq-item">
                         <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>Czy pomożesz mi wybrać domenę i hosting?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
-                        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="faq-in"><p>Tak. Pomogę wybrać odpowiednią domenę i dostawcę hostingu oraz pomogę w ich konfiguracji.</p></div></div>
+                        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="faq-in"><p>Tak. Pomogę wybrać domenę i hosting, skonfiguruję ustawienia DNS, opublikuję stronę i podłączę ją do domeny. Domena i konto hostingowe należą do Ciebie – nie musisz przenosić ich na mnie.</p></div></div>
                     </div>
                     <div class="faq-item">
                         <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>Czy strony są zoptymalizowane pod Google?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
@@ -1768,11 +1789,23 @@
                     </div>
                     <div class="faq-item">
                         <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7"><span>Czy będę mieć możliwość samodzielnej edycji strony?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
-                        <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div class="faq-in"><p>To zależy od technologii i rozwiązania wybranego dla projektu. Możliwości zarządzania treścią i późniejszej edycji omówimy przed rozpoczęciem prac.</p></div></div>
+                        <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div class="faq-in"><p>Nie oferuję paneli do samodzielnej edycji treści. Odpowiadam za stronę i jej techniczne wykonanie, dlatego zmiany po publikacji wprowadzam osobiście – dzięki temu strona pozostaje spójna i dopracowana. Zakres i warunki takich zmian ustalamy indywidualnie.</p></div></div>
                     </div>
                     <div class="faq-item">
                         <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8"><span>Czy oferujesz wsparcie po zakończeniu projektu?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
-                        <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8"><div class="faq-in"><p>Zakres wsparcia po uruchomieniu strony, jej utrzymania i dodatkowych zmian ustalamy indywidualnie.</p></div></div>
+                        <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8"><div class="faq-in"><p>Tak. Zakres wsparcia po uruchomieniu strony ustalamy indywidualnie. Dodatkowe prace, wykraczające poza uzgodniony zakres projektu, mogą być rozliczane osobno – zawsze po wcześniejszym ustaleniu.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q11" aria-expanded="false" aria-controls="faq-a11"><span>Czy otrzymam pliki strony po zakończeniu projektu?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a11" role="region" aria-labelledby="faq-q11"><div class="faq-in"><p>Tak. Po pełnej płatności przekazuję uzgodnione pliki strony i dostępy – zgodnie z warunkami ustalonymi dla danego projektu.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q12" aria-expanded="false" aria-controls="faq-a12"><span>Czy możemy spotkać się osobiście?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a12" role="region" aria-labelledby="faq-q12"><div class="faq-in"><p>Tak, z klientami z Białegostoku i okolic mogę spotkać się osobiście. Z firmami z pozostałych miejscowości i całej Polski współpracuję zdalnie.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q13" aria-expanded="false" aria-controls="faq-a13"><span>Czy projekty w portfolio zostały wykonane na zlecenie?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a13" role="region" aria-labelledby="faq-q13"><div class="faq-in"><p>Nie. To autorskie projekty koncepcyjne – zaprojektowałem i zbudowałem je z własnej inicjatywy, a ich właściciele nie zamawiali ich u mnie. Dane kontaktowe na tych stronach są przykładowe, a formularze rezerwacji pełnią wyłącznie funkcję demonstracyjną. Projekty pokazują mój sposób pracy i to, co mogę przygotować dla Twojej firmy.</p></div></div>
                     </div>
                     <div class="faq-item">
                         <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q9" aria-expanded="false" aria-controls="faq-a9"><span>Co przygotować przed rozpoczęciem projektu?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
@@ -1792,7 +1825,7 @@
                 <div class="eyebrow">Kontakt</div>
                 <h2 class="rv">Masz pomysł na swoją stronę?</h2>
                 <p class="lead rv">Opowiedz mi o swoim projekcie. Porozmawiajmy o możliwościach i znajdźmy rozwiązanie
-                    dopasowane do Twoich potrzeb.</p>
+                    dopasowane do Twoich potrzeb – zakres, wycenę i harmonogram ustalimy indywidualnie.</p>
                 <div class="tabs"><span class="tab on" id="t1">Napisz wiadomość</span></div>
 
                 <!-- FORMSPREE: form endpoint is set in action="" below (destination e-mail is configured in the Formspree dashboard).
@@ -1862,8 +1895,7 @@
                         href="#realizacje">Realizacje</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a>
                 </div>
                 <div>
-                    <h2 class="fh">Kontakt</h2><span>e-mail: <a class="inl" href="mailto:kontakt@webblystudio.pl">kontakt@webblystudio.pl</a></span><br><span>nr tel.: <a class="inl" href="tel:+48505845107">+48 505 845 107</a></span><br><span>Social media:
-                        [LINKI]</span><br><span><a class="inl" href="/polityka-prywatnosci">Polityka prywatności</a></span><br><span><button type="button" class="cc-link" data-cc-open aria-haspopup="dialog">Ustawienia cookies</button></span>
+                    <h2 class="fh">Kontakt</h2><span>e-mail: <a class="inl" href="mailto:kontakt@webblystudio.pl">kontakt@webblystudio.pl</a></span><br><span>nr tel.: <a class="inl" href="tel:+48505845107">+48 505 845 107</a></span><br><span><a class="inl" href="/polityka-prywatnosci">Polityka prywatności</a></span><br><span><button type="button" class="cc-link" data-cc-open aria-haspopup="dialog">Ustawienia cookies</button></span>
                 </div>
             </div>
             <div class="copy">© 2026 Webbly. Wszelkie prawa zastrzeżone.</div>

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Polityka prywatności – Webbly</title>
     <meta name="description" content="Polityka prywatności strony Webbly: jakie dane przetwarzam, w jakim celu, jak działa formularz kontaktowy i pliki cookies oraz jakie prawa Ci przysługują.">
-    <link rel="canonical" href="https://webblystudio.pl/polityka-prywatnosci.html">
+    <link rel="canonical" href="https://webblystudio.pl/polityka-prywatnosci">
     <meta name="theme-color" content="#040612">
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -17,10 +17,10 @@
     <meta property="og:locale" content="pl_PL">
     <meta property="og:title" content="Polityka prywatności – Webbly">
     <meta property="og:description" content="Zasady przetwarzania danych osobowych na stronie Webbly.">
-    <meta property="og:url" content="https://webblystudio.pl/polityka-prywatnosci.html">
+    <meta property="og:url" content="https://webblystudio.pl/polityka-prywatnosci">
     <meta property="og:image" content="https://webblystudio.pl/img/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://webblystudio.pl/polityka-prywatnosci.html#webpage","url":"https://webblystudio.pl/polityka-prywatnosci.html","name":"Polityka prywatności – Webbly","inLanguage":"pl-PL","isPartOf":{"@id":"https://webblystudio.pl/#website"},"about":{"@id":"https://webblystudio.pl/#organization"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://webblystudio.pl/polityka-prywatnosci#webpage","url":"https://webblystudio.pl/polityka-prywatnosci","name":"Polityka prywatności – Webbly","inLanguage":"pl-PL","isPartOf":{"@id":"https://webblystudio.pl/#website"},"about":{"@id":"https://webblystudio.pl/#organization"}}</script>
     <link rel="stylesheet" href="consent/consent.css">
     <script src="consent/consent.js"></script>
     <script src="consent/consent-ui.js" defer></script>
@@ -84,6 +84,23 @@
             outline: 2px solid var(--cy);
             outline-offset: 3px;
             border-radius: 6px
+        }
+
+        .skip {
+            position: fixed;
+            left: 16px;
+            top: -80px;
+            z-index: 1000;
+            padding: 10px 18px;
+            border-radius: 12px;
+            background: var(--bg);
+            color: var(--t1);
+            border: 1px solid var(--cy);
+            font-weight: 600
+        }
+
+        .skip:focus {
+            top: 16px
         }
 
         .wrap {
@@ -490,14 +507,15 @@
 </head>
 
 <body>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
     <div class="prog" id="prog" aria-hidden="true"></div>
     <nav aria-label="Nawigacja główna">
         <a href="./" class="logo" aria-label="Webbly – strona główna"><picture><source srcset="img/kigi-640.webp" type="image/webp"><img src="kigi.png" alt=""
                 width="1520" height="434" decoding="async" fetchpriority="high"></picture></a>
-        <a href="./" class="btn pri nav-cta" aria-label="Wróć na stronę główną">← <span class="lbl">Strona główna</span></a>
+        <a href="./" class="btn pri nav-cta" aria-label="Strona główna"><span aria-hidden="true">←</span> <span class="lbl">Strona główna</span></a>
     </nav>
 
-    <main>
+    <main id="tresc">
         <header class="hero">
             <div class="glow" style="width:500px;height:500px;background:var(--b1);top:-160px;right:-120px"></div>
             <div class="glow" style="width:420px;height:420px;background:var(--p1);bottom:-220px;left:-140px"></div>
@@ -731,7 +749,7 @@
                         wysyłany na serwer i nie zawiera danych, które pozwalałyby Cię zidentyfikować. Dodatkowo hosting
                         Netlify wyświetla na Stronie pasek „Powered by Netlify”, który zapisuje w localStorage informację
                         tylko wtedy, gdy go zminimalizujesz lub ukryjesz.</p>
-                    <div class="cc-table-wrap">
+                    <div class="cc-table-wrap" tabindex="0" role="region" aria-label="Tabela: dane zapisywane w przeglądarce">
                         <table class="cc-table">
                             <thead>
                                 <tr>
@@ -888,7 +906,7 @@
                     <h2 class="fh">Kontakt</h2><span>e-mail: <a class="inl"
                             href="mailto:kontakt@webblystudio.pl">kontakt@webblystudio.pl</a></span><br><span>nr tel.: <a
                             class="inl" href="tel:+48505845107">+48 505 845 107</a></span><br><span>Social media:
-                        [LINKI]</span><br><span><a class="inl" href="polityka-prywatnosci.html"
+                        [LINKI]</span><br><span><a class="inl" href="/polityka-prywatnosci"
                             aria-current="page">Polityka prywatności</a></span><br><span><button type="button" class="cc-link" data-cc-open aria-haspopup="dialog">Ustawienia cookies</button></span>
                 </div>
             </div>

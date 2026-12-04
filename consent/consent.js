@@ -28,7 +28,7 @@
         revision: 1,
         // How long a decision stays valid. After that the visitor is asked again.
         expiryDays: 180,
-        privacyPolicyUrl: 'polityka-prywatnosci.html#cookies',
+        privacyPolicyUrl: '/polityka-prywatnosci#cookies',
         // Show the banner even when no optional service is registered (current state of the site).
         showWhenNoOptionalServices: true
     }, w.COOKIE_CONSENT_CONFIG || {});

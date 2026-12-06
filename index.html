@@ -25,7 +25,7 @@
     <meta property="og:image:alt" content="Webbly – nowoczesne strony internetowe dla firm">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://webblystudio.pl/#organization","name":"Webbly","url":"https://webblystudio.pl/","logo":{"@type":"ImageObject","url":"https://webblystudio.pl/img/favicon-192.png","width":192,"height":192},"description":"Projektowanie i tworzenie nowoczesnych stron internetowych dla firm z Białegostoku, województwa podlaskiego i całej Polski.","founder":{"@type":"Person","name":"Wojciech Łoś"},"email":"kontakt@webblystudio.pl","telephone":"+48505845107","contactPoint":{"@type":"ContactPoint","telephone":"+48505845107","contactType":"customer service","availableLanguage":"Polish"},"areaServed":[{"@type":"City","name":"Białystok"},{"@type":"AdministrativeArea","name":"województwo podlaskie"},{"@type":"Country","name":"Polska"}],"knowsAbout":["Tworzenie stron internetowych","Projektowanie stron internetowych","Landing page","Projektowanie UI/UX","Redesign stron internetowych"]},{"@type":"WebSite","@id":"https://webblystudio.pl/#website","url":"https://webblystudio.pl/","name":"Webbly","inLanguage":"pl-PL","publisher":{"@id":"https://webblystudio.pl/#organization"}},{"@type":"WebPage","@id":"https://webblystudio.pl/#webpage","url":"https://webblystudio.pl/","name":"Tworzenie stron internetowych dla firm | Webbly","description":"Projektuję i tworzę strony internetowe dla firm z Białegostoku, Podlasia i całej Polski: strony firmowe, landing page, redesign i strony dla gastronomii.","inLanguage":"pl-PL","isPartOf":{"@id":"https://webblystudio.pl/#website"},"about":{"@id":"https://webblystudio.pl/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://webblystudio.pl/img/og-image.jpg","width":1200,"height":630}}]}</script>
-    <script>document.documentElement.classList.add('js')</script>
+    <script>document.documentElement.classList.add('js');document.addEventListener('DOMContentLoaded',function(){if(!window.__rvReady)document.documentElement.classList.remove('js')})</script>
     <link rel="stylesheet" href="consent/consent.css">
     <script src="consent/consent.js"></script>
     <script src="consent/consent-ui.js" defer></script>
@@ -796,15 +796,24 @@
             font-size: 14px
         }
 
-        .rv {
+        .js .rv {
             opacity: 0;
             transform: translateY(28px);
             transition: opacity .8s, transform .8s cubic-bezier(.2, .8, .2, 1)
         }
 
-        .rv.in {
+        .js .rv.in {
             opacity: 1;
             transform: none
+        }
+
+        /* very tall viewports (e.g. search engine rendering): the hero fills the screen, so content is shown without the reveal effect */
+        @media (min-height: 1600px) {
+            .js .rv,
+            .js .pf.rv .dev-phone {
+                opacity: 1;
+                transform: none
+            }
         }
 
         #cur {
@@ -941,7 +950,7 @@
                 transition: none !important
             }
 
-            .rv {
+            .js .rv {
                 opacity: 1;
                 transform: none
             }
@@ -1303,12 +1312,12 @@
             transition: transform 1s .2s cubic-bezier(.2, .8, .2, 1), opacity .8s .2s
         }
 
-        .pf.rv .dev-phone {
+        .js .pf.rv .dev-phone {
             opacity: 0;
             transform: translate(14%, 6%)
         }
 
-        .pf.rv.in .dev-phone {
+        .js .pf.rv.in .dev-phone {
             opacity: 1;
             transform: none
         }
@@ -1623,8 +1632,8 @@
             <div class="wrap hero">
                 <div>
                     <div class="tag">STRATEGIA • DESIGN • TECHNOLOGIA</div>
-                    <h1><span class="l"><i>Tworzę strony,</i></span><span class="l"><i><span class="grad">które
-                                    wyróżniają</span></i></span><span class="l"><i>Twoją markę.</i></span></h1>
+                    <h1><span class="l"><i>Tworzę strony,</i></span> <span class="l"><i><span class="grad">które
+                                    wyróżniają</span></i></span> <span class="l"><i>Twoją markę.</i></span></h1>
                     <p class="lead">Projektuję i tworzę nowoczesne strony internetowe dla firm z Białegostoku, Podlasia i całej Polski – łączę wyjątkowy wygląd,
                         intuicyjną obsługę i technologię dopasowaną do potrzeb Twojego biznesu.</p>
                     <div class="ctas"><a class="btn pri" href="#kontakt">Stwórzmy coś razem →</a><a class="btn"
@@ -1930,8 +1939,10 @@
     <script>
         const $ = s => document.querySelector(s);
         // reveal
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15 });
-        document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el) });
+        // without IntersectionObserver, or on very tall viewports (e.g. search engine rendering), content is shown at once
+        const io = 'IntersectionObserver' in window && !matchMedia('(min-height:1600px)').matches ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15 }) : null;
+        document.querySelectorAll('.rv').forEach((el, i) => { if (!io) { el.classList.add('in'); return } el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el) });
+        window.__rvReady = true;
         // nav active
         const secs = [...document.querySelectorAll('.links a')], map = new Map(secs.map(a => [a.getAttribute('href').slice(1), a]));
         const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { secs.forEach(a => a.classList.remove('on')); const a = map.get(e.target.id); a && a.classList.add('on') } }), { rootMargin: '-45% 0px -50% 0px' });

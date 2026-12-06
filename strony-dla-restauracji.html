@@ -25,7 +25,7 @@
     <meta property="og:image:alt" content="Webbly – nowoczesne strony internetowe dla firm">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://webblystudio.pl/strony-dla-restauracji#webpage","url":"https://webblystudio.pl/strony-dla-restauracji","name":"Strony internetowe dla restauracji i kawiarni | Webbly","description":"Strony dla restauracji, kawiarni i barów: menu czytelne na telefonie, godziny, dojazd i zapytania o rezerwację. Zobacz projekty koncepcyjne i ceny.","inLanguage":"pl-PL","isPartOf":{"@id":"https://webblystudio.pl/#website"},"about":{"@id":"https://webblystudio.pl/strony-dla-restauracji#service"},"breadcrumb":{"@id":"https://webblystudio.pl/strony-dla-restauracji#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://webblystudio.pl/img/og-image.jpg","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://webblystudio.pl/strony-dla-restauracji#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://webblystudio.pl/"},{"@type":"ListItem","position":2,"name":"Strony dla restauracji","item":"https://webblystudio.pl/strony-dla-restauracji"}]},{"@type":"Service","@id":"https://webblystudio.pl/strony-dla-restauracji#service","name":"Strony internetowe dla restauracji, kawiarni i barów","serviceType":"Projektowanie i tworzenie stron internetowych dla gastronomii","description":"Projektowanie i kodowanie stron internetowych dla lokali gastronomicznych: menu jako tekst strony, godziny otwarcia, dojazd, galeria i formularz zapytania o rezerwację.","url":"https://webblystudio.pl/strony-dla-restauracji","provider":{"@id":"https://webblystudio.pl/#organization"},"areaServed":{"@type":"Country","name":"Polska"},"audience":{"@type":"BusinessAudience","audienceType":"Restauracje, kawiarnie i bary"}},{"@type":"Organization","@id":"https://webblystudio.pl/#organization","name":"Webbly","url":"https://webblystudio.pl/"}]}</script>
-    <script>document.documentElement.classList.add('js')</script>
+    <script>document.documentElement.classList.add('js');document.addEventListener('DOMContentLoaded',function(){if(!window.__rvReady)document.documentElement.classList.remove('js')})</script>
     <link rel="stylesheet" href="consent/consent.css">
     <script src="consent/consent.js"></script>
     <script src="consent/consent-ui.js" defer></script>
@@ -495,15 +495,24 @@
             font-size: 14px
         }
 
-        .rv {
+        .js .rv {
             opacity: 0;
             transform: translateY(28px);
             transition: opacity .8s, transform .8s cubic-bezier(.2, .8, .2, 1)
         }
 
-        .rv.in {
+        .js .rv.in {
             opacity: 1;
             transform: none
+        }
+
+        /* very tall viewports (e.g. search engine rendering): the hero fills the screen, so content is shown without the reveal effect */
+        @media (min-height: 1600px) {
+            .js .rv,
+            .js .pf.rv .dev-phone {
+                opacity: 1;
+                transform: none
+            }
         }
 
         #cur {
@@ -640,7 +649,7 @@
                 transition: none !important
             }
 
-            .rv {
+            .js .rv {
                 opacity: 1;
                 transform: none
             }
@@ -903,12 +912,12 @@
             transition: transform 1s .2s cubic-bezier(.2, .8, .2, 1), opacity .8s .2s
         }
 
-        .pf.rv .dev-phone {
+        .js .pf.rv .dev-phone {
             opacity: 0;
             transform: translate(14%, 6%)
         }
 
-        .pf.rv.in .dev-phone {
+        .js .pf.rv.in .dev-phone {
             opacity: 1;
             transform: none
         }
@@ -1908,8 +1917,10 @@
     <script>
         const $ = s => document.querySelector(s);
         // reveal (same behaviour as the homepage)
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15 });
-        document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el) });
+        // without IntersectionObserver, or on very tall viewports (e.g. search engine rendering), content is shown at once
+        const io = 'IntersectionObserver' in window && !matchMedia('(min-height:1600px)').matches ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15 }) : null;
+        document.querySelectorAll('.rv').forEach((el, i) => { if (!io) { el.classList.add('in'); return } el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el) });
+        window.__rvReady = true;
         // mobile menu (same markup and behaviour as the homepage)
         const mb = $('#menu'), lk = $('#links');
         const setMenu = o => { lk.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Zamknij menu' : 'Otwórz menu') };

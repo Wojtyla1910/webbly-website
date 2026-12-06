@@ -1,7 +1,8 @@
-# Static HTML site – no build step. index.html lives in the repository root.
+# Static HTML site. index.html lives in the repository root.
+# The only build step removes developer documentation (docs/) from the published files.
 [build]
   publish = "."
-  command = ""
+  command = "rm -rf docs"
 
 # Default Netlify subdomain → production domain (path and query string are kept).
 # Matches only the webblypl.netlify.app host, so webblystudio.pl, the www → apex redirect

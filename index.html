@@ -414,7 +414,10 @@
             background: linear-gradient(90deg, transparent, var(--b2), var(--p2));
             border-radius: 2px;
             transform: rotate(-24deg);
-            opacity: .7
+            opacity: .7;
+            /* own compositor layer: the trails sit above the animated 3D rings, so without it the
+               browser re-evaluates overlap/layering for them on every frame (main-thread blocking) */
+            will-change: transform
         }
 
         /* about */

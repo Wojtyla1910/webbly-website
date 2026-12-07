@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Strony internetowe Białystok – projekt i wykonanie | Webbly</title>
+    <title>Tworzenie stron internetowych Białystok | Webbly</title>
     <meta name="description" content="Strony internetowe dla firm z Białegostoku i Podlasia. Projektuję i koduję osobiście, spotykam się z klientami w Białymstoku i okolicach.">
     <link rel="canonical" href="https://webblystudio.pl/strony-internetowe-bialystok">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -1030,6 +1030,51 @@
             }
         }
 
+        /* compact portfolio grid: the same cards, desktop screenshot only */
+        .pf-grid .dev {
+            aspect-ratio: auto
+        }
+
+        .pf-grid .dev-monitor {
+            position: relative;
+            width: 100%
+        }
+
+        .pf-grid .pf-stage {
+            padding: 28px 26px 12px
+        }
+
+        .pf-grid .pf .in {
+            padding: 4px 26px 28px
+        }
+
+        .pf-grid .pf .in h3 {
+            font-size: clamp(22px, 2vw, 26px)
+        }
+
+        .pf-grid .pf-links {
+            margin-top: 20px
+        }
+
+        .pf-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 36px
+        }
+
+        .pf-cta .btn {
+            text-align: center
+        }
+
+        @media(max-width:960px) {
+            .pf-grid {
+                grid-template-columns: 1fr;
+                max-width: 620px;
+                margin-inline: auto
+            }
+        }
+
         /* ---------- FAQ accordion ---------- */
         .lead a {
             color: var(--cy);
@@ -1626,10 +1671,12 @@
                         </ol>
                     </nav>
                     <div class="eyebrow">Białystok i Podlasie</div>
-                    <h1>Strony internetowe dla firm z <span class="grad">Białegostoku i Podlasia</span></h1>
-                    <p class="lead">Webbly to moje osobiste studio stron internetowych. Każdą stronę projektuję, koduję
-                        i nadzoruję sam – od pierwszej rozmowy po publikację. Z firmami z Białegostoku i okolic mogę
-                        spotkać się osobiście, a z resztą Podlasia i Polski współpracuję zdalnie.</p>
+                    <h1>Tworzenie stron internetowych dla firm z <span class="grad">Białegostoku i Podlasia</span></h1>
+                    <p class="lead">Projektuję i tworzę strony internetowe dla firm z Białegostoku i okolic – od strony
+                        firmowej z kilkoma podstronami po landing page dla jednej usługi. Webbly to moje osobiste studio:
+                        każdą stronę projektuję, koduję i publikuję sam, więc przez cały projekt rozmawiasz z jedną osobą.
+                        Z firmami z Białegostoku i okolic mogę spotkać się osobiście, a z resztą Podlasia i Polski
+                        współpracuję zdalnie.</p>
                     <div class="ctas"><a class="btn pri" href="/#kontakt">Zapytaj o wycenę →</a><a class="btn" href="#wspolpraca">Jak wygląda współpraca</a></div>
                 </div>
                 <dl class="glass facts">
@@ -1649,10 +1696,10 @@
                 <p class="lead rv">Nie jestem agencją z działami i opiekunami projektu. Webbly to jedna osoba, która odpowiada
                     za Twoją stronę od początku do końca – i z którą w Białymstoku możesz spotkać się przy jednym stole.</p>
                 <div class="why">
-                    <article class="glass card rv"><div class="num grad">01</div><div><h3>Spotkanie na miejscu</h3><p>Jeśli wolisz omówić projekt na żywo, a nie w długiej wymianie e-maili, spotkajmy się w Białymstoku lub okolicy.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">01</div><div><h3>Wycena, zanim zacznę pracę</h3><p>Zakres, cenę i harmonogram ustalamy na początku. Wiesz, ile zapłacisz, zanim powstanie pierwszy projekt.</p></div></article>
                     <article class="glass card rv"><div class="num grad">02</div><div><h3>Jedna osoba od początku do końca</h3><p>Rozmawiasz z osobą, która projektuje, koduje i publikuje Twoją stronę. Nic nie ginie po drodze między działami.</p></div></article>
                     <article class="glass card rv"><div class="num grad">03</div><div><h3>Kontakt także po publikacji</h3><p>Po uruchomieniu strony możesz zwrócić się do mnie z kolejnymi zmianami. Zakres wsparcia ustalamy indywidualnie.</p></div></article>
-                    <article class="glass card rv"><div class="num grad">04</div><div><h3>Zdalnie, gdy tak wygodniej</h3><p>Spotkanie nie jest konieczne – całą współpracę możemy przeprowadzić telefonicznie i e-mailowo.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">04</div><div><h3>Twoja domena, Twoje konta</h3><p>Domenę i hosting konfiguruję na Twoich kontach – strona i jej adres pozostają Twoją własnością.</p></div></article>
                 </div>
             </div>
         </section>
@@ -1680,9 +1727,12 @@
         <section id="uslugi" style="background:var(--bg2)">
             <div class="wrap">
                 <div class="eyebrow">Usługi</div>
-                <h2 class="rv">W czym mogę pomóc Twojej firmie</h2>
+                <h2 class="rv">Projektowanie stron www dla firm – zakres i orientacyjne ceny</h2>
+                <p class="lead rv">Każdą stronę projektuję od podstaw pod konkretną firmę i jej klientów, a nie na gotowym
+                    szablonie. Poniżej znajdziesz rodzaje stron, które najczęściej przygotowuję dla lokalnych firm, wraz
+                    z orientacyjnymi widełkami cenowymi.</p>
                 <div class="grid3">
-                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg></div><h3>Strona firmowa</h3><p>Kilka podstron – o firmie, usługi, kontakt – przygotowanych z myślą o Twoich klientach.</p><p class="price">do 5 podstron: 2&nbsp;000&#8288;–&#8288;3&nbsp;300&nbsp;zł<br>6–10 podstron: 3&nbsp;300&#8288;–&#8288;5&nbsp;300&nbsp;zł</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg></div><h3>Strona firmowa</h3><p>Kilka podstron – o firmie, usługi, kontakt – przygotowanych z myślą o klientach, którzy szukają Twoich usług w Białymstoku i okolicy.</p><p class="price">do 5 podstron: 2&nbsp;000&#8288;–&#8288;3&nbsp;300&nbsp;zł<br>6–10 podstron: 3&nbsp;300&#8288;–&#8288;5&nbsp;300&nbsp;zł</p></article>
                     <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z"/></svg></div><h3>Landing page</h3><p>Jedna strona skupiona na jednej ofercie, kampanii lub nowej usłudze.</p><p class="price">1&nbsp;000&#8288;–&#8288;1&nbsp;600&nbsp;zł</p></article>
                     <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7M21 4v5h-5"/></svg></div><h3>Redesign strony</h3><p>Odświeżenie wyglądu i działania strony, która przestała spełniać swoją rolę.</p><p class="price">od 1&nbsp;300&nbsp;zł</p></article>
                     <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a3 3 0 006 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"/></svg></div><h3>Strony dla gastronomii</h3><p>Menu, godziny, dojazd i zapytania o rezerwację dla restauracji, kawiarni i barów.</p><p class="price">1&nbsp;300&#8288;–&#8288;2&nbsp;600&nbsp;zł</p><a class="more" href="/strony-dla-restauracji">Więcej o stronach dla restauracji →</a></article>
@@ -1691,6 +1741,62 @@
                 </div>
                 <p class="price-note rv">Podane kwoty to orientacyjne widełki cenowe, a nie stała cena każdego projektu.
                     Ostateczna wycena zależy od zakresu, funkcji, złożoności i wymagań – poznasz ją przed rozpoczęciem prac.</p>
+            </div>
+        </section>
+
+        <section id="projekty">
+            <div class="wrap">
+                <div class="eyebrow">Projekty koncepcyjne</div>
+                <h2 class="rv">Zobacz, jak pracuję</h2>
+                <p class="lead rv">Poniżej znajdziesz moje autorskie projekty koncepcyjne – strony, które zaprojektowałem
+                    i zbudowałem z własnej inicjatywy dla istniejących lokali, a nie na ich zlecenie. Dotyczą gastronomii,
+                    ale pokazują to, czego potrzebuje każda lokalna firma: czytelną ofertę, wygodę na telefonie i szybki
+                    kontakt. Dane kontaktowe na stronach demonstracyjnych są przykładowe, opinie to przykładowe treści,
+                    a formularze rezerwacji działają wyłącznie demonstracyjnie.</p>
+                <div class="grid3 pf-grid">
+                    <article class="glass card pf rv" aria-labelledby="pf-t1">
+                        <div class="pf-stage static">
+                            <span class="dev">
+                                <span class="dev-monitor"><span class="dev-bezel"><span class="dev-screen"><img src="img/trattoria-angelino-desktop.webp" alt="Strona Trattoria Angelino – widok na komputerze" width="1280" height="800" loading="lazy" decoding="async"></span></span><span class="dev-neck"></span><span class="dev-base"></span></span>
+                            </span>
+                        </div>
+                        <div class="in">
+                            <div class="cat">Projekt koncepcyjny · Strona restauracji</div>
+                            <h3 id="pf-t1">Trattoria Angelino</h3>
+                            <p class="pf-desc">Strona włoskiej restauracji: menu z cenami zapisane jako tekst strony, godziny otwarcia, mapa dojazdu i demonstracyjny formularz rezerwacji.</p>
+                            <div class="pf-links"><a class="btn" href="https://tarattori-angelino.netlify.app/" target="_blank" rel="noopener">Zobacz stronę ↗<span class="sr"> (otwiera się w nowej karcie)</span></a></div>
+                        </div>
+                    </article>
+                    <article class="glass card pf rv" aria-labelledby="pf-t2">
+                        <div class="pf-stage static">
+                            <span class="dev">
+                                <span class="dev-monitor"><span class="dev-bezel"><span class="dev-screen"><img src="img/niezle-ziolko-cafe-desktop.webp" alt="Strona Niezłe Ziółko Cafe – widok na komputerze" width="1280" height="800" loading="lazy" decoding="async"></span></span><span class="dev-neck"></span><span class="dev-base"></span></span>
+                            </span>
+                        </div>
+                        <div class="in">
+                            <div class="cat">Projekt koncepcyjny · Strona kawiarni</div>
+                            <h3 id="pf-t2">Niezłe Ziółko Cafe</h3>
+                            <p class="pf-desc">Strona kawiarni i bistro: najpopularniejsze pozycje z karty, historia lokalu i telefon dostępny jednym dotknięciem.</p>
+                            <div class="pf-links"><a class="btn" href="https://admirable-duckanoo-206e18.netlify.app/" target="_blank" rel="noopener">Zobacz stronę ↗<span class="sr"> (otwiera się w nowej karcie)</span></a></div>
+                        </div>
+                    </article>
+                    <article class="glass card pf rv" aria-labelledby="pf-t3">
+                        <div class="pf-stage static">
+                            <span class="dev">
+                                <span class="dev-monitor"><span class="dev-bezel"><span class="dev-screen"><img src="img/little-hell-desktop.webp" alt="Strona Little Hell Club – widok na komputerze" width="1280" height="800" loading="lazy" decoding="async"></span></span><span class="dev-neck"></span><span class="dev-base"></span></span>
+                            </span>
+                        </div>
+                        <div class="in">
+                            <div class="cat">Projekt koncepcyjny · Strona baru</div>
+                            <h3 id="pf-t3">Little Hell Club</h3>
+                            <p class="pf-desc">Strona baru koktajlowego o wieczornym klimacie: karta drinków, galeria, mapa dojazdu i demonstracyjna sekcja rezerwacji.</p>
+                            <div class="pf-links"><a class="btn" href="https://little-hell-club.netlify.app/" target="_blank" rel="noopener">Zobacz stronę ↗<span class="sr"> (otwiera się w nowej karcie)</span></a></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="pf-cta rv"><a class="btn pri" href="/#kontakt">Zapytaj o bezpłatną wycenę strony dla swojej firmy</a><a class="btn" href="/strony-dla-restauracji">Więcej o stronach dla gastronomii</a></div>
+                <p class="sec-note rv">Szczegółowe opisy projektów dla gastronomii znajdziesz na stronie
+                    <a class="text-link" href="/strony-dla-restauracji">strony internetowe dla restauracji</a>.</p>
             </div>
         </section>
 
@@ -1752,8 +1858,8 @@
                         <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="faq-in"><p>Tak. Z firmami z całego województwa podlaskiego i z całej Polski współpracuję zdalnie – telefonicznie i e-mailowo.</p></div></div>
                     </div>
                     <div class="faq-item">
-                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>Ile kosztuje strona internetowa dla firmy?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
-                        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div class="faq-in"><p>Orientacyjne widełki: landing page 1&nbsp;000&#8288;–&#8288;1&nbsp;600&nbsp;zł, strona firmowa (do 5 podstron) 2&nbsp;000&#8288;–&#8288;3&nbsp;300&nbsp;zł, strona rozbudowana (6–10 podstron) 3&nbsp;300&#8288;–&#8288;5&nbsp;300&nbsp;zł, strona dla restauracji lub kawiarni 1&nbsp;300&#8288;–&#8288;2&nbsp;600&nbsp;zł, redesign od 1&nbsp;300&nbsp;zł. Ostateczna wycena zależy od zakresu, funkcji, złożoności i wymagań projektu – przedstawię ją przed rozpoczęciem prac.</p></div></div>
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>Ile kosztuje strona internetowa dla firmy z Białegostoku?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div class="faq-in"><p>Orientacyjne widełki znajdziesz wyżej, w sekcji z usługami – na przykład strona firmowa do 5 podstron to 2&nbsp;000&#8288;–&#8288;3&nbsp;300&nbsp;zł, a landing page 1&nbsp;000&#8288;–&#8288;1&nbsp;600&nbsp;zł. Cena nie zależy od tego, czy spotykamy się w Białymstoku, czy pracujemy zdalnie. Przygotowanie wyceny jest bezpłatne. Ostateczną cenę przedstawię przed rozpoczęciem prac.</p></div></div>
                     </div>
                     <div class="faq-item">
                         <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>Czy strona pomoże mojej firmie w lokalnych wynikach Google?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
@@ -1761,15 +1867,15 @@
                     </div>
                     <div class="faq-item">
                         <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>Czy pomożesz mi z domeną i hostingiem?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
-                        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="faq-in"><p>Tak. Pomogę wybrać domenę i hosting, skonfiguruję ustawienia DNS, opublikuję stronę i podłączę ją do domeny. Domena i konto hostingowe należą do Ciebie – nie musisz przenosić ich na mnie.</p></div></div>
+                        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="faq-in"><p>Tak. Konfiguruję domenę, hosting i DNS na Twoich kontach i publikuję na nich stronę – konta pozostają Twoją własnością. Jeśli masz już domenę, podłączę do niej nową stronę.</p></div></div>
                     </div>
                     <div class="faq-item">
-                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>Ile trwa wykonanie strony?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
-                        <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="faq-in"><p>Każdy projekt ma indywidualnie ustalony harmonogram. Termin rozpoczęcia i oddania strony zależy od zakresu, złożoności, ustalonych wymagań, dostępności materiałów oraz mojego bieżącego obciążenia. Ustalamy go wspólnie przed rozpoczęciem prac.</p></div></div>
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>Jak wygląda pierwsze spotkanie?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="faq-in"><p>Rozmawiamy o Twojej firmie, klientach i celu strony. Miejsce i termin ustalamy wspólnie, a jeśli wolisz, tę samą rozmowę przeprowadzimy telefonicznie. Po rozmowie przygotuję bezpłatną wycenę i propozycję harmonogramu.</p></div></div>
                     </div>
                     <div class="faq-item">
-                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7"><span>Czy otrzymam pliki strony po zakończeniu projektu?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
-                        <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div class="faq-in"><p>Tak. Po pełnej płatności przekazuję uzgodnione pliki strony i dostępy – zgodnie z warunkami ustalonymi dla danego projektu.</p></div></div>
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7"><span>Mam już stronę – czy możesz ją odświeżyć?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div class="faq-in"><p>Tak, zajmuję się też redesignem. Najpierw sprawdzam, co na obecnej stronie działa, a co warto zmienić, potem proponuję zakres prac i wycenę. Orientacyjnie redesign kosztuje od&nbsp;1&nbsp;300&nbsp;zł.</p></div></div>
                     </div>
                 </div>
             </div>

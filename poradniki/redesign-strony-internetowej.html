@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Redesign strony internetowej – kiedy warto odświeżyć witrynę? | Webbly</title>
+    <meta name="description" content="Kiedy warto zrobić redesign strony internetowej, a kiedy wystarczą poprawki? Sygnały, przebieg odświeżenia strony, co zachować, checklista i częste błędy.">
+    <link rel="canonical" href="https://webblystudio.pl/poradniki/redesign-strony-internetowej">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#040612">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Webbly">
+    <meta property="og:locale" content="pl_PL">
+    <meta property="og:title" content="Redesign strony internetowej – kiedy warto odświeżyć witrynę? | Webbly">
+    <meta property="og:description" content="Kiedy warto zrobić redesign strony internetowej, a kiedy wystarczą poprawki? Sygnały, przebieg odświeżenia strony, co zachować, checklista i częste błędy.">
+    <meta property="og:url" content="https://webblystudio.pl/poradniki/redesign-strony-internetowej">
+    <meta property="og:image" content="https://webblystudio.pl/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Webbly – nowoczesne strony internetowe dla firm">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://webblystudio.pl/poradniki/redesign-strony-internetowej#webpage","url":"https://webblystudio.pl/poradniki/redesign-strony-internetowej","name":"Redesign strony internetowej – kiedy warto odświeżyć witrynę? | Webbly","description":"Kiedy warto zrobić redesign strony internetowej, a kiedy wystarczą poprawki? Sygnały, przebieg odświeżenia strony, co zachować, checklista i częste błędy.","inLanguage":"pl-PL","isPartOf":{"@id":"https://webblystudio.pl/#website"},"breadcrumb":{"@id":"https://webblystudio.pl/poradniki/redesign-strony-internetowej#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://webblystudio.pl/img/og-image.jpg","width":1200,"height":630}},{"@type":"Article","@id":"https://webblystudio.pl/poradniki/redesign-strony-internetowej#article","headline":"Redesign strony internetowej – kiedy warto odświeżyć witrynę?","description":"Kiedy warto zrobić redesign strony internetowej, a kiedy wystarczą poprawki? Sygnały, przebieg odświeżenia strony, co zachować, checklista i częste błędy.","inLanguage":"pl-PL","mainEntityOfPage":{"@id":"https://webblystudio.pl/poradniki/redesign-strony-internetowej#webpage"},"author":{"@type":"Person","name":"Wojciech Łoś","url":"https://webblystudio.pl/#o-mnie"},"publisher":{"@id":"https://webblystudio.pl/#organization"},"image":"https://webblystudio.pl/img/og-image.jpg"},{"@type":"BreadcrumbList","@id":"https://webblystudio.pl/poradniki/redesign-strony-internetowej#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://webblystudio.pl/"},{"@type":"ListItem","position":2,"name":"Redesign strony internetowej","item":"https://webblystudio.pl/poradniki/redesign-strony-internetowej"}]},{"@type":"Organization","@id":"https://webblystudio.pl/#organization","name":"Webbly","url":"https://webblystudio.pl/"}]}</script>
+    <script>document.documentElement.classList.add('js');document.addEventListener('DOMContentLoaded',function(){if(!window.__rvReady)document.documentElement.classList.remove('js')})</script>
+    <link rel="stylesheet" href="/consent/consent.css">
+    <script src="/consent/consent.js"></script>
+    <script src="/consent/consent-ui.js" defer></script>
+    <style>
+        /* design tokens, base styles and shared components copied from index.html */
+        :root {
+            --bg: #040612;
+            --bg2: #070B1B;
+            --bg3: #0B1026;
+            --b1: #087BFF;
+            --b2: #00A8FF;
+            --p1: #703BFF;
+            --p2: #A855F7;
+            --cy: #69E6FF;
+            --t1: #F5F7FF;
+            --t2: #A5B0C8;
+            --t3: #75829E;
+            --g: linear-gradient(110deg, #00A8FF, #703BFF 60%, #A855F7);
+            --glass: rgba(16, 22, 48, .55);
+            --bd: rgba(130, 150, 255, .18);
+            color-scheme: dark;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--t1);
+            font: 400 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+            overflow-x: hidden
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Segoe UI", system-ui, sans-serif;
+            line-height: 1.08;
+            margin: 0;
+            letter-spacing: -.02em
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--cy);
+            outline-offset: 3px;
+            border-radius: 6px
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        section {
+            position: relative;
+            padding: 110px 0
+        }
+
+        .glass {
+            background: var(--glass);
+            border: 1px solid var(--bd);
+            border-radius: 22px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 20px 50px -20px #000, inset 0 1px 0 rgba(255, 255, 255, .08)
+        }
+
+        .grad {
+            background: var(--g);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: sh 6s linear infinite
+        }
+
+        @keyframes sh {
+            to {
+                background-position: -200% 0
+            }
+        }
+
+        .eyebrow {
+            font-size: 13px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--cy);
+            margin-bottom: 16px
+        }
+
+        h2 {
+            font-size: clamp(32px, 5vw, 54px);
+            margin-bottom: 18px
+        }
+
+        .lead {
+            color: var(--t2);
+            max-width: 60ch
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 26px;
+            border-radius: 999px;
+            font-weight: 600;
+            border: 1px solid var(--bd);
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--t1);
+            background: transparent;
+            transition: transform .2s, box-shadow .3s;
+            min-height: 48px
+        }
+
+        .btn.pri {
+            background: var(--g);
+            border-color: transparent;
+            box-shadow: 0 10px 30px -8px rgba(112, 59, 255, .6)
+        }
+
+        .btn:hover {
+            box-shadow: 0 12px 34px -8px rgba(0, 168, 255, .55)
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            opacity: .35
+        }
+
+        /* nav */
+        nav {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1100px, calc(100% - 24px));
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px 10px 20px;
+            border-radius: 999px;
+            background: rgba(7, 11, 27, .6);
+            border: 1px solid var(--bd);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 0 30px -10px rgba(112, 59, 255, .5)
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -.02em
+        }
+
+        .logo svg {
+            width: 30px;
+            height: 30px
+        }
+
+        .links {
+            display: flex;
+            gap: 4px
+        }
+
+        .links a {
+            padding: 8px 14px;
+            border-radius: 999px;
+            color: var(--t2);
+            font-size: 15px;
+            transition: .2s
+        }
+
+        .links a:hover,
+        .links a.on {
+            color: var(--t1);
+            background: rgba(112, 59, 255, .18)
+        }
+
+        .menu {
+            display: none;
+            background: none;
+            border: 1px solid var(--bd);
+            color: var(--t1);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer
+        }
+
+        .nav-cta {
+            padding: 10px 20px;
+            min-height: 44px
+        }
+
+        .prog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--g);
+            width: 0;
+            z-index: 60
+        }
+
+        /* about */
+        .split {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 56px;
+            align-items: center
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 26px
+        }
+
+        .chips span {
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--bd);
+            background: rgba(112, 59, 255, .1);
+            font-size: 15px
+        }
+
+        /* cards */
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 48px
+        }
+
+        .card {
+            padding: 30px;
+            transition: transform .3s, border-color .3s, box-shadow .3s;
+            position: relative;
+            overflow: hidden
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(139, 92, 246, .6);
+            box-shadow: 0 30px 60px -25px rgba(112, 59, 255, .7)
+        }
+
+        .ico {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, rgba(8, 123, 255, .25), rgba(168, 85, 247, .25));
+            border: 1px solid var(--bd);
+            margin-bottom: 20px
+        }
+
+        .ico svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--cy);
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .card h3 {
+            font-size: 21px;
+            margin-bottom: 10px
+        }
+
+        .card p {
+            color: var(--t2);
+            margin: 0;
+            font-size: 16px
+        }
+
+        /* approved starting price ranges in service cards */
+        .card .price {
+            margin-top: 14px;
+            color: var(--cy);
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6
+        }
+
+        .price-note {
+            color: var(--t3);
+            font-size: 14px;
+            max-width: 80ch;
+            margin: 28px 0 0
+        }
+
+        /* portfolio */
+        .pf .cat {
+            font-size: 13px;
+            color: var(--cy);
+            margin-bottom: 6px
+        }
+
+        .tech {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 16px 0 20px
+        }
+
+        .tech span {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--bd);
+            color: var(--t2)
+        }
+
+        /* why */
+        .why {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 48px
+        }
+
+        .why .card {
+            display: flex;
+            gap: 22px
+        }
+
+        .num {
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1
+        }
+
+        /* steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-top: 60px;
+            position: relative
+        }
+
+        .steps::before {
+            content: "";
+            position: absolute;
+            top: 22px;
+            left: 5%;
+            height: 2px;
+            width: 0;
+            background: var(--g);
+            transition: width 1.6s ease;
+            z-index: 0
+        }
+
+        .steps.in::before {
+            width: 90%
+        }
+
+        .step {
+            position: relative;
+            z-index: 1
+        }
+
+        .step .n {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--bg3);
+            border: 1px solid var(--p2);
+            font-weight: 700;
+            margin-bottom: 18px
+        }
+
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 8px
+        }
+
+        .step p {
+            margin: 0;
+            color: var(--t2);
+            font-size: 16px
+        }
+
+        .final {
+            padding: 70px 40px;
+            text-align: center;
+            overflow: hidden;
+            position: relative
+        }
+
+        .final h2 {
+            max-width: 18ch;
+            margin: 0 auto 16px
+        }
+
+        footer {
+            border-top: 1px solid var(--bd);
+            padding: 60px 0 40px;
+            background: var(--bg2);
+            color: var(--t2);
+            font-size: 15px
+        }
+
+        .fg {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 36px
+        }
+
+        .fg h4,
+        .fg .fh {
+            font-size: 1em;
+            line-height: inherit;
+            letter-spacing: normal;
+            font-weight: 700;
+            margin: 0 0 12px;
+            color: var(--t1)
+        }
+
+        .fg a {
+            display: block;
+            padding: 4px 0
+        }
+
+        .fg a:hover {
+            color: var(--cy)
+        }
+
+        .copy {
+            margin-top: 40px;
+            color: var(--t3);
+            font-size: 14px
+        }
+
+        .js .rv {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .8s, transform .8s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .js .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        /* very tall viewports (e.g. search engine rendering): the hero fills the screen, so content is shown without the reveal effect */
+        @media (min-height: 1600px) {
+            .js .rv,
+            .js .pf.rv .dev-phone {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        #cur {
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            margin: -210px 0 0 -210px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(112, 59, 255, .16), transparent 65%);
+            pointer-events: none;
+            z-index: 1;
+            left: -999px;
+            top: 0
+        }
+
+        @media(max-width:960px) {
+
+            .hero,
+            .split {
+                grid-template-columns: 1fr
+            }
+
+            .grid3 {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                padding-left: 8px
+            }
+
+            .steps::before {
+                left: 30px;
+                top: 0;
+                width: 2px;
+                height: 0;
+                transition: height 1.6s
+            }
+
+            .steps.in::before {
+                width: 2px;
+                height: 92%
+            }
+
+            .step {
+                padding-left: 64px
+            }
+
+            .step .n {
+                position: absolute;
+                left: 0;
+                top: 0
+            }
+
+            .fg {
+                grid-template-columns: 1fr
+            }
+
+            .art {
+                max-width: 380px
+            }
+
+            .portrait {
+                max-width: 340px
+            }
+        }
+
+        @media(max-width:960px) {
+            .links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                padding: 12px;
+                border-radius: 22px;
+                background: rgba(7, 11, 27, .94);
+                border: 1px solid var(--bd)
+            }
+
+            .links.open {
+                display: flex
+            }
+
+            .menu {
+                display: block
+            }
+
+            .nav-cta {
+                display: none
+            }
+
+            .links a {
+                padding: 14px 16px
+            }
+        }
+
+        @media(max-width:640px) {
+            section {
+                padding: 76px 0
+            }
+
+            .grid3,
+            .why,
+            .row {
+                grid-template-columns: 1fr
+            }
+
+            .form {
+                padding: 22px
+            }
+
+            .final {
+                padding: 48px 22px
+            }
+
+            #cur {
+                display: none
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important
+            }
+
+            .js .rv {
+                opacity: 1;
+                transform: none
+            }
+
+            h1 span.l i {
+                transform: none
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+
+        @media(max-width:400px) {
+            .wrap {
+                padding: 0 18px
+            }
+
+            h1 {
+                font-size: clamp(28px, 9vw, 40px)
+            }
+
+            h2 {
+                font-size: clamp(26px, 8vw, 32px)
+            }
+
+            .hero p.lead {
+                font-size: 17px
+            }
+
+            .card {
+                padding: 22px
+            }
+
+            .why .card {
+                flex-direction: column;
+                gap: 10px
+            }
+
+            .form {
+                padding: 18px
+            }
+
+            .final {
+                padding: 40px 16px
+            }
+
+            .logo {
+                font-size: 17px
+            }
+        }
+
+        @media(min-width:1600px) {
+            .wrap {
+                max-width: 1280px
+            }
+        }
+
+        .fg>div {
+            min-width: 0;
+            overflow-wrap: anywhere
+        }
+
+        img,
+        svg {
+            max-width: 100%
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .mo,
+            .md {
+                transition: none !important
+            }
+
+            .pf .dev-phone {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        /* brand logo (kigi.png has built-in transparent padding, so it is offset with negative margins instead of cropping the file) */
+        .logo img {
+            --lh: 58px;
+            display: block;
+            height: var(--lh);
+            width: auto;
+            max-width: none;
+            aspect-ratio: 1520 / 434;
+            margin: -6px 0 -6px calc(var(--lh) * -.36)
+        }
+
+        nav .logo {
+            flex: 0 0 auto
+        }
+
+        @media(max-width:400px) {
+            .logo img {
+                --lh: 52px
+            }
+        }
+
+        /* ---------- portfolio: desktop monitor + smartphone mockups ---------- */
+        .pf-list {
+            display: grid;
+            gap: 28px;
+            margin-top: 48px
+        }
+
+        .pf {
+            padding: 0;
+            overflow: hidden
+        }
+
+        .pf-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+            align-items: center
+        }
+
+        .pf-row:nth-child(even) {
+            grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr)
+        }
+
+        .pf-row:nth-child(even) .pf-stage {
+            order: 2
+        }
+
+        .pf .in {
+            padding: 34px 40px 34px 8px
+        }
+
+        .pf-row:nth-child(even) .in {
+            padding: 34px 8px 34px 40px
+        }
+
+        .pf .in h3 {
+            font-size: clamp(24px, 2.6vw, 32px)
+        }
+
+        .pf-desc {
+            color: var(--t2);
+            margin: 12px 0 0;
+            font-size: 16px
+        }
+
+        .pf-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap
+        }
+
+        .pf-stage {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 36px 30px 32px;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: zoom-in
+        }
+
+        .pf-stage:focus-visible {
+            outline: 2px solid var(--cy);
+            outline-offset: -8px;
+            border-radius: 20px
+        }
+
+        .dev,
+        .dev span {
+            display: block
+        }
+
+        .dev {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 11.2;
+            container-type: inline-size
+        }
+
+        .dev-monitor {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 84%;
+            transition: transform .7s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .dev-bezel {
+            padding: 1.8cqw 1.8cqw 2.6cqw;
+            border-radius: 1.6cqw;
+            background: linear-gradient(160deg, #1b2244, #090d20);
+            border: 1px solid rgba(130, 150, 255, .22);
+            box-shadow: 0 30px 60px -28px #000, 0 0 50px -24px rgba(112, 59, 255, .6), inset 0 1px 0 rgba(255, 255, 255, .08)
+        }
+
+        .dev-screen {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            border-radius: .7cqw;
+            overflow: hidden;
+            background: var(--bg3)
+        }
+
+        .dev-screen::after,
+        .dev-phone-screen::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, rgba(255, 255, 255, .08), transparent 38%);
+            pointer-events: none
+        }
+
+        .dev-screen img,
+        .dev-phone-screen img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform .9s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .dev-neck {
+            width: 15%;
+            margin: 0 auto;
+            padding-top: 6.5%;
+            background: linear-gradient(180deg, #151b38, #0b1026);
+            clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%)
+        }
+
+        .dev-base {
+            width: 34%;
+            height: 1cqw;
+            min-height: 5px;
+            margin: 0 auto;
+            border-radius: .8cqw .8cqw .4cqw .4cqw;
+            background: linear-gradient(180deg, #1d2449, #0b1026);
+            border: 1px solid rgba(130, 150, 255, .18);
+            box-shadow: 0 14px 24px -10px #000
+        }
+
+        .dev-phone {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 23%;
+            transition: transform 1s .2s cubic-bezier(.2, .8, .2, 1), opacity .8s .2s
+        }
+
+        .js .pf.rv .dev-phone {
+            opacity: 0;
+            transform: translate(14%, 6%)
+        }
+
+        .js .pf.rv.in .dev-phone {
+            opacity: 1;
+            transform: none
+        }
+
+        .dev-phone-body {
+            padding: .9cqw;
+            border-radius: 3.6cqw;
+            background: linear-gradient(160deg, #222a52, #080b1c);
+            border: 1px solid rgba(130, 150, 255, .3);
+            box-shadow: -18px 26px 50px -18px rgba(0, 0, 0, .85), 0 0 40px -18px rgba(0, 168, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .1);
+            animation: pf-float 7s ease-in-out infinite
+        }
+
+        .dev-phone-screen {
+            position: relative;
+            aspect-ratio: 390 / 844;
+            border-radius: 2.8cqw;
+            overflow: hidden;
+            background: #000
+        }
+
+        .dev-phone-screen::before {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            top: .9cqw;
+            left: 50%;
+            width: 30%;
+            height: 1.3cqw;
+            transform: translateX(-50%);
+            border-radius: 99px;
+            background: #05060d
+        }
+
+        @keyframes pf-float {
+            50% {
+                transform: translateY(-.8cqw)
+            }
+        }
+
+        .pf-stage:hover .dev-monitor,
+        .pf-stage:focus-visible .dev-monitor {
+            transform: translateY(-.6cqw)
+        }
+
+        .pf-stage:hover .dev-screen img {
+            transform: scale(1.03)
+        }
+
+        .pf-stage:hover .dev-phone,
+        .pf-stage:focus-visible .dev-phone {
+            transform: translate(-1.2cqw, -1.6cqw)
+        }
+
+        .md .dev {
+            margin: 6px 0 4px
+        }
+
+        @media(max-width:960px) {
+
+            .pf-row,
+            .pf-row:nth-child(even) {
+                grid-template-columns: 1fr
+            }
+
+            .pf-row:nth-child(even) .pf-stage {
+                order: 0
+            }
+
+            .pf .in,
+            .pf-row:nth-child(even) .in {
+                padding: 4px 30px 30px
+            }
+
+            .pf-stage {
+                padding: 30px 30px 18px
+            }
+        }
+
+        @media(max-width:640px) {
+            .pf-stage {
+                padding: 22px 16px 10px
+            }
+
+            .dev {
+                aspect-ratio: 16 / 12.4
+            }
+
+            .dev-monitor {
+                width: 80%
+            }
+
+            .dev-phone {
+                width: 28%
+            }
+
+            .pf .in,
+            .pf-row:nth-child(even) .in {
+                padding: 4px 20px 24px
+            }
+        }
+
+        @media(max-width:400px) {
+            .pf-stage {
+                padding: 20px 10px 8px
+            }
+
+            .dev-phone {
+                width: 30%
+            }
+        }
+
+        /* compact portfolio grid: the same cards, desktop screenshot only */
+        .pf-grid .dev {
+            aspect-ratio: auto
+        }
+
+        .pf-grid .dev-monitor {
+            position: relative;
+            width: 100%
+        }
+
+        .pf-grid .pf-stage {
+            padding: 28px 26px 12px
+        }
+
+        .pf-grid .pf .in {
+            padding: 4px 26px 28px
+        }
+
+        .pf-grid .pf .in h3 {
+            font-size: clamp(22px, 2vw, 26px)
+        }
+
+        .pf-grid .pf-links {
+            margin-top: 20px
+        }
+
+        .pf-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 36px
+        }
+
+        .pf-cta .btn {
+            text-align: center
+        }
+
+        @media(max-width:960px) {
+            .pf-grid {
+                grid-template-columns: 1fr;
+                max-width: 620px;
+                margin-inline: auto
+            }
+        }
+
+        /* ---------- FAQ accordion ---------- */
+        .lead a {
+            color: var(--cy);
+            text-decoration: underline;
+            text-underline-offset: 3px
+        }
+
+        .faq {
+            display: grid;
+            gap: 12px;
+            margin-top: 40px;
+            max-width: 900px
+        }
+
+        .faq-item {
+            background: var(--glass);
+            border: 1px solid var(--bd);
+            border-radius: 18px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+            transition: border-color .3s, box-shadow .3s
+        }
+
+        .faq-item.open {
+            border-color: rgba(168, 85, 247, .5);
+            box-shadow: 0 24px 50px -30px rgba(112, 59, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .06)
+        }
+
+        .faq-h {
+            margin: 0;
+            font-size: inherit;
+            line-height: inherit;
+            letter-spacing: normal
+        }
+
+        .faq-q {
+            width: 100%;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 18px 22px 18px 24px;
+            border: 0;
+            border-radius: 18px;
+            background: none;
+            color: var(--t1);
+            font: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.4;
+            text-align: left;
+            cursor: pointer
+        }
+
+        .faq-ic {
+            position: relative;
+            flex: 0 0 auto;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--bd);
+            transition: transform .4s cubic-bezier(.2, .8, .2, 1), background .3s, border-color .3s
+        }
+
+        .faq-ic::before,
+        .faq-ic::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 12px;
+            height: 2px;
+            margin: -1px 0 0 -6px;
+            border-radius: 2px;
+            background: var(--cy);
+            transition: transform .4s cubic-bezier(.2, .8, .2, 1), background .3s
+        }
+
+        .faq-ic::after {
+            transform: rotate(90deg)
+        }
+
+        .faq-q:hover .faq-ic {
+            border-color: var(--cy)
+        }
+
+        .faq-item.open .faq-ic {
+            background: var(--g);
+            border-color: transparent;
+            transform: rotate(180deg)
+        }
+
+        .faq-item.open .faq-ic::before,
+        .faq-item.open .faq-ic::after {
+            background: #fff
+        }
+
+        .faq-item.open .faq-ic::after {
+            transform: rotate(0)
+        }
+
+        .faq-in p {
+            margin: 0;
+            padding: 0 24px 22px;
+            max-width: 75ch;
+            color: var(--t2);
+            font-size: 16px
+        }
+
+        .faq-in a {
+            color: var(--cy);
+            text-decoration: underline
+        }
+
+        /* collapsed only when JS runs (without JS every answer stays readable) */
+        .js .faq-a {
+            display: grid;
+            grid-template-rows: 0fr;
+            visibility: hidden;
+            transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1), visibility 0s .45s
+        }
+
+        .js .faq-item.open .faq-a {
+            grid-template-rows: 1fr;
+            visibility: visible;
+            transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .faq-in {
+            overflow: hidden;
+            min-height: 0
+        }
+
+        @media(max-width:640px) {
+            .faq-q {
+                font-size: 16px;
+                padding: 16px 16px 16px 18px
+            }
+
+            .faq-in p {
+                padding: 0 18px 18px
+            }
+        }
+
+        .logo picture {
+            display: contents
+        }
+
+        /* inline contact links in the footer keep the line layout */
+        .fg a.inl {
+            display: inline;
+            padding: 0
+        }
+
+        /* ---------- landing pages (built only from the tokens and patterns above) ---------- */
+        .skip {
+            position: fixed;
+            left: 16px;
+            top: -80px;
+            z-index: 1000;
+            padding: 10px 18px;
+            border-radius: 12px;
+            background: var(--bg);
+            color: var(--t1);
+            border: 1px solid var(--cy);
+            font-weight: 600
+        }
+
+        .skip:focus {
+            top: 16px
+        }
+
+        .lp-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 150px 0 100px;
+            background: radial-gradient(ellipse at 70% 30%, #0B1026, #040612 70%)
+        }
+
+        .lp-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+            gap: 48px;
+            align-items: center
+        }
+
+        .lp-hero h1 {
+            font-size: clamp(36px, 5.2vw, 62px);
+            margin-bottom: 22px
+        }
+
+        .lp-hero .lead {
+            font-size: 19px;
+            margin: 0 0 30px
+        }
+
+        /* the breadcrumb is a <nav> too – undo the fixed top-bar styles of the main nav */
+        nav.crumbs {
+            position: static;
+            top: auto;
+            left: auto;
+            transform: none;
+            width: auto;
+            z-index: auto;
+            display: block;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            box-shadow: none
+        }
+
+        .crumbs {
+            margin-bottom: 26px;
+            font-size: 14px;
+            color: var(--t3)
+        }
+
+        .crumbs ol {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+            list-style: none
+        }
+
+        .crumbs li+li::before {
+            content: "›";
+            margin-right: 6px
+        }
+
+        .crumbs a {
+            color: var(--t2);
+            text-decoration: underline;
+            text-underline-offset: 3px
+        }
+
+        .crumbs a:hover {
+            color: var(--cy)
+        }
+
+        .crumbs [aria-current] {
+            color: var(--t1)
+        }
+
+        .hero-dev {
+            margin: 0;
+            padding: 30px 26px 22px
+        }
+
+        .hero-dev figcaption {
+            margin-top: 14px;
+            font-size: 14px;
+            color: var(--t3);
+            text-align: center
+        }
+
+        .facts {
+            margin: 0;
+            padding: 32px;
+            display: grid;
+            gap: 20px
+        }
+
+        .facts div {
+            display: grid;
+            gap: 4px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--bd)
+        }
+
+        .facts div:last-child {
+            padding-bottom: 0;
+            border-bottom: 0
+        }
+
+        .facts dt {
+            font-size: 13px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--cy)
+        }
+
+        .facts dd {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600
+        }
+
+        .list {
+            list-style: none;
+            margin: 16px 0 0;
+            padding: 0;
+            display: grid;
+            gap: 10px
+        }
+
+        .list li {
+            position: relative;
+            padding-left: 24px;
+            color: var(--t2);
+            font-size: 16px
+        }
+
+        .list li::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: .55em;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--g)
+        }
+
+        .card .price {
+            margin-top: 14px;
+            color: var(--cy);
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6
+        }
+
+        .price-note {
+            color: var(--t3);
+            font-size: 14px;
+            max-width: 80ch;
+            margin: 28px 0 0
+        }
+
+        .card .more,
+        .text-link {
+            color: var(--cy);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px
+        }
+
+        .card .more {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 15px
+        }
+
+        .text-link:hover,
+        .card .more:hover {
+            color: var(--t1)
+        }
+
+        .menu-demo {
+            margin: 0;
+            padding: 32px
+        }
+
+        .menu-demo figcaption {
+            font-size: 13px;
+            color: var(--t3);
+            margin-bottom: 20px
+        }
+
+        .menu-demo h3 {
+            font-size: 15px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--cy);
+            margin: 0 0 14px
+        }
+
+        .menu-demo h3:not(:first-of-type) {
+            margin-top: 26px
+        }
+
+        .menu-list {
+            margin: 0;
+            display: grid;
+            gap: 14px
+        }
+
+        .menu-list div {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 2px 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed var(--bd)
+        }
+
+        .menu-list dt {
+            font-weight: 600
+        }
+
+        .menu-list .mp {
+            margin: 0;
+            font-weight: 600;
+            white-space: nowrap
+        }
+
+        .menu-list .mds {
+            grid-column: 1 / -1;
+            margin: 0;
+            color: var(--t2);
+            font-size: 15px
+        }
+
+        .callout {
+            margin-top: 32px;
+            padding: 24px 26px;
+            max-width: 900px;
+            border-radius: 18px;
+            border: 1px solid rgba(105, 230, 255, .35);
+            background: rgba(8, 123, 255, .08);
+            color: var(--t2)
+        }
+
+        .callout h3 {
+            font-size: 21px;
+            color: var(--t1);
+            margin-bottom: 12px
+        }
+
+        .callout p {
+            margin: 12px 0 0
+        }
+
+        .callout strong {
+            color: var(--t1)
+        }
+
+        .callout ol {
+            margin: 0;
+            padding-left: 22px;
+            display: grid;
+            gap: 6px
+        }
+
+        .pf-stage.static {
+            cursor: default
+        }
+
+        .pf .list {
+            margin: 14px 0 24px
+        }
+
+        .pf .label {
+            margin: 18px 0 0;
+            color: var(--t1);
+            font-weight: 600;
+            font-size: 16px
+        }
+
+        .price-box {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: center;
+            margin-top: 48px;
+            padding: 44px 40px
+        }
+
+        .price-box .kicker {
+            margin: 0 0 6px;
+            color: var(--t2)
+        }
+
+        .price-big {
+            margin: 0;
+            font-size: clamp(36px, 5vw, 54px);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -.02em
+        }
+
+        .price-box .price-note {
+            margin-top: 16px
+        }
+
+        .price-box h3 {
+            font-size: 21px
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 48px
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 30px
+        }
+
+        .sec-note {
+            margin: 28px 0 0;
+            max-width: 75ch;
+            color: var(--t2)
+        }
+
+        .split-text h2 {
+            margin-bottom: 18px
+        }
+
+        .final .alt {
+            margin: 22px 0 0
+        }
+
+        .fg {
+            grid-template-columns: 1.4fr 1fr 1fr 1fr
+        }
+
+        @media(max-width:960px) {
+            .lp-hero {
+                padding: 130px 0 76px
+            }
+
+            .lp-grid,
+            .price-box,
+            .two {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            .hero-dev,
+            .facts {
+                max-width: 560px
+            }
+
+            .fg {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:640px) {
+            .lp-hero {
+                padding: 118px 0 60px
+            }
+
+            .lp-hero .lead {
+                font-size: 17px
+            }
+
+            .facts,
+            .menu-demo {
+                padding: 22px
+            }
+
+            .hero-dev {
+                padding: 18px 12px 14px
+            }
+
+            .price-box {
+                padding: 28px 22px;
+                gap: 26px
+            }
+
+            .callout {
+                padding: 20px
+            }
+        }
+
+        /* cost guide */
+        .art-meta {
+            margin: -12px 0 30px;
+            color: var(--t3);
+            font-size: 14px
+        }
+
+        .price-list {
+            margin-top: 36px;
+            max-width: 80ch
+        }
+
+        .list li strong {
+            color: var(--t1)
+        }
+
+        .card p+p {
+            margin-top: 12px
+        }
+
+        .card .card-note {
+            margin-top: 18px;
+            color: var(--t3);
+            font-size: 14px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+    <div id="cur" aria-hidden="true"></div>
+    <header>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+    <nav aria-label="Nawigacja główna">
+        <a href="/" class="logo" aria-label="Webbly – strona główna"><picture><source srcset="/img/kigi-640.webp" type="image/webp"><img src="/kigi.png" alt="" width="1520" height="434" decoding="async" fetchpriority="high"></picture></a>
+        <div class="links" id="links">
+            <a href="/">Strona główna</a><a href="/#uslugi">Usługi</a><a href="#sygnaly">Sygnały</a><a href="#proces">Przebieg</a><a href="#faq">FAQ</a><a href="/#kontakt">Kontakt</a>
+        </div>
+        <a href="/#kontakt" class="btn pri nav-cta">Zapytaj o wycenę</a>
+        <button class="menu" id="menu" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="links">☰</button>
+    </nav>
+    </header>
+
+    <main id="tresc">
+        <header class="lp-hero">
+            <div class="glow" style="width:500px;height:500px;background:var(--b1);top:-160px;right:-120px"></div>
+            <div class="glow" style="width:420px;height:420px;background:var(--p1);bottom:-220px;left:-140px"></div>
+            <div class="wrap lp-grid">
+                <div>
+                    <nav class="crumbs" aria-label="Ścieżka nawigacyjna">
+                        <ol>
+                            <li><a href="/">Strona główna</a></li>
+                            <li><span aria-current="page">Redesign strony internetowej</span></li>
+                        </ol>
+                    </nav>
+                    <div class="eyebrow">Poradnik</div>
+                    <h1>Redesign strony internetowej – <span class="grad">kiedy warto odświeżyć witrynę?</span></h1>
+                    <p class="lead">Nie każda starsza strona wymaga przebudowy. Czasem wystarczy kilka poprawek, a czasem
+                        dopiero nowy projekt pozwala stronie znowu dobrze służyć firmie. W tym poradniku wyjaśniam, po czym
+                        poznać, że redesign ma sens, jak przebiega i co warto zachować, żeby nie stracić tego, co już działa.</p>
+                    <p class="art-meta">Autor: Wojciech Łoś, Webbly</p>
+                    <div class="ctas"><a class="btn pri" href="/#kontakt">Opisz swoją stronę →</a><a class="btn" href="#sygnaly">Sprawdź sygnały</a></div>
+                </div>
+                <dl class="glass facts">
+                    <div><dt>Redesign</dt><dd>nowy wygląd, układ i działanie istniejącej strony</dd></div>
+                    <div><dt>Nie zawsze konieczny</dt><dd>czasem wystarczą mniejsze poprawki</dd></div>
+                    <div><dt>Najważniejsza zasada</dt><dd>zachować to, co już działa</dd></div>
+                    <div><dt>Redesign w Webbly</dt><dd>od&nbsp;1&nbsp;300&nbsp;zł</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <section id="czym-jest" style="background:var(--bg2)">
+            <div class="wrap">
+                <div class="eyebrow">Definicja</div>
+                <h2 class="rv">Czym jest redesign strony internetowej?</h2>
+                <p class="lead rv">Redesign to przebudowa istniejącej strony: jej wyglądu, układu treści i sposobu działania.
+                    W odróżnieniu od budowy zupełnie nowej strony punktem wyjścia jest to, co firma już ma – treści,
+                    adres strony, jej obecność w wyszukiwarce i doświadczenia klientów.</p>
+                <div class="grid3">
+                    <article class="glass card rv"><h3>Wygląd</h3><p>Nowa szata graficzna dopasowana do tego, jak dziś wygląda firma i jej marka, oraz czytelniejsza typografia i lepiej dobrane zdjęcia.</p></article>
+                    <article class="glass card rv"><h3>Struktura i treść</h3><p>Uporządkowanie podstron i sekcji, tak żeby klient szybciej znajdował najważniejsze informacje i wiedział, jak się skontaktować.</p></article>
+                    <article class="glass card rv"><h3>Technika</h3><p>Kod dopasowany do smartfonów i komputerów, sprawniejsze ładowanie, poprawione podstawy technicznego SEO i działające formularze.</p></article>
+                </div>
+                <p class="sec-note rv">Zakres redesignu bywa różny – od odświeżenia wyglądu przy zachowaniu struktury po
+                    gruntowną przebudowę całej strony. Dobry zakres wynika z tego, co na obecnej stronie nie działa.</p>
+            </div>
+        </section>
+
+        <section id="sygnaly">
+            <div class="wrap">
+                <div class="eyebrow">Sygnały</div>
+                <h2 class="rv">Po czym poznać, że strona może potrzebować redesignu?</h2>
+                <p class="lead rv">Poniższe sygnały nie oznaczają automatycznie, że stronę trzeba przebudować. Jeśli jednak
+                    rozpoznajesz kilka z nich naraz, warto przyjrzeć się stronie dokładniej.</p>
+                <div class="grid3">
+                    <article class="glass card rv"><h3>Przestarzały wygląd i niewygodna obsługa</h3><p>Strona wygląda inaczej niż firma dzisiaj, informacje są trudne do znalezienia, a menu i układ wymagają od klienta zbyt wiele wysiłku.</p></article>
+                    <article class="glass card rv"><h3>Problemy na smartfonie</h3><p>Tekst jest za mały, przyciski za blisko siebie, elementy wychodzą poza ekran albo trzeba przybliżać stronę, żeby cokolwiek przeczytać.</p></article>
+                    <article class="glass card rv"><h3>Wolne ładowanie</h3><p>Strona długo się wczytuje, zwłaszcza na telefonie. Przyczyną bywają zbyt duże zdjęcia, nadmiar skryptów albo przestarzałe rozwiązania techniczne.</p></article>
+                    <article class="glass card rv"><h3>Problemy techniczne i SEO</h3><p>Brak lub powtarzające się tytuły podstron, nieczytelna struktura nagłówków, niedziałające linki czy błędy, które utrudniają wyszukiwarce zrozumienie strony.</p></article>
+                    <article class="glass card rv"><h3>Mało zapytań przez stronę</h3><p>Odwiedzający nie wiedzą, co zrobić dalej: dane kontaktowe są ukryte, formularz jest długi lub zawodny, a oferta nie odpowiada na ich pytania.</p></article>
+                    <article class="glass card rv"><h3>Strona nie nadąża za firmą</h3><p>Zmieniła się oferta, grupa klientów albo sposób pracy, a strona wciąż opisuje firmę sprzed kilku lat i trudno ją rozbudować o nowe treści.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section id="redesign-czy-poprawki" style="background:var(--bg2)">
+            <div class="wrap">
+                <div class="eyebrow">Zakres</div>
+                <h2 class="rv">Redesign czy mniejsze poprawki?</h2>
+                <p class="lead rv">Przebudowa całej strony to większy projekt niż poprawienie kilku elementów. Zanim go
+                    zaczniesz, warto uczciwie ocenić, czego strona naprawdę potrzebuje.</p>
+                <div class="two">
+                    <article class="glass card rv">
+                        <h3>Mniejsze poprawki zwykle wystarczą, gdy</h3>
+                        <ul class="list">
+                            <li>wygląd i układ strony wciąż pasują do firmy;</li>
+                            <li>strona dobrze działa na smartfonach;</li>
+                            <li>problem dotyczy kilku konkretnych miejsc, np. nieaktualnych treści lub jednego formularza;</li>
+                            <li>struktura strony pozwala dodać nowe informacje bez przebudowy całości.</li>
+                        </ul>
+                    </article>
+                    <article class="glass card rv">
+                        <h3>Redesign ma sens, gdy</h3>
+                        <ul class="list">
+                            <li>problemy dotyczą jednocześnie wyglądu, wygody i działania strony;</li>
+                            <li>strona nie jest dopasowana do telefonów, a poprawki nie rozwiązują problemu;</li>
+                            <li>oferta firmy zmieniła się na tyle, że obecny układ jej nie mieści;</li>
+                            <li>każda kolejna zmiana jest trudna, bo strona opiera się na przestarzałych rozwiązaniach.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="proces">
+            <div class="wrap">
+                <div class="eyebrow">Przebieg</div>
+                <h2 class="rv">Jak wygląda redesign strony?</h2>
+                <p class="lead rv">Redesign różni się od budowy nowej strony tym, że zaczyna się od tego, co już istnieje.
+                    Typowy przebieg wygląda tak:</p>
+                <div class="steps rv" id="steps">
+                    <div class="step"><div class="n">01</div><h3>Obecna strona i cele</h3><p>Rozmowa o tym, co na stronie działa, co przeszkadza Tobie i klientom oraz co strona ma osiągać po zmianach.</p></div>
+                    <div class="step"><div class="n">02</div><h3>Zakres i plan</h3><p>Ustalenie, które podstrony, treści i funkcje zostają, co się zmienia, a co trzeba przygotować od nowa.</p></div>
+                    <div class="step"><div class="n">03</div><h3>Projekt i wdrożenie</h3><p>Nowy wygląd i układ, zakodowanie strony, wersje na różne ekrany i testy. Podgląd na ustalonych etapach.</p></div>
+                    <div class="step"><div class="n">04</div><h3>Publikacja</h3><p>Uruchomienie odświeżonej strony i sprawdzenie, czy adresy, formularze i najważniejsze funkcje działają.</p></div>
+                </div>
+                <p class="sec-note rv">W Webbly publikacja gotowej strony jest wliczona w cenę projektu. Domenę i hosting
+                    opłacasz osobno u wybranych dostawców, a konfigurację domeny, hostingu i DNS oraz wsparcie po publikacji
+                    ustalamy indywidualnie.</p>
+            </div>
+        </section>
+
+        <section id="co-zachowac" style="background:var(--bg2)">
+            <div class="wrap">
+                <div class="eyebrow">Ciągłość</div>
+                <h2 class="rv">Co zachować podczas redesignu?</h2>
+                <p class="lead rv">Najwięcej problemów po redesignie wynika nie z nowego wyglądu, ale z tego, co zostało po
+                    drodze utracone. Przed zmianami warto spisać, co trzeba zachować.</p>
+                <div class="why">
+                    <article class="glass card rv"><div class="num grad">01</div><div><h3>Adresy podstron</h3><p>Jeśli podstrona ma nowy adres, stary powinien przekierowywać na nowy (przekierowanie 301). Inaczej linki z wyszukiwarki, wizytówek i innych stron prowadzą do błędu.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">02</div><div><h3>Wartościowe treści</h3><p>Opisy usług, odpowiedzi na pytania czy porady, które przyciągają klientów, warto zachować i ewentualnie zaktualizować, a nie usuwać.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">03</div><div><h3>Widoczność w wyszukiwarce</h3><p>Tytuły podstron, nagłówki i linki wewnętrzne wpływają na to, jak strona jest rozumiana przez wyszukiwarkę. Zmiany warto wprowadzać świadomie – każda przebudowa może chwilowo wpłynąć na pozycje.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">04</div><div><h3>Analityka</h3><p>Jeśli korzystasz z narzędzi analitycznych, zadbaj o to, żeby działały także na nowej stronie. Inaczej trudno będzie porównać, jak strona radzi sobie przed i po zmianach.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">05</div><div><h3>Działające funkcje</h3><p>Formularze, mapy, integracje z zewnętrznymi usługami czy pliki do pobrania – wszystko, z czego korzystają klienci, powinno działać po zmianach.</p></div></article>
+                    <article class="glass card rv"><div class="num grad">06</div><div><h3>Domena</h3><p>Redesign nie wymaga zmiany adresu strony. Domena należy do Ciebie i zwykle zostaje ta sama, co pomaga zachować ciągłość dla klientów.</p></div></article>
+                </div>
+            </div>
+        </section>
+
+        <section id="przygotowanie">
+            <div class="wrap">
+                <div class="eyebrow">Przygotowanie</div>
+                <h2 class="rv">Co przygotować przed redesignem?</h2>
+                <p class="lead rv">Im więcej wiadomo na starcie, tym łatwiej ustalić zakres i uniknąć niespodzianek w trakcie
+                    prac. Przydadzą się:</p>
+                <ul class="list rv">
+                    <li>informacja, gdzie jest zarejestrowana domena i hosting oraz kto ma do nich dostęp;</li>
+                    <li>lista podstron i treści, które na pewno mają zostać;</li>
+                    <li>aktualne logo, zdjęcia i teksty – albo informacja, czego brakuje;</li>
+                    <li>lista rzeczy, które Ci przeszkadzają, i tych, które działają dobrze;</li>
+                    <li>pytania, które klienci najczęściej zadają przed skontaktowaniem się z Tobą;</li>
+                    <li>dane z narzędzi analitycznych, jeśli z nich korzystasz;</li>
+                    <li>przykłady stron, które Ci się podobają – z krótkim wyjaśnieniem dlaczego.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="checklista" style="background:var(--bg2)">
+            <div class="wrap">
+                <div class="eyebrow">Checklista</div>
+                <h2 class="rv">Checklista: czy Twoja strona potrzebuje zmian?</h2>
+                <p class="lead rv">Odpowiedz na poniższe pytania. Im więcej odpowiedzi „nie”, tym większa szansa, że sama
+                    poprawka nie wystarczy.</p>
+                <div class="two">
+                    <article class="glass card rv">
+                        <h3>Wygląd i wygoda</h3>
+                        <ul class="list">
+                            <li>Czy strona wygląda jak firma, którą prowadzisz dzisiaj?</li>
+                            <li>Czy na telefonie da się ją wygodnie czytać bez przybliżania?</li>
+                            <li>Czy w kilka sekund widać, czym się zajmujesz i dla kogo?</li>
+                            <li>Czy dane kontaktowe i formularz są łatwe do znalezienia?</li>
+                        </ul>
+                    </article>
+                    <article class="glass card rv">
+                        <h3>Technika i treść</h3>
+                        <ul class="list">
+                            <li>Czy strona ładuje się sprawnie, także na telefonie?</li>
+                            <li>Czy formularz działa, a zapytania do Ciebie docierają?</li>
+                            <li>Czy oferta i ceny na stronie są aktualne?</li>
+                            <li>Czy możesz dodać nowe treści bez przebudowy całej strony?</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="bledy">
+            <div class="wrap">
+                <div class="eyebrow">Błędy</div>
+                <h2 class="rv">Najczęstsze błędy przy redesignie</h2>
+                <div class="grid3">
+                    <article class="glass card rv"><h3>Zmiana adresów bez przekierowań</h3><p>Stare linki przestają działać, a klienci i wyszukiwarka trafiają na stronę błędu zamiast na nową treść.</p></article>
+                    <article class="glass card rv"><h3>Usuwanie treści „przy okazji”</h3><p>Znikają podstrony, które przyciągały klientów, bo w nowym projekcie zabrakło na nie miejsca.</p></article>
+                    <article class="glass card rv"><h3>Skupienie tylko na wyglądzie</h3><p>Strona wygląda nowocześnie, ale nadal ładuje się wolno, jest niewygodna na telefonie albo nie prowadzi do kontaktu.</p></article>
+                    <article class="glass card rv"><h3>Brak testów na różnych ekranach</h3><p>Projekt sprawdzony tylko na komputerze potrafi zaskoczyć na smartfonie, z którego korzysta wielu klientów.</p></article>
+                    <article class="glass card rv"><h3>Zapomniane formularze i integracje</h3><p>Po publikacji okazuje się, że formularz nie wysyła wiadomości albo zniknęła mapa czy inna potrzebna funkcja.</p></article>
+                    <article class="glass card rv"><h3>Brak jasnego celu</h3><p>Bez ustalenia, co strona ma osiągać, łatwo przenieść stary chaos do nowego wyglądu.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section id="kiedy-nie" style="background:var(--bg2)">
+            <div class="wrap">
+                <div class="eyebrow">Uczciwie</div>
+                <h2 class="rv">Kiedy redesign nie jest potrzebny?</h2>
+                <p class="lead rv">Wiek strony sam w sobie nie jest powodem do przebudowy. Redesign zwykle nie jest
+                    potrzebny, gdy:</p>
+                <ul class="list rv">
+                    <li>strona jest czytelna, działa dobrze na smartfonach i ładuje się sprawnie;</li>
+                    <li>klienci znajdują na niej to, czego szukają, i kontaktują się przez nią;</li>
+                    <li>potrzebujesz tylko aktualizacji treści, cen czy zdjęć;</li>
+                    <li>chcesz dodać jedną nową sekcję lub podstronę, a obecny układ na to pozwala;</li>
+                    <li>jedynym powodem zmiany jest to, że strona „ma już kilka lat”.</li>
+                </ul>
+                <p class="sec-note rv">W takich sytuacjach zwykle lepiej zacząć od konkretnych poprawek. Jeśli planujesz
+                    zamiast tego dodatkową stronę dla jednej oferty, przeczytaj poradnik
+                    <a class="text-link" href="/poradniki/landing-page-czy-strona-firmowa">landing page czy strona firmowa</a>.</p>
+            </div>
+        </section>
+
+        <section id="ceny">
+            <div class="wrap">
+                <div class="eyebrow">Koszty</div>
+                <h2 class="rv">Ile kosztuje redesign w Webbly?</h2>
+                <p class="lead rv">Redesign wyceniam indywidualnie, bo zakres zależy od stanu obecnej strony i tego, co ma się
+                    zmienić. Orientacyjnie redesign kosztuje od&nbsp;1&nbsp;300&nbsp;zł.</p>
+                <p class="price-note rv">Podane kwoty to orientacyjne widełki cenowe, a nie stała cena każdego projektu.
+                    Ostateczna wycena zależy od zakresu, funkcji, złożoności i wymagań – poznasz ją przed rozpoczęciem prac.</p>
+                <p class="sec-note rv">Co jest w cenie projektu, a za co płacisz osobno, wyjaśniam w poradniku
+                    <a class="text-link" href="/poradniki/ile-kosztuje-strona-internetowa">ile kosztuje strona internetowa</a>.
+                    Więcej o tym, jak pracuję, znajdziesz na <a class="text-link" href="/">stronie głównej Webbly</a>.
+                    Jeśli Twoja firma działa w Białymstoku lub okolicy, zajrzyj na stronę
+                    <a class="text-link" href="/strony-internetowe-bialystok">tworzenie stron internetowych w Białymstoku</a>,
+                    a jeśli odświeżasz stronę lokalu gastronomicznego – na
+                    <a class="text-link" href="/strony-dla-restauracji">strony internetowe dla restauracji</a>.</p>
+            </div>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-title" style="background:var(--bg2)">
+            <div class="wrap">
+                <div class="eyebrow">FAQ</div>
+                <h2 class="rv" id="faq-title">Pytania o redesign strony</h2>
+                <div class="faq rv">
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span>Czy redesign zaszkodzi pozycji strony w Google?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq-in"><p>Każda większa zmiana może chwilowo wpłynąć na widoczność w wyszukiwarce. Ryzyko jest mniejsze, gdy zachowane zostają wartościowe treści, a zmienione adresy mają przekierowania. Nikt nie może jednak zagwarantować konkretnych pozycji – ani przed redesignem, ani po nim.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>Czy mogę zachować obecną domenę?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="faq-in"><p>Tak. Domena należy do Ciebie i odświeżona strona może działać pod tym samym adresem. Domenę i hosting nadal opłacasz bezpośrednio u swoich dostawców.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>Czy po redesignie można samodzielnie edytować stronę?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div class="faq-in"><p>W Webbly nie oferuję paneli do samodzielnej edycji treści – zmiany po publikacji wprowadzam osobiście, a ich zakres i warunki ustalamy indywidualnie. Jeśli samodzielna edycja jest dla Ciebie ważna, powiedz o tym na początku rozmowy.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-h"><button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>Od czego zacząć, jeśli nie wiem, czy potrzebuję redesignu?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+                        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="faq-in"><p>Przejdź przez checklistę z tego poradnika i zapisz, co Ci przeszkadza w obecnej stronie. Jeśli chcesz poznać koszt zmian, opisz stronę i swoje cele – zaproponuję zakres prac i przygotuję bezpłatną wycenę.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap">
+                <div class="glass final">
+                    <div class="glow" style="width:420px;height:420px;background:var(--p1);left:-100px;top:-160px"></div>
+                    <div class="glow" style="width:420px;height:420px;background:var(--b1);right:-100px;bottom:-180px"></div>
+                    <h2 class="rv">Twoja strona przestała <span class="grad">spełniać swoją rolę?</span></h2>
+                    <p class="lead rv" style="margin:0 auto 28px">Opisz krótko obecną stronę i to, co chcesz zmienić – zaproponuję
+                        zakres prac i przygotuję bezpłatną wycenę.</p><a class="btn pri" href="/#kontakt">Opisz swoją stronę</a>
+                    <p class="alt">E-mail: <a href="mailto:kontakt@webblystudio.pl">kontakt@webblystudio.pl</a> · Telefon: <a href="tel:+48505845107">+48 505 845 107</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div class="fg">
+                <div>
+                    <div class="logo" style="margin-bottom:12px"><picture><source srcset="/img/kigi-640.webp" type="image/webp"><img src="/kigi.png" alt="Webbly" width="1520" height="434" loading="lazy" decoding="async"></picture></div>
+                    <p style="max-width:36ch;margin:0">Nowoczesne strony internetowe i kreatywne rozwiązania cyfrowe dla
+                        biznesu.</p>
+                </div>
+                <div>
+                    <h2 class="fh">Nawigacja</h2><a href="/#o-mnie">O mnie</a><a href="/#uslugi">Usługi</a><a
+                        href="/#realizacje">Realizacje</a><a href="/#faq">FAQ</a><a href="/#kontakt">Kontakt</a>
+                </div>
+                <div>
+                    <h2 class="fh">Oferta</h2><a href="/strony-internetowe-bialystok">Strony internetowe Białystok</a><a href="/strony-dla-restauracji">Strony dla restauracji</a><a href="/poradniki/ile-kosztuje-strona-internetowa">Ile kosztuje strona internetowa</a><a href="/poradniki/landing-page-czy-strona-firmowa">Landing page czy strona firmowa?</a><a href="/poradniki/redesign-strony-internetowej" aria-current="page">Redesign strony internetowej</a>
+                </div>
+                <div>
+                    <h2 class="fh">Kontakt</h2><span>e-mail: <a class="inl" href="mailto:kontakt@webblystudio.pl">kontakt@webblystudio.pl</a></span><br><span>nr tel.: <a class="inl" href="tel:+48505845107">+48 505 845 107</a></span><br><span><a class="inl" href="/polityka-prywatnosci">Polityka prywatności</a></span><br><span><button type="button" class="cc-link" data-cc-open aria-haspopup="dialog">Ustawienia cookies</button></span>
+                </div>
+            </div>
+            <div class="copy">© 2026 Webbly. Wszelkie prawa zastrzeżone.</div>
+        </div>
+    </footer>
+    <script>
+        const $ = s => document.querySelector(s);
+        // reveal (same behaviour as the homepage)
+        // without IntersectionObserver, or on very tall viewports (e.g. search engine rendering), content is shown at once
+        const io = 'IntersectionObserver' in window && !matchMedia('(min-height:1600px)').matches ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15 }) : null;
+        document.querySelectorAll('.rv').forEach((el, i) => { if (!io) { el.classList.add('in'); return } el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el) });
+        window.__rvReady = true;
+        // mobile menu (same markup and behaviour as the homepage)
+        const mb = $('#menu'), lk = $('#links');
+        const setMenu = o => { lk.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Zamknij menu' : 'Otwórz menu') };
+        mb.onclick = () => { const o = !lk.classList.contains('open'); setMenu(o); if (o) lk.querySelector('a').focus() };
+        lk.onclick = e => { if (e.target.tagName === 'A') setMenu(false) };
+        addEventListener('keydown', e => { if (e.key === 'Escape' && lk.classList.contains('open')) { setMenu(false); mb.focus() } });
+        // progress bar + cursor light + button hover (skipped with reduced motion)
+        addEventListener('scroll', () => { const h = document.documentElement; $('#prog').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%' }, { passive: true });
+        if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+            addEventListener('pointermove', e => { const c = $('#cur'); c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px' }, { passive: true });
+            document.querySelectorAll('.btn.pri').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * .12 + 'px,' + (e.clientY - r.top - r.height / 2) * .2 + 'px)' }); b.addEventListener('pointerleave', () => b.style.transform = '') })
+        }
+        // process timeline
+        const stp = $('#steps'); if (stp) new IntersectionObserver((es, o) => es.forEach(x => { if (x.isIntersecting) x.target.classList.add('in') }), { threshold: .4 }).observe(stp);
+        // FAQ accordion (buttons + aria-expanded; arrow keys / Home / End move between questions)
+        (() => {
+            const qs = [...document.querySelectorAll('.faq-q')];
+            const set = (b, o) => { b.closest('.faq-item').classList.toggle('open', o); b.setAttribute('aria-expanded', o) };
+            qs.forEach((b, i) => {
+                b.addEventListener('click', () => set(b, b.getAttribute('aria-expanded') !== 'true'));
+                b.addEventListener('keydown', e => { const k = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: qs.length - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); qs[(k + qs.length) % qs.length].focus() });
+            });
+        })();
+    </script>
+</body>
+
+</html>

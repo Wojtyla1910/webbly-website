@@ -2,10 +2,20 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://webblystudio.pl/</loc>
-    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
-    <loc>https://webblystudio.pl/polityka-prywatnosci</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://webblystudio.pl/strony-internetowe-bialystok</loc>
+  </url>
+  <url>
+    <loc>https://webblystudio.pl/strony-dla-restauracji</loc>
+  </url>
+  <url>
+    <loc>https://webblystudio.pl/poradniki/ile-kosztuje-strona-internetowa</loc>
+  </url>
+  <url>
+    <loc>https://webblystudio.pl/poradniki/landing-page-czy-strona-firmowa</loc>
+  </url>
+  <url>
+    <loc>https://webblystudio.pl/poradniki/redesign-strony-internetowej</loc>
   </url>
 </urlset>

@@ -278,9 +278,12 @@
             font-size: clamp(40px, 6.2vw, 76px)
         }
 
+        /* overflow masks the slide-in animation; the padding leaves room for descenders (y, j, ą, ę), the negative margin keeps the line spacing */
         h1 span.l {
             display: block;
-            overflow: hidden
+            overflow: hidden;
+            padding-bottom: .16em;
+            margin-bottom: -.16em
         }
 
         h1 span.l i {

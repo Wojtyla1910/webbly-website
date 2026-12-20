@@ -68,7 +68,7 @@
         '<div class="cc-banner__in">' +
         '<div class="cc-banner__ico">' + ICON + '</div>' +
         '<div class="cc-banner__txt">' +
-        '<h2 class="cc-title" id="cc-banner-title">Twoja prywatność ma znaczenie</h2>' +
+        '<p class="cc-title" id="cc-banner-title">Twoja prywatność ma znaczenie</p>' +
         '<p class="cc-desc" id="cc-banner-desc">Strona nie używa plików cookies analitycznych ani reklamowych. Zapamiętuje w przeglądarce Twój wybór ' +
         'dotyczący cookies, a formularz kontaktowy chroni usługa Cloudflare Turnstile. Opcjonalne kategorie są obecnie nieużywane. ' +
         '<a class="cc-a" href="' + esc(POLICY) + '">Polityka prywatności</a></p>' +

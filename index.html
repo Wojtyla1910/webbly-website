@@ -278,6 +278,19 @@
             font-size: clamp(40px, 6.2vw, 76px)
         }
 
+        /* keep "Strony internetowe," on one line on phones and in the two-column hero */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: clamp(28px, 9vw, 40px)
+            }
+        }
+
+        @media (min-width: 961px) {
+            h1 {
+                font-size: clamp(40px, 5.2vw, 65px)
+            }
+        }
+
         /* overflow masks the slide-in animation; the padding leaves room for descenders (y, j, ą, ę), the negative margin keeps the line spacing */
         h1 span.l {
             display: block;
@@ -1640,8 +1653,8 @@
             <div class="wrap hero">
                 <div>
                     <div class="tag">STRATEGIA • DESIGN • TECHNOLOGIA</div>
-                    <h1><span class="l"><i>Strony dla firm,</i></span> <span class="l"><i><span class="grad">które
-                                    wyróżniają</span></i></span> <span class="l"><i>Twoją markę.</i></span></h1>
+                    <h1><span class="l"><i>Strony internetowe,</i></span> <span class="l"><i><span class="grad">które
+                                    wyróżniają</span></i></span> <span class="l"><i>Twoją firmę</i></span></h1>
                     <p class="lead">Projektuję i tworzę nowoczesne strony internetowe dla firm z Białegostoku, Podlasia i całej Polski – łączę wyjątkowy wygląd,
                         intuicyjną obsługę i technologię dopasowaną do potrzeb Twojego biznesu.</p>
                     <div class="ctas"><a class="btn pri" href="#kontakt">Bezpłatna wycena →</a><a class="btn"
@@ -1672,10 +1685,10 @@
                 <div class="rv">
                     <div class="eyebrow">O mnie</div>
                     <h2>Za każdą dobrą stroną stoi <span class="grad">dobry pomysł.</span></h2>
-                    <p class="lead">Nazywam się Wojciech Łoś, jestem studentem, a Webbly to moje osobiste studio
-                        projektowania i tworzenia stron internetowych. Każdą stronę osobiście projektuję, koduję
-                        i nadzoruję – od pierwszej rozmowy po publikację. Rozmawiasz bezpośrednio z osobą, która
-                        odpowiada za Twój projekt, a każda realizacja dostaje moją pełną uwagę.</p>
+                    <p class="lead">Webbly Studio to profesjonalna pracownia projektowania i tworzenia stron internetowych
+                        dla firm. Każdą stronę osobiście projektuję i koduję, dbając o spójny wygląd, czytelną strukturę
+                        i wygodę użytkowania. Od pierwszego kontaktu po publikację rozmawiasz bezpośrednio z osobą, która
+                        odpowiada za Twój projekt, a zakres, wycenę i harmonogram ustalamy przed rozpoczęciem prac.</p>
                     <p class="lead">Z klientami z <a href="/strony-internetowe-bialystok">Białegostoku i okolic</a> mogę
                         spotkać się osobiście, a z firmami z całego województwa podlaskiego i całej Polski współpracuję
                         zdalnie.</p>

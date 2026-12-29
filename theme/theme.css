@@ -19,6 +19,8 @@
     --g: linear-gradient(110deg, #00A8FF, #703BFF 60%, #A855F7);
     /* under text (buttons): the same hues, deep enough for white text – at least 4.5:1 along the whole gradient */
     --g-btn: linear-gradient(110deg, #0074E0, #703BFF 60%, #9C40F2);
+    /* gradient text on phones, tablets and small desktops, where the glows sit right behind it: a lighter violet, at least 3:1 */
+    --g-text: linear-gradient(110deg, #00A8FF, #8F66FF 60%, #AE62F8);
     --on-g: #FFFFFF;
     --glow-o: .35;
 
@@ -102,6 +104,7 @@
     /* the same hues, deep enough for white text on the gradient */
     --g: linear-gradient(110deg, #0A66EE, #6A35F5 60%, #9333EA);
     --g-btn: var(--g);
+    --g-text: var(--g);
     --glow-o: .17;
 
     --t1: #0C1230;
@@ -198,9 +201,16 @@
     --g: var(--g-btn)
 }
 
-/* above the blurred background glows, which would otherwise wash the label out */
+@media (max-width: 1180px) {
+    .grad {
+        --g: var(--g-text)
+    }
+}
+
+/* above the blurred background glows, which would otherwise wash the text out */
 .btn.pri,
-.tab.on {
+.tab.on,
+.final h2 {
     position: relative;
     z-index: 1
 }

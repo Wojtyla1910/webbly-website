@@ -26,27 +26,14 @@
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://webblystudio.pl/poradniki/landing-page-czy-strona-firmowa#webpage","url":"https://webblystudio.pl/poradniki/landing-page-czy-strona-firmowa","name":"Landing page czy strona firmowa? Jak wybrać stronę dla firmy | Webbly","description":"Landing page dla firmy czy strona firmowa z podstronami? Różnice, przykłady sytuacji, możliwość rozbudowy i orientacyjne ceny. Sprawdź, co wybrać.","inLanguage":"pl-PL","isPartOf":{"@id":"https://webblystudio.pl/#website"},"breadcrumb":{"@id":"https://webblystudio.pl/poradniki/landing-page-czy-strona-firmowa#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://webblystudio.pl/img/og-image.jpg","width":1200,"height":630}},{"@type":"Article","@id":"https://webblystudio.pl/poradniki/landing-page-czy-strona-firmowa#article","headline":"Landing page czy strona firmowa? Jak wybrać rodzaj strony dla swojej firmy","description":"Landing page dla firmy czy strona firmowa z podstronami? Różnice, przykłady sytuacji, możliwość rozbudowy i orientacyjne ceny. Sprawdź, co wybrać.","inLanguage":"pl-PL","mainEntityOfPage":{"@id":"https://webblystudio.pl/poradniki/landing-page-czy-strona-firmowa#webpage"},"author":{"@type":"Person","name":"Wojciech Łoś","url":"https://webblystudio.pl/#o-mnie"},"datePublished":"2026-12-10","dateModified":"2026-12-10","publisher":{"@id":"https://webblystudio.pl/#organization"},"image":"https://webblystudio.pl/img/og-image.jpg"},{"@type":"BreadcrumbList","@id":"https://webblystudio.pl/poradniki/landing-page-czy-strona-firmowa#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://webblystudio.pl/"},{"@type":"ListItem","position":2,"name":"Landing page czy strona firmowa","item":"https://webblystudio.pl/poradniki/landing-page-czy-strona-firmowa"}]},{"@type":"Organization","@id":"https://webblystudio.pl/#organization","name":"Webbly","url":"https://webblystudio.pl/"}]}</script>
     <script>document.documentElement.classList.add('js');document.addEventListener('DOMContentLoaded',function(){if(!window.__rvReady)document.documentElement.classList.remove('js')})</script>
+    <link rel="stylesheet" href="/theme/theme.css">
+    <script src="/theme/theme.js"></script>
     <link rel="stylesheet" href="/consent/consent.css">
     <script src="/consent/consent.js"></script>
     <script src="/consent/consent-ui.js" defer></script>
     <style>
         /* design tokens, base styles and shared components copied from index.html */
         :root {
-            --bg: #040612;
-            --bg2: #070B1B;
-            --bg3: #0B1026;
-            --b1: #087BFF;
-            --b2: #00A8FF;
-            --p1: #703BFF;
-            --p2: #A855F7;
-            --cy: #69E6FF;
-            --t1: #F5F7FF;
-            --t2: #A5B0C8;
-            --t3: #75829E;
-            --g: linear-gradient(110deg, #00A8FF, #703BFF 60%, #A855F7);
-            --glass: rgba(16, 22, 48, .55);
-            --bd: rgba(130, 150, 255, .18);
-            color-scheme: dark;
             box-sizing: border-box;
             padding-top: env(safe-area-inset-top, 0px);
             padding-bottom: env(safe-area-inset-bottom, 0px)
@@ -108,7 +95,7 @@
             border-radius: 22px;
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            box-shadow: 0 20px 50px -20px #000, inset 0 1px 0 rgba(255, 255, 255, .08)
+            box-shadow: var(--sh-glass)
         }
 
         .grad {
@@ -155,19 +142,20 @@
             cursor: pointer;
             font-size: 16px;
             color: var(--t1);
-            background: transparent;
+            background: var(--btn-bg);
             transition: transform .2s, box-shadow .3s;
             min-height: 48px
         }
 
         .btn.pri {
             background: var(--g);
+            color: var(--on-g);
             border-color: transparent;
-            box-shadow: 0 10px 30px -8px rgba(112, 59, 255, .6)
+            box-shadow: var(--sh-btn)
         }
 
         .btn:hover {
-            box-shadow: 0 12px 34px -8px rgba(0, 168, 255, .55)
+            box-shadow: var(--sh-btn-hover)
         }
 
         .glow {
@@ -175,7 +163,7 @@
             border-radius: 50%;
             filter: blur(110px);
             pointer-events: none;
-            opacity: .35
+            opacity: var(--glow-o)
         }
 
         /* nav */
@@ -191,11 +179,11 @@
             justify-content: space-between;
             padding: 10px 12px 10px 20px;
             border-radius: 999px;
-            background: rgba(7, 11, 27, .6);
+            background: rgb(var(--float) / var(--nav-sub));
             border: 1px solid var(--bd);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            box-shadow: 0 0 30px -10px rgba(112, 59, 255, .5)
+            box-shadow: var(--sh-nav)
         }
 
         .logo {
@@ -299,7 +287,7 @@
         .card:hover {
             transform: translateY(-8px);
             border-color: rgba(139, 92, 246, .6);
-            box-shadow: 0 30px 60px -25px rgba(112, 59, 255, .7)
+            box-shadow: var(--sh-card-hover)
         }
 
         .ico {
@@ -590,7 +578,7 @@
                 flex-direction: column;
                 padding: 12px;
                 border-radius: 22px;
-                background: rgba(7, 11, 27, .94);
+                background: var(--menu-bg);
                 border: 1px solid var(--bd)
             }
 
@@ -853,9 +841,9 @@
         .dev-bezel {
             padding: 1.8cqw 1.8cqw 2.6cqw;
             border-radius: 1.6cqw;
-            background: linear-gradient(160deg, #1b2244, #090d20);
+            background: var(--dev-bezel);
             border: 1px solid rgba(130, 150, 255, .22);
-            box-shadow: 0 30px 60px -28px #000, 0 0 50px -24px rgba(112, 59, 255, .6), inset 0 1px 0 rgba(255, 255, 255, .08)
+            box-shadow: var(--sh-dev)
         }
 
         .dev-screen {
@@ -889,7 +877,7 @@
             width: 15%;
             margin: 0 auto;
             padding-top: 6.5%;
-            background: linear-gradient(180deg, #151b38, #0b1026);
+            background: var(--dev-neck);
             clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%)
         }
 
@@ -899,9 +887,9 @@
             min-height: 5px;
             margin: 0 auto;
             border-radius: .8cqw .8cqw .4cqw .4cqw;
-            background: linear-gradient(180deg, #1d2449, #0b1026);
+            background: var(--dev-base);
             border: 1px solid rgba(130, 150, 255, .18);
-            box-shadow: 0 14px 24px -10px #000
+            box-shadow: var(--sh-dev-base)
         }
 
         .dev-phone {
@@ -925,9 +913,9 @@
         .dev-phone-body {
             padding: .9cqw;
             border-radius: 3.6cqw;
-            background: linear-gradient(160deg, #222a52, #080b1c);
+            background: var(--dev-phone);
             border: 1px solid rgba(130, 150, 255, .3);
-            box-shadow: -18px 26px 50px -18px rgba(0, 0, 0, .85), 0 0 40px -18px rgba(0, 168, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .1);
+            box-shadow: var(--sh-dev-phone);
             animation: pf-float 7s ease-in-out infinite
         }
 
@@ -1095,13 +1083,13 @@
             border-radius: 18px;
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+            box-shadow: var(--sh-faq);
             transition: border-color .3s, box-shadow .3s
         }
 
         .faq-item.open {
             border-color: rgba(168, 85, 247, .5);
-            box-shadow: 0 24px 50px -30px rgba(112, 59, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .06)
+            box-shadow: var(--sh-faq-open)
         }
 
         .faq-h {
@@ -1253,7 +1241,7 @@
             position: relative;
             overflow: hidden;
             padding: 150px 0 100px;
-            background: radial-gradient(ellipse at 70% 30%, #0B1026, #040612 70%)
+            background: var(--hero-bg)
         }
 
         .lp-grid {
@@ -1489,7 +1477,7 @@
             padding: 24px 26px;
             max-width: 900px;
             border-radius: 18px;
-            border: 1px solid rgba(105, 230, 255, .35);
+            border: 1px solid var(--info-bd);
             background: rgba(8, 123, 255, .08);
             color: var(--t2)
         }
@@ -1679,7 +1667,10 @@
         <div class="links" id="links">
             <a href="/">Strona główna</a><a href="/#uslugi">Usługi</a><a href="#roznice">Różnice</a><a href="#przyklady">Przykłady</a><a href="#faq">FAQ</a><a href="/#kontakt">Kontakt</a>
         </div>
-        <a href="/#kontakt" class="btn pri nav-cta">Zapytaj o wycenę</a>
+        <div class="nav-end">
+            <button class="theme-btn" type="button" data-theme-toggle aria-label="Zmień motyw: jasny lub ciemny"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 119.8 3.5a6.8 6.8 0 0010.7 10.7z"/></svg></button>
+            <a href="/#kontakt" class="btn pri nav-cta">Zapytaj o wycenę</a>
+        </div>
         <button class="menu" id="menu" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="links">☰</button>
     </nav>
     </header>

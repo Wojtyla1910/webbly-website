@@ -26,26 +26,13 @@
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://webblystudio.pl/#organization","name":"Webbly","alternateName":"Webbly Studio","url":"https://webblystudio.pl/","logo":{"@type":"ImageObject","url":"https://webblystudio.pl/img/favicon-192.png","width":192,"height":192},"description":"Projektowanie i tworzenie nowoczesnych stron internetowych dla firm z Białegostoku, województwa podlaskiego i całej Polski.","founder":{"@type":"Person","name":"Wojciech Łoś"},"email":"kontakt@webblystudio.pl","telephone":"+48505845107","contactPoint":{"@type":"ContactPoint","telephone":"+48505845107","contactType":"customer service","availableLanguage":"Polish"},"areaServed":[{"@type":"City","name":"Białystok"},{"@type":"AdministrativeArea","name":"województwo podlaskie"},{"@type":"Country","name":"Polska"}],"knowsAbout":["Tworzenie stron internetowych","Projektowanie stron internetowych","Landing page","Projektowanie UI/UX","Redesign stron internetowych"]},{"@type":"WebSite","@id":"https://webblystudio.pl/#website","url":"https://webblystudio.pl/","name":"Webbly","inLanguage":"pl-PL","publisher":{"@id":"https://webblystudio.pl/#organization"}},{"@type":"WebPage","@id":"https://webblystudio.pl/#webpage","url":"https://webblystudio.pl/","name":"Tworzenie stron internetowych dla firm | Webbly","description":"Projektuję i tworzę strony internetowe dla firm z Białegostoku, Podlasia i całej Polski: strony firmowe, landing page, redesign i strony dla gastronomii.","inLanguage":"pl-PL","isPartOf":{"@id":"https://webblystudio.pl/#website"},"about":{"@id":"https://webblystudio.pl/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://webblystudio.pl/img/og-image.jpg","width":1200,"height":630}}]}</script>
     <script>document.documentElement.classList.add('js');document.addEventListener('DOMContentLoaded',function(){if(!window.__rvReady)document.documentElement.classList.remove('js')})</script>
+    <link rel="stylesheet" href="theme/theme.css">
+    <script src="theme/theme.js"></script>
     <link rel="stylesheet" href="consent/consent.css">
     <script src="consent/consent.js"></script>
     <script src="consent/consent-ui.js" defer></script>
     <style>
         :root {
-            --bg: #040612;
-            --bg2: #070B1B;
-            --bg3: #0B1026;
-            --b1: #087BFF;
-            --b2: #00A8FF;
-            --p1: #703BFF;
-            --p2: #A855F7;
-            --cy: #69E6FF;
-            --t1: #F5F7FF;
-            --t2: #A5B0C8;
-            --t3: #75829E;
-            --g: linear-gradient(110deg, #00A8FF, #703BFF 60%, #A855F7);
-            --glass: rgba(16, 22, 48, .55);
-            --bd: rgba(130, 150, 255, .18);
-            color-scheme: dark;
             box-sizing: border-box;
             padding-top: env(safe-area-inset-top, 0px);
             padding-bottom: env(safe-area-inset-bottom, 0px)
@@ -119,7 +106,7 @@
             border-radius: 22px;
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            box-shadow: 0 20px 50px -20px #000, inset 0 1px 0 rgba(255, 255, 255, .08)
+            box-shadow: var(--sh-glass)
         }
 
         .grad {
@@ -166,19 +153,20 @@
             cursor: pointer;
             font-size: 16px;
             color: var(--t1);
-            background: transparent;
+            background: var(--btn-bg);
             transition: transform .2s, box-shadow .3s;
             min-height: 48px
         }
 
         .btn.pri {
             background: var(--g);
+            color: var(--on-g);
             border-color: transparent;
-            box-shadow: 0 10px 30px -8px rgba(112, 59, 255, .6)
+            box-shadow: var(--sh-btn)
         }
 
         .btn:hover {
-            box-shadow: 0 12px 34px -8px rgba(0, 168, 255, .55)
+            box-shadow: var(--sh-btn-hover)
         }
 
         .glow {
@@ -186,7 +174,7 @@
             border-radius: 50%;
             filter: blur(110px);
             pointer-events: none;
-            opacity: .35
+            opacity: var(--glow-o)
         }
 
         /* nav */
@@ -203,11 +191,11 @@
             gap: 12px;
             padding: 10px 12px 10px 20px;
             border-radius: 999px;
-            background: rgba(7, 11, 27, .5);
+            background: rgb(var(--float) / var(--nav-top));
             border: 1px solid var(--bd);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            box-shadow: 0 0 30px -10px rgba(112, 59, 255, .5);
+            box-shadow: var(--sh-nav);
             transition: padding .3s, background-color .3s, border-color .3s, box-shadow .3s
         }
 
@@ -215,9 +203,9 @@
         nav.scrolled {
             padding-top: 6px;
             padding-bottom: 6px;
-            background: rgba(7, 11, 27, .8);
-            border-color: rgba(130, 150, 255, .26);
-            box-shadow: 0 14px 34px -18px #000, 0 0 30px -12px rgba(112, 59, 255, .5)
+            background: rgb(var(--float) / var(--nav-scrolled));
+            border-color: var(--bd2);
+            box-shadow: var(--sh-nav-scrolled)
         }
 
         .logo {
@@ -361,7 +349,7 @@
             display: none
         }
 
-        @media(max-width:1100px) {
+        @media(max-width:1180px) {
             .links {
                 gap: 2px
             }
@@ -382,6 +370,22 @@
             }
         }
 
+        @media(min-width:961px) and (max-width:1040px) {
+            nav {
+                gap: 6px
+            }
+
+            .links a:not(.btn) {
+                padding: 8px 6px;
+                font-size: 14px
+            }
+
+            .links a:not(.btn)::after {
+                left: 6px;
+                right: 6px
+            }
+        }
+
         .prog {
             position: fixed;
             top: 0;
@@ -399,7 +403,7 @@
             align-items: center;
             padding: 130px 0 70px;
             overflow: hidden;
-            background: radial-gradient(ellipse at 70% 30%, #0B1026, #040612 70%)
+            background: var(--hero-bg)
         }
 
         .hero {
@@ -486,7 +490,7 @@
             width: 9px;
             height: 9px;
             border-radius: 50%;
-            background: #2EE6A6;
+            background: var(--dot);
             box-shadow: 0 0 0 0 rgba(46, 230, 166, .6);
             animation: pu 2s infinite
         }
@@ -509,16 +513,16 @@
         .orb {
             position: absolute;
             border-radius: 50%;
-            background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, .55), rgba(105, 230, 255, .18) 30%, rgba(112, 59, 255, .3) 65%, rgba(8, 123, 255, .12));
-            border: 1px solid rgba(255, 255, 255, .2);
-            box-shadow: inset -10px -14px 40px rgba(112, 59, 255, .4), 0 30px 60px -20px rgba(8, 123, 255, .5);
+            background: var(--orb);
+            border: 1px solid var(--orb-bd);
+            box-shadow: var(--sh-orb);
             animation: fl 7s ease-in-out infinite
         }
 
         .ring {
             position: absolute;
             border-radius: 50%;
-            border: 1px solid rgba(105, 230, 255, .35);
+            border: 1px solid var(--ring1);
             inset: 8%;
             transform: rotateX(70deg) rotateZ(0);
             animation: rot 18s linear infinite
@@ -526,7 +530,7 @@
 
         .ring.r2 {
             inset: 18%;
-            border-color: rgba(168, 85, 247, .45);
+            border-color: var(--ring2);
             animation-duration: 26s;
             animation-direction: reverse
         }
@@ -636,7 +640,7 @@
         .card:hover {
             transform: translateY(-8px);
             border-color: rgba(139, 92, 246, .6);
-            box-shadow: 0 30px 60px -25px rgba(112, 59, 255, .7)
+            box-shadow: var(--sh-card-hover)
         }
 
         .ico {
@@ -850,8 +854,8 @@
             width: 100%;
             padding: 13px 15px;
             border-radius: 12px;
-            border: 1px solid var(--bd);
-            background: rgba(4, 6, 18, .6);
+            border: 1px solid var(--field-bd);
+            background: var(--field);
             color: var(--t1);
             font: inherit;
             font-size: 16px
@@ -867,7 +871,7 @@
         }
 
         .err {
-            color: #ff8aa5;
+            color: var(--bad);
             font-size: 13px;
             min-height: 18px;
             margin-top: 4px
@@ -875,7 +879,7 @@
 
         input[aria-invalid=true],
         textarea[aria-invalid=true] {
-            border-color: #ff5f86
+            border-color: var(--bad-bd)
         }
 
         .hp {
@@ -1042,10 +1046,6 @@
                 order: 1
             }
 
-            .nav-cta {
-                margin-left: auto
-            }
-
             .links {
                 position: absolute;
                 top: calc(100% + 8px);
@@ -1059,9 +1059,9 @@
                 overscroll-behavior: contain;
                 padding: 10px;
                 border-radius: 22px;
-                background: #080C1E;
-                border: 1px solid rgba(130, 150, 255, .26);
-                box-shadow: 0 30px 60px -20px #000, 0 0 40px -18px rgba(112, 59, 255, .6);
+                background: var(--menu-bg);
+                border: 1px solid var(--bd2);
+                box-shadow: var(--sh-menu);
                 opacity: 0;
                 visibility: hidden;
                 transform: translateY(-8px);
@@ -1120,7 +1120,7 @@
                 scroll-margin-top: -58px
             }
 
-            nav > .nav-cta {
+            .nav-end .nav-cta {
                 display: none
             }
 
@@ -1185,7 +1185,7 @@
             display: grid;
             place-items: center;
             padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-            background: rgba(2, 3, 10, .78);
+            background: var(--overlay);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             opacity: 0;
@@ -1240,7 +1240,7 @@
             height: 44px;
             border-radius: 50%;
             border: 1px solid var(--bd);
-            background: rgba(7, 11, 27, .85);
+            background: rgb(var(--float) / .85);
             color: var(--t1);
             font-size: 20px;
             cursor: pointer
@@ -1492,9 +1492,9 @@
         .dev-bezel {
             padding: 1.8cqw 1.8cqw 2.6cqw;
             border-radius: 1.6cqw;
-            background: linear-gradient(160deg, #1b2244, #090d20);
+            background: var(--dev-bezel);
             border: 1px solid rgba(130, 150, 255, .22);
-            box-shadow: 0 30px 60px -28px #000, 0 0 50px -24px rgba(112, 59, 255, .6), inset 0 1px 0 rgba(255, 255, 255, .08)
+            box-shadow: var(--sh-dev)
         }
 
         .dev-screen {
@@ -1528,7 +1528,7 @@
             width: 15%;
             margin: 0 auto;
             padding-top: 6.5%;
-            background: linear-gradient(180deg, #151b38, #0b1026);
+            background: var(--dev-neck);
             clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%)
         }
 
@@ -1538,9 +1538,9 @@
             min-height: 5px;
             margin: 0 auto;
             border-radius: .8cqw .8cqw .4cqw .4cqw;
-            background: linear-gradient(180deg, #1d2449, #0b1026);
+            background: var(--dev-base);
             border: 1px solid rgba(130, 150, 255, .18);
-            box-shadow: 0 14px 24px -10px #000
+            box-shadow: var(--sh-dev-base)
         }
 
         .dev-phone {
@@ -1564,9 +1564,9 @@
         .dev-phone-body {
             padding: .9cqw;
             border-radius: 3.6cqw;
-            background: linear-gradient(160deg, #222a52, #080b1c);
+            background: var(--dev-phone);
             border: 1px solid rgba(130, 150, 255, .3);
-            box-shadow: -18px 26px 50px -18px rgba(0, 0, 0, .85), 0 0 40px -18px rgba(0, 168, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .1);
+            box-shadow: var(--sh-dev-phone);
             animation: pf-float 7s ease-in-out infinite
         }
 
@@ -1690,13 +1690,13 @@
             border-radius: 18px;
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+            box-shadow: var(--sh-faq);
             transition: border-color .3s, box-shadow .3s
         }
 
         .faq-item.open {
             border-color: rgba(168, 85, 247, .5);
-            box-shadow: 0 24px 50px -30px rgba(112, 59, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .06)
+            box-shadow: var(--sh-faq-open)
         }
 
         .faq-h {
@@ -1835,11 +1835,11 @@
 
         /* contact form states (sending / success / error) – colours reused from the existing palette */
         .note.ok {
-            color: #2EE6A6
+            color: var(--ok)
         }
 
         .note.bad {
-            color: #ff8aa5
+            color: var(--bad)
         }
 
         .btn[disabled] {
@@ -1864,7 +1864,10 @@
                 href="#realizacje">Projekty</a><a href="#dlaczego">Dlaczego ja</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a>
             <a href="#kontakt" class="btn pri menu-cta">Bezpłatna wycena</a>
         </div>
-        <a href="#kontakt" class="btn pri nav-cta">Bezpłatna wycena</a>
+        <div class="nav-end">
+            <button class="theme-btn" type="button" data-theme-toggle aria-label="Zmień motyw: jasny lub ciemny"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 119.8 3.5a6.8 6.8 0 0010.7 10.7z"/></svg></button>
+            <a href="#kontakt" class="btn pri nav-cta">Bezpłatna wycena</a>
+        </div>
     </nav>
     <main>
         <section id="start">
@@ -1931,7 +1934,7 @@
                     <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></div><h3>Projektowanie UI/UX</h3><p>Intuicyjne interfejsy, estetyka i wygoda użytkowania.</p><p class="price">wycena indywidualna</p></article>
                     <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7M21 4v5h-5"/></svg></div><h3>Redesign stron</h3><p>Odświeżenie wyglądu i funkcjonalności istniejących witryn.</p><p class="price">od&nbsp;1&nbsp;300&nbsp;zł</p><a class="more" href="/poradniki/redesign-strony-internetowej">Kiedy warto zrobić redesign? →</a></article>
                     <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a3 3 0 006 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"/></svg></div><h3>Strony dla gastronomii</h3><p>Eleganckie strony dla restauracji, kawiarni i lokali usługowych.</p><p class="price">1&nbsp;300&#8288;–&#8288;2&nbsp;600&nbsp;zł</p><a class="more" href="/strony-dla-restauracji">Więcej o stronach dla restauracji →</a></article>
-                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a9 9 0 100-.1M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Domena, hosting i wsparcie</h3><p>Publikacja gotowej strony jest wliczona w cenę projektu. Koszty domeny i hostingu opłacasz osobno u dostawcy. Konfigurację domeny, hostingu i DNS na Twoich kontach oraz wsparcie po publikacji ustalamy indywidualnie.</p><p class="price">wycena indywidualna</p></article>
+                    <article class="glass card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5.5 5.5 0 100 11 5.5 5.5 0 000-11M6.5 7.5h11M12 2c2.2 2.5 2.2 8.5 0 11M12 2c-2.2 2.5-2.2 8.5 0 11M12 13v3M3 16h18v5.5H3zM6.5 18.75h.01M10 18.75h7"/></svg></div><h3>Domena, hosting i wsparcie</h3><p>Publikacja gotowej strony jest wliczona w cenę projektu. Koszty domeny i hostingu opłacasz osobno u dostawcy. Konfigurację domeny, hostingu i DNS na Twoich kontach oraz wsparcie po publikacji ustalamy indywidualnie.</p><p class="price">wycena indywidualna</p></article>
                 </div>
                 <p class="price-note rv">Podane kwoty to orientacyjne widełki cenowe, a nie stała cena każdego projektu.
                     Ostateczna wycena zależy od zakresu, funkcji, złożoności i wymagań – poznasz ją przed rozpoczęciem prac. Co jest w cenie, a co płacisz osobno, opisuję w poradniku <a href="/poradniki/ile-kosztuje-strona-internetowa">ile kosztuje strona internetowa</a>.</p>
@@ -2234,21 +2237,37 @@
             const tsKey = (f.dataset.turnstileSitekey || '').trim(); let tsId = null, tsLoading = null, tsToken = '', tsErr = '', tsWake = null;
             const tsSet = (token, err) => { tsToken = token || ''; tsErr = err || ''; if (tsWake) { const w = tsWake; tsWake = null; w() } };
             const tsReset = () => { tsToken = ''; try { turnstile.reset(tsId) } catch (er) { } };
+            const siteTheme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            let tsTheme = '';
+            const tsRender = () => {
+                tsTheme = siteTheme();
+                tsId = turnstile.render('#ts', {
+                    sitekey: tsKey, theme: tsTheme, appearance: 'always', language: 'pl', action: 'contact',
+                    size: document.getElementById('ts').clientWidth >= 300 ? 'normal' : 'compact', // never overflow narrow phones
+                    'refresh-expired': 'auto', 'refresh-timeout': 'auto', retry: 'auto',
+                    callback: t => tsSet(t),                         // token issued
+                    'expired-callback': () => tsSet(''),             // token expired (≈300 s) – Turnstile refreshes it automatically
+                    'timeout-callback': () => tsSet(''),             // interactive challenge not solved in time – refreshed automatically
+                    'error-callback': code => { tsSet('', String(code || 'error')) } // verification failed (Turnstile retries on its own)
+                })
+            };
+            // Turnstile takes its theme only when rendered, so after a theme switch the widget is replaced and verifies afresh.
+            // Never during a submission: the submit handler calls this again when it has finished.
+            const tsSync = () => {
+                if (busy || tsId === null || tsTheme === siteTheme()) return;
+                const box = document.getElementById('ts'); box.style.minHeight = box.getBoundingClientRect().height + 'px'; // the form must not jump
+                try { turnstile.remove(tsId) } catch (er) { }
+                tsId = null; tsToken = ''; tsErr = '';
+                try { tsRender() } catch (er) { tsLoading = null }   // loadTs() starts over on the next submission
+                setTimeout(() => { box.style.minHeight = '' }, 1500)
+            };
+            let tsTimer = null; document.addEventListener('webbly:theme', () => { clearTimeout(tsTimer); tsTimer = setTimeout(tsSync, 350) }); // quick clicks = one swap
             const loadTs = () => {
                 if (!tsKey || tsLoading) return tsLoading; tsLoading = new Promise((res, rej) => {
                     window.onTsLoad = () => {
-                        try {
-                            tsId = turnstile.render('#ts', {
-                                sitekey: tsKey, theme: 'dark', appearance: 'always', language: 'pl', action: 'contact',
-                                size: document.getElementById('ts').clientWidth >= 300 ? 'normal' : 'compact', // never overflow narrow phones
-                                'refresh-expired': 'auto', 'refresh-timeout': 'auto', retry: 'auto',
-                                callback: t => tsSet(t),                         // token issued
-                                'expired-callback': () => tsSet(''),             // token expired (≈300 s) – Turnstile refreshes it automatically
-                                'timeout-callback': () => tsSet(''),             // interactive challenge not solved in time – refreshed automatically
-                                'error-callback': code => { tsSet('', String(code || 'error')) } // verification failed (Turnstile retries on its own)
-                            }); res()
-                        } catch (er) { rej(er) }
+                        try { tsRender(); res() } catch (er) { rej(er) }
                     };
+                    if (window.turnstile) return window.onTsLoad();   // script already here, only the widget is missing
                     const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTsLoad'; s.async = true; s.defer = true;
                     s.onerror = () => { s.remove(); rej(new Error('turnstile script')) }; document.head.appendChild(s)
                 }); tsLoading.catch(() => { tsLoading = null }); return tsLoading
@@ -2297,7 +2316,7 @@
                     fail(er && er.msg ? er.msg : er && er.name === 'AbortError' ? 'Serwer nie odpowiada.' : 'Nie udało się wysłać wiadomości – sprawdź połączenie z internetem.')
                 } finally {
                     clearTimeout(timer); busy = false; btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = label; f.removeAttribute('aria-busy');
-                    if (tsKey && tsId !== null && window.turnstile) tsReset(); // tokens are single-use → prepare a fresh one
+                    if (tsKey && tsId !== null && window.turnstile) { tsReset(); tsSync() } // tokens are single-use → prepare a fresh one (in the current theme)
                 }
             });
         })();

@@ -1,0 +1,341 @@
+/* Webbly – colour themes. The single source of every theme-dependent colour, used by all pages and by consent.css.
+   theme.js sets data-theme="dark|light" on <html> before the first paint. Without JavaScript the site is dark.
+   To change a colour, edit the token here; pages and components only use var(--…). */
+
+:root {
+    color-scheme: dark;
+
+    /* backgrounds: page, alternate section, raised detail */
+    --bg: #040612;
+    --bg2: #070B1B;
+    --bg3: #0B1026;
+    --hero-bg: radial-gradient(ellipse at 70% 30%, #0B1026, #040612 70%);
+
+    /* brand */
+    --b1: #087BFF;
+    --b2: #00A8FF;
+    --p1: #703BFF;
+    --p2: #A855F7;
+    --g: linear-gradient(110deg, #00A8FF, #703BFF 60%, #A855F7);
+    --on-g: #F5F7FF;
+    --glow-o: .35;
+
+    /* text: headings, body, secondary, accent (links, labels, icons, focus ring) */
+    --t1: #F5F7FF;
+    --t2: #A5B0C8;
+    --t3: #75829E;
+    --cy: #69E6FF;
+
+    /* status */
+    --ok: #2EE6A6;
+    --dot: #2EE6A6;
+    --bad: #ff8aa5;
+    --bad-bd: #ff5f86;
+
+    /* surfaces */
+    --glass: rgba(16, 22, 48, .55);
+    --float: 7 11 27;
+    --nav-top: .5;
+    --nav-scrolled: .8;
+    --nav-sub: .6;
+    --well: 4 6 18;
+    --menu-bg: #080C1E;
+    --sheet: rgba(10, 15, 36, .86);
+    --sheet-solid: rgba(10, 15, 36, .97);
+    --btn-bg: transparent;
+    --field: rgba(4, 6, 18, .6);
+    --dialog: #070B1B;
+    --overlay: rgba(2, 3, 10, .78);
+    --scrim: rgba(2, 3, 10, .72);
+
+    /* borders: default, stronger (floating bars), form fields, accent */
+    --bd: rgba(130, 150, 255, .18);
+    --bd2: rgba(130, 150, 255, .26);
+    --field-bd: var(--bd);
+    --info-bd: rgba(105, 230, 255, .35);
+
+    /* shadows */
+    --sh-glass: 0 20px 50px -20px #000, inset 0 1px 0 rgba(255, 255, 255, .08);
+    --sh-btn: 0 10px 30px -8px rgba(112, 59, 255, .6);
+    --sh-btn-hover: 0 12px 34px -8px rgba(0, 168, 255, .55);
+    --sh-card-hover: 0 30px 60px -25px rgba(112, 59, 255, .7);
+    --sh-nav: 0 0 30px -10px rgba(112, 59, 255, .5);
+    --sh-nav-scrolled: 0 14px 34px -18px #000, 0 0 30px -12px rgba(112, 59, 255, .5);
+    --sh-menu: 0 30px 60px -20px #000, 0 0 40px -18px rgba(112, 59, 255, .6);
+    --sh-faq: inset 0 1px 0 rgba(255, 255, 255, .06);
+    --sh-faq-open: 0 24px 50px -30px rgba(112, 59, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
+    --sh-sheet: 0 30px 70px -25px #000, 0 0 40px -18px rgba(112, 59, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .08);
+    --sh-sheet-phone: 0 6px 18px -8px #000, inset 0 1px 0 rgba(255, 255, 255, .08);
+    --sh-modal: 0 40px 90px -30px #000, 0 0 60px -25px rgba(112, 59, 255, .6);
+
+    /* hero artwork */
+    --orb: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, .55), rgba(105, 230, 255, .18) 30%, rgba(112, 59, 255, .3) 65%, rgba(8, 123, 255, .12));
+    --orb-bd: rgba(255, 255, 255, .2);
+    --sh-orb: inset -10px -14px 40px rgba(112, 59, 255, .4), 0 30px 60px -20px rgba(8, 123, 255, .5);
+    --ring1: rgba(105, 230, 255, .35);
+    --ring2: rgba(168, 85, 247, .45);
+
+    /* device mockups */
+    --dev-bezel: linear-gradient(160deg, #1b2244, #090d20);
+    --dev-neck: linear-gradient(180deg, #151b38, #0b1026);
+    --dev-base: linear-gradient(180deg, #1d2449, #0b1026);
+    --dev-phone: linear-gradient(160deg, #222a52, #080b1c);
+    --sh-dev: 0 30px 60px -28px #000, 0 0 50px -24px rgba(112, 59, 255, .6), inset 0 1px 0 rgba(255, 255, 255, .08);
+    --sh-dev-base: 0 14px 24px -10px #000;
+    --sh-dev-phone: -18px 26px 50px -18px rgba(0, 0, 0, .85), 0 0 40px -18px rgba(0, 168, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .1);
+
+    /* cookie settings switch */
+    --track: rgba(117, 130, 158, .28);
+    --knob: #F5F7FF
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --bg: #F5F7FD;
+    --bg2: #EBEFFA;
+    --bg3: #FFFFFF;
+    --hero-bg: radial-gradient(ellipse at 72% 28%, #E3E8FF, #EEF2FE 42%, #F5F7FD 76%);
+
+    /* the same hues, deep enough for white text on the gradient */
+    --g: linear-gradient(110deg, #0A66EE, #6A35F5 60%, #9333EA);
+    --on-g: #FFFFFF;
+    --glow-o: .17;
+
+    --t1: #0C1230;
+    --t2: #47526F;
+    --t3: #5A6584;
+    --cy: #0B55D0;
+
+    --ok: #08734F;
+    --dot: #10B981;
+    --bad: #C01F4B;
+    --bad-bd: #D92D5B;
+
+    --glass: rgba(255, 255, 255, .74);
+    --float: 255 255 255;
+    /* the light bar is denser, so its links stay readable over dark photos and screenshots */
+    --nav-top: .62;
+    --nav-scrolled: .88;
+    --nav-sub: .88;
+    --well: 214 222 245;
+    --menu-bg: #FBFCFF;
+    --sheet: rgba(252, 253, 255, .9);
+    --sheet-solid: rgba(252, 253, 255, .98);
+    --btn-bg: rgba(255, 255, 255, .66);
+    --field: #FCFDFF;
+    --dialog: #F8FAFF;
+    --overlay: rgba(22, 30, 66, .55);
+    --scrim: rgba(22, 30, 66, .5);
+
+    --bd: rgba(52, 72, 150, .16);
+    --bd2: rgba(52, 72, 150, .22);
+    --field-bd: #8791B3;
+    --info-bd: rgba(11, 85, 208, .32);
+
+    --sh-glass: 0 1px 2px rgba(28, 40, 96, .05), 0 22px 44px -26px rgba(28, 40, 110, .34), inset 0 1px 0 #fff;
+    --sh-btn: 0 10px 24px -10px rgba(88, 48, 220, .55);
+    --sh-btn-hover: 0 14px 28px -12px rgba(10, 102, 238, .5);
+    --sh-card-hover: 0 2px 4px rgba(28, 40, 96, .05), 0 32px 56px -28px rgba(88, 48, 220, .5), inset 0 1px 0 #fff;
+    --sh-nav: 0 1px 2px rgba(28, 40, 96, .04), 0 14px 34px -20px rgba(40, 50, 140, .4);
+    --sh-nav-scrolled: 0 1px 2px rgba(28, 40, 96, .06), 0 18px 36px -20px rgba(28, 40, 110, .5);
+    --sh-menu: 0 2px 6px rgba(28, 40, 96, .06), 0 34px 60px -24px rgba(28, 40, 110, .5);
+    --sh-faq: 0 1px 2px rgba(28, 40, 96, .04), inset 0 1px 0 #fff;
+    --sh-faq-open: 0 24px 44px -30px rgba(88, 48, 220, .5), inset 0 1px 0 #fff;
+    --sh-sheet: 0 2px 6px rgba(28, 40, 96, .06), 0 30px 64px -24px rgba(28, 40, 110, .5), inset 0 1px 0 #fff;
+    --sh-sheet-phone: 0 1px 3px rgba(28, 40, 96, .08), 0 14px 28px -14px rgba(28, 40, 110, .45), inset 0 1px 0 #fff;
+    --sh-modal: 0 40px 90px -34px rgba(20, 28, 80, .6);
+
+    --orb: radial-gradient(circle at 30% 28%, #fff, rgba(190, 220, 255, .85) 26%, rgba(140, 118, 255, .62) 66%, rgba(72, 140, 255, .5));
+    --orb-bd: rgba(255, 255, 255, .9);
+    --sh-orb: inset -10px -14px 40px rgba(112, 59, 255, .26), 0 34px 60px -26px rgba(60, 70, 210, .55);
+    --ring1: rgba(10, 102, 238, .34);
+    --ring2: rgba(147, 51, 234, .34);
+
+    /* a graphite screen on a silver stand */
+    --dev-bezel: linear-gradient(160deg, #2B3356, #141A33);
+    --dev-neck: linear-gradient(180deg, #A9B3CF, #D3DAEC);
+    --dev-base: linear-gradient(180deg, #E3E8F5, #B4BDD8);
+    --dev-phone: linear-gradient(160deg, #303960, #141A33);
+    --sh-dev: 0 30px 50px -30px rgba(28, 40, 110, .6), inset 0 1px 0 rgba(255, 255, 255, .16);
+    --sh-dev-base: 0 14px 22px -12px rgba(28, 40, 110, .5);
+    --sh-dev-phone: -14px 24px 40px -20px rgba(20, 28, 80, .6), inset 0 1px 0 rgba(255, 255, 255, .16);
+
+    --track: #7E89AB;
+    --knob: #FFFFFF
+}
+
+/* the dark logo file has white lettering with a glow; on light surfaces the navy lettering variant is shown */
+:root[data-theme="light"] .logo img {
+    content: url(../img/logo-light-640.webp)
+}
+
+/* the coloured glows of the hero fade out before the next section instead of ending in a visible edge */
+:root[data-theme="light"] :is(#start, .lp-hero, header.hero)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 220px;
+    background: linear-gradient(rgba(245, 247, 253, 0), var(--bg));
+    pointer-events: none
+}
+
+:root[data-theme="light"] :is(#start, .lp-hero, header.hero) > .wrap {
+    position: relative;
+    z-index: 1
+}
+
+/* the project preview lies on a dark overlay, so it needs an opaque light surface */
+:root[data-theme="light"] .md {
+    background: var(--dialog)
+}
+
+/* ---------- theme button ---------- */
+.nav-end {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto
+}
+
+/* small desktops: a tighter bar on the subpages, so the links, the button and the CTA stay in one row
+   (the homepage bar has its own, equal rules) */
+@media (min-width: 961px) and (max-width: 1180px) {
+    nav .links {
+        gap: 2px
+    }
+
+    nav .links a {
+        padding: 8px 9px;
+        font-size: 14.5px;
+        white-space: nowrap
+    }
+
+    nav .nav-end .nav-cta {
+        padding: 10px 16px;
+        font-size: 15px;
+        white-space: nowrap
+    }
+}
+
+@media (min-width: 961px) and (max-width: 1040px) {
+    nav .logo img {
+        --lh: 50px
+    }
+
+    nav .links {
+        gap: 0
+    }
+
+    nav .links a {
+        padding: 8px 7px;
+        font-size: 14px
+    }
+
+    nav .nav-end {
+        gap: 8px
+    }
+
+    nav .nav-end .nav-cta {
+        padding: 10px 14px;
+        font-size: 14px
+    }
+}
+
+@media (max-width: 960px) {
+    /* the button sits next to the hamburger */
+    nav > .nav-end {
+        margin-left: auto
+    }
+
+    .nav-end + .menu {
+        margin-left: 10px
+    }
+}
+
+@media (max-width: 340px) {
+    /* room for the logo, the theme button and the hamburger in one row */
+    nav .logo img {
+        --lh: 45px
+    }
+}
+
+.theme-btn {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--bd);
+    background: rgba(112, 59, 255, .1);
+    color: var(--t1);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .2s, border-color .2s
+}
+
+.theme-btn:hover {
+    background: rgba(112, 59, 255, .22);
+    border-color: rgba(168, 85, 247, .5)
+}
+
+.theme-btn:focus-visible {
+    outline: 2px solid var(--cy);
+    outline-offset: 3px;
+    border-radius: 50%
+}
+
+/* both icons share one grid cell; the icon shows the theme that the button switches to */
+.theme-btn svg {
+    grid-area: 1 / 1;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: opacity .25s, transform .45s cubic-bezier(.2, .8, .2, 1)
+}
+
+.theme-btn .i-moon,
+:root[data-theme="light"] .theme-btn .i-sun {
+    opacity: 0;
+    transform: rotate(-60deg) scale(.6)
+}
+
+:root[data-theme="light"] .theme-btn .i-moon {
+    opacity: 1;
+    transform: none
+}
+
+/* the button needs JavaScript */
+:root:not([data-theme]) .theme-btn {
+    display: none
+}
+
+/* ---------- switching: one short cross-fade of the whole page (theme.js), so no element changes on its own ---------- */
+:root.theme-switching *:not(.theme-btn svg),
+:root.theme-switching *::before,
+:root.theme-switching *::after {
+    transition: none !important
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: .3s
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-btn,
+    .theme-btn svg {
+        transition: none
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none
+    }
+}

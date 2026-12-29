@@ -246,6 +246,10 @@
 
     w.CookieConsent = api;
 
+    // Set before the first paint, so the room reserved for the phone banner (consent.css) causes no layout shift.
+    // consent-ui.js removes the class together with the banner.
+    if (api.shouldShowBanner()) d.documentElement.classList.add('cc-pending');
+
     // Keep several open tabs in sync (decision made / withdrawn in another tab).
     w.addEventListener('storage', function (e) {
         if (e.key !== CONFIG.storageKey) return;

@@ -163,11 +163,13 @@
     var lastFocus = null;
 
     function showBanner() {
+        d.documentElement.classList.add('cc-pending');
         banner.hidden = false;
         // next frame → CSS transition runs
         requestAnimationFrame(function () { requestAnimationFrame(function () { banner.classList.add('cc-in'); }); });
     }
     function hideBanner() {
+        d.documentElement.classList.remove('cc-pending');
         banner.classList.remove('cc-in');
         var done = function () { if (!banner.classList.contains('cc-in')) banner.hidden = true; };
         banner.addEventListener('transitionend', done, { once: true });

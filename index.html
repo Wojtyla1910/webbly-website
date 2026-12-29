@@ -59,7 +59,19 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 90px
+            /* keeps anchors and focused elements clear of the fixed top bar */
+            scroll-padding-top: calc(90px + env(safe-area-inset-top, 0px))
+        }
+
+        /* sections have their own large top padding, so an anchor jump may tuck part of it under the bar:
+           the section heading ends up about 30px below the navigation instead of far down the screen */
+        main > section[id] {
+            scroll-margin-top: -90px
+        }
+
+        /* Safari would otherwise stop short of the very top of the page */
+        main > #start {
+            scroll-margin-top: 0
         }
 
         body {
@@ -188,13 +200,24 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
             padding: 10px 12px 10px 20px;
             border-radius: 999px;
-            background: rgba(7, 11, 27, .6);
+            background: rgba(7, 11, 27, .5);
             border: 1px solid var(--bd);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            box-shadow: 0 0 30px -10px rgba(112, 59, 255, .5)
+            box-shadow: 0 0 30px -10px rgba(112, 59, 255, .5);
+            transition: padding .3s, background-color .3s, border-color .3s, box-shadow .3s
+        }
+
+        /* page scrolled: slightly slimmer and more opaque, so the links stay readable over the content */
+        nav.scrolled {
+            padding-top: 6px;
+            padding-bottom: 6px;
+            background: rgba(7, 11, 27, .8);
+            border-color: rgba(130, 150, 255, .26);
+            box-shadow: 0 14px 34px -18px #000, 0 0 30px -12px rgba(112, 59, 255, .5)
         }
 
         .logo {
@@ -216,35 +239,147 @@
             gap: 4px
         }
 
-        .links a {
+        .links a:not(.btn) {
+            position: relative;
             padding: 8px 14px;
             border-radius: 999px;
             color: var(--t2);
             font-size: 15px;
-            transition: .2s
+            white-space: nowrap;
+            transition: color .2s, background-color .2s
         }
 
-        .links a:hover,
-        .links a.on {
+        .links a:not(.btn):hover {
             color: var(--t1);
-            background: rgba(112, 59, 255, .18)
+            background: rgba(112, 59, 255, .12)
+        }
+
+        /* current section */
+        .links a[aria-current] {
+            color: var(--t1);
+            background: rgba(112, 59, 255, .24)
+        }
+
+        .links a:not(.btn)::after {
+            content: "";
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 4px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--g);
+            transform: scaleX(0);
+            transition: transform .3s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .links a[aria-current]::after {
+            transform: none
         }
 
         .menu {
             display: none;
-            background: none;
+            flex: 0 0 auto;
+            place-items: center;
+            padding: 0;
+            background: rgba(112, 59, 255, .12);
             border: 1px solid var(--bd);
             color: var(--t1);
             width: 46px;
             height: 46px;
             border-radius: 50%;
-            font-size: 20px;
-            cursor: pointer
+            cursor: pointer;
+            transition: background-color .2s, border-color .2s
+        }
+
+        .menu:hover,
+        .menu[aria-expanded="true"] {
+            background: rgba(112, 59, 255, .28);
+            border-color: rgba(168, 85, 247, .5)
+        }
+
+        .menu:focus-visible {
+            border-radius: 50%
+        }
+
+        /* hamburger lines, turned into a cross when the menu is open */
+        .menu span,
+        .menu span::before,
+        .menu span::after {
+            display: block;
+            width: 18px;
+            height: 2px;
+            border-radius: 2px;
+            background: currentColor;
+            transition: transform .3s, background-color .2s
+        }
+
+        .menu span {
+            position: relative
+        }
+
+        .menu span::before,
+        .menu span::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0
+        }
+
+        .menu span::before {
+            transform: translateY(-6px)
+        }
+
+        .menu span::after {
+            transform: translateY(6px)
+        }
+
+        .menu[aria-expanded="true"] span {
+            background: transparent
+        }
+
+        .menu[aria-expanded="true"] span::before {
+            background: var(--t1);
+            transform: rotate(45deg)
+        }
+
+        .menu[aria-expanded="true"] span::after {
+            background: var(--t1);
+            transform: rotate(-45deg)
         }
 
         .nav-cta {
+            flex: 0 0 auto;
             padding: 10px 20px;
-            min-height: 44px
+            min-height: 44px;
+            line-height: 1.4;
+            white-space: nowrap
+        }
+
+        /* the same CTA inside the phone menu, where the bar has no room for it */
+        .links .menu-cta {
+            display: none
+        }
+
+        @media(max-width:1100px) {
+            .links {
+                gap: 2px
+            }
+
+            .links a:not(.btn) {
+                padding: 8px 9px;
+                font-size: 14.5px
+            }
+
+            .nav-cta {
+                padding: 10px 16px;
+                font-size: 15px
+            }
+
+            .links a:not(.btn)::after {
+                left: 9px;
+                right: 9px
+            }
         }
 
         .prog {
@@ -902,39 +1037,97 @@
         }
 
         @media(max-width:960px) {
-            .links {
-                display: none;
-                position: absolute;
-                top: 64px;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                padding: 12px;
-                border-radius: 22px;
-                background: rgba(7, 11, 27, .94);
-                border: 1px solid var(--bd)
-            }
-
-            .links.open {
-                display: flex
-            }
-
             .menu {
-                display: block
+                display: grid;
+                order: 1
             }
 
             .nav-cta {
-                display: none
+                margin-left: auto
             }
 
-            .links a {
-                padding: 14px 16px
+            .links {
+                position: absolute;
+                top: calc(100% + 8px);
+                left: -1px;
+                right: -1px;
+                flex-direction: column;
+                gap: 2px;
+                max-height: calc(100vh - 110px);
+                max-height: calc(100svh - 110px - env(safe-area-inset-top, 0px));
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                padding: 10px;
+                border-radius: 22px;
+                background: #080C1E;
+                border: 1px solid rgba(130, 150, 255, .26);
+                box-shadow: 0 30px 60px -20px #000, 0 0 40px -18px rgba(112, 59, 255, .6);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-8px);
+                transition: opacity .2s, transform .25s, visibility 0s .25s
+            }
+
+            .links.open {
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                transition: opacity .2s, transform .25s
+            }
+
+            .links a:not(.btn) {
+                flex: 0 0 auto;
+                padding: 11px 16px;
+                border-radius: 14px;
+                font-size: 16px
+            }
+
+            /* in the list the indicator is a vertical bar on the left */
+            .links a:not(.btn)::after {
+                left: 5px;
+                right: auto;
+                top: 14px;
+                bottom: 14px;
+                width: 3px;
+                height: auto;
+                background: linear-gradient(var(--b2), var(--p2));
+                transform: scaleY(0)
+            }
+
+            .links a[aria-current]::after {
+                transform: none
+            }
+
+            .links a:focus-visible {
+                outline-offset: -2px
+            }
+        }
+
+        /* phones held sideways: two columns, so the whole menu fits a low screen */
+        @media(max-width:960px) and (max-height:480px) {
+            .links {
+                display: grid;
+                grid-template-columns: 1fr 1fr
             }
         }
 
         @media(max-width:640px) {
             section {
                 padding: 76px 0
+            }
+
+            main > section[id] {
+                scroll-margin-top: -58px
+            }
+
+            nav > .nav-cta {
+                display: none
+            }
+
+            .links .menu-cta {
+                display: inline-flex;
+                flex: 0 0 auto;
+                margin-top: 8px
             }
 
             .grid3,
@@ -1097,6 +1290,32 @@
 
             .logo {
                 font-size: 17px
+            }
+        }
+
+        /* very small phones (visible height below about 620px): tighter hero spacing, so the main CTA keeps a clear margin
+           above the bottom edge. Each clamp() is 0 on taller screens. svh does not change while the browser toolbar
+           collapses, so nothing jumps during scrolling (a max-height query would). */
+        @media(max-width:400px) {
+            .hero p.lead {
+                margin-top: calc(26px - clamp(0px, 620px - 100svh, 10px));
+                margin-bottom: calc(32px - clamp(0px, 620px - 100svh, 12px))
+            }
+
+            /* until the cookie decision the banner takes part of the screen: slightly smaller text as well */
+            html.cc-pending h1 {
+                font-size: calc(clamp(28px, 9vw, 40px) - clamp(0px, 620px - 100svh, 3px))
+            }
+
+            html.cc-pending .hero p.lead {
+                margin-top: calc(26px - clamp(0px, 620px - 100svh, 16px));
+                margin-bottom: calc(32px - clamp(0px, 620px - 100svh, 20px));
+                font-size: calc(17px - clamp(0px, 620px - 100svh, 2.5px));
+                line-height: calc(1.6em - clamp(0px, 620px - 100svh, 3px))
+            }
+
+            html.cc-pending .hero .ctas .btn {
+                padding-block: calc(14px - clamp(0px, 620px - 100svh, 4px))
             }
         }
 
@@ -1639,12 +1858,13 @@
     <div id="cur" aria-hidden="true"></div>
     <nav aria-label="Nawigacja główna">
         <a href="#start" class="logo" aria-label="Webbly – strona główna"><picture><source srcset="img/kigi-640.webp" type="image/webp"><img src="kigi.png" alt="" width="1520" height="434" decoding="async" fetchpriority="high"></picture></a>
+        <button class="menu" id="menu" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="links"><span aria-hidden="true"></span></button>
         <div class="links" id="links">
             <a href="#start">Start</a><a href="#o-mnie">O mnie</a><a href="#uslugi">Usługi</a><a
-                href="#realizacje">Projekty</a><a href="#dlaczego">Dlaczego ja?</a><a href="#kontakt">Kontakt</a>
+                href="#realizacje">Projekty</a><a href="#dlaczego">Dlaczego ja</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a>
+            <a href="#kontakt" class="btn pri menu-cta">Bezpłatna wycena</a>
         </div>
-        <a href="#kontakt" class="btn pri nav-cta">Porozmawiajmy</a>
-        <button class="menu" id="menu" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="links">☰</button>
+        <a href="#kontakt" class="btn pri nav-cta">Bezpłatna wycena</a>
     </nav>
     <main>
         <section id="start">
@@ -1964,16 +2184,32 @@
         const io = 'IntersectionObserver' in window && !matchMedia('(min-height:1600px)').matches ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15 }) : null;
         document.querySelectorAll('.rv').forEach((el, i) => { if (!io) { el.classList.add('in'); return } el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el) });
         window.__rvReady = true;
-        // nav active
-        const secs = [...document.querySelectorAll('.links a')], map = new Map(secs.map(a => [a.getAttribute('href').slice(1), a]));
-        const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { secs.forEach(a => a.classList.remove('on')); const a = map.get(e.target.id); a && a.classList.add('on') } }), { rootMargin: '-45% 0px -50% 0px' });
-        ['start', 'o-mnie', 'uslugi', 'realizacje', 'dlaczego', 'kontakt'].forEach(id => so.observe(document.getElementById(id)));
-        // mobile menu
-        const mb = $('#menu'), lk = $('#links');
+        // nav: bar style after scrolling + active section
+        // the current section is the one under a line at 40% of the screen height (lower if anchor jumps stop lower,
+        // e.g. below the cookie banner); a section without its own link ("Współpraca", the closing banner) highlights nothing
+        const nav = $('nav'), mb = $('#menu'), lk = $('#links');
+        const spy = [...lk.querySelectorAll('a:not(.btn)')].map(a => ({ a, sec: $(a.getAttribute('href')) }));
+        let navTick = false;
+        const syncNav = () => {
+            navTick = false;
+            const h = document.documentElement, line = Math.max(h.clientHeight * .4, parseFloat(getComputedStyle(h).scrollPaddingTop) || 0);
+            spy.forEach(({ a, sec }) => {
+                const r = sec.getBoundingClientRect(), on = r.top <= line && r.bottom > line;
+                if (!on) a.removeAttribute('aria-current'); else if (!a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'location')
+            });
+            nav.classList.toggle('scrolled', scrollY > 24)
+        };
+        const queueNav = () => { if (!navTick) { navTick = true; requestAnimationFrame(syncNav) } };
+        addEventListener('scroll', queueNav, { passive: true }); addEventListener('resize', queueNav); addEventListener('load', queueNav);
+        syncNav();
+        // mobile menu (closes after choosing a link, on Escape, on a tap outside, when focus leaves it and on the desktop layout)
         const setMenu = o => { lk.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Zamknij menu' : 'Otwórz menu') };
-        mb.onclick = () => { const o = !lk.classList.contains('open'); setMenu(o); if (o) lk.querySelector('a').focus() }; // links precede the button in the DOM, so move focus into the opened menu
-        lk.onclick = e => { if (e.target.tagName === 'A') setMenu(false) };
+        mb.onclick = () => setMenu(!lk.classList.contains('open'));
+        nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false) });
+        nav.addEventListener('focusout', e => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false) });
+        addEventListener('pointerdown', e => { if (!nav.contains(e.target)) setMenu(false) });
         addEventListener('keydown', e => { if (e.key === 'Escape' && lk.classList.contains('open')) { setMenu(false); mb.focus() } });
+        matchMedia('(min-width:961px)').addEventListener('change', () => setMenu(false));
         // progress + cursor light + parallax
         addEventListener('scroll', () => { const h = document.documentElement; $('#prog').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%' }, { passive: true });
         const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;

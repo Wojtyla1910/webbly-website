@@ -543,6 +543,11 @@ html.cc-lock body {
 }
 
 /* ---------- responsive ---------- */
+/* an open hamburger menu goes above the banner; the banner is back as soon as the menu is closed */
+nav:has(.links.open) {
+    z-index: 96
+}
+
 @media (max-width: 960px) {
     .cc-banner__in {
         grid-template-columns: auto 1fr;
@@ -566,18 +571,34 @@ html.cc-lock body {
     }
 }
 
-@media (max-width: 640px) {
-    /* Phones: compact banner at the top. At the bottom it covered the main CTA of the homepage hero,
-       especially with the browser toolbar visible. The :has() selector overrides the badge offset above. */
+@media (max-width: 640px), (max-width: 960px) and (max-height: 480px) {
+    /* Phones (also held sideways): compact banner right below the fixed navigation bar (12px + 68px), so the logo
+       and the menu button stay usable. At the bottom it covered the main CTA of the homepage hero, especially with
+       the browser toolbar visible. The :has() selector overrides the badge offset above. */
     .cc-banner,
     html:has(#nl-badge-frame) .cc-banner {
-        top: calc(8px + env(safe-area-inset-top, 0px));
+        top: calc(88px + env(safe-area-inset-top, 0px));
         bottom: auto;
         width: calc(100% - 16px)
     }
 
     .cc-banner:not(.cc-in) {
-        transform: translate(-50%, -24px)
+        transform: translate(-50%, -8px)
+    }
+
+    /* until the visitor decides: the page starts lower, so the banner does not cover the main heading,
+       and anchor links stop below the banner */
+    html.cc-pending main > :first-child > .wrap {
+        margin-top: 92px
+    }
+
+    /* privacy policy: its heading sits higher than on the other pages */
+    html.cc-pending main > header.hero > .wrap {
+        margin-top: 112px
+    }
+
+    html.cc-pending {
+        scroll-padding-top: calc(266px + env(safe-area-inset-top, 0px))
     }
 
     .cc-banner__in {
@@ -587,7 +608,7 @@ html.cc-lock body {
         border-radius: 18px;
         background: rgba(10, 15, 36, .97);
         box-shadow: 0 6px 18px -8px #000, inset 0 1px 0 rgba(255, 255, 255, .08);
-        max-height: calc(100svh - 120px);
+        max-height: calc(100svh - 104px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
         overflow-y: auto
     }
 

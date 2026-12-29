@@ -1842,8 +1842,10 @@
             color: var(--bad)
         }
 
+        /* muted, not faded: "Wysyłanie…" stays readable */
         .btn[disabled] {
-            opacity: .7;
+            filter: saturate(.55);
+            box-shadow: none;
             cursor: progress
         }
 

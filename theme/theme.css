@@ -17,7 +17,9 @@
     --p1: #703BFF;
     --p2: #A855F7;
     --g: linear-gradient(110deg, #00A8FF, #703BFF 60%, #A855F7);
-    --on-g: #F5F7FF;
+    /* under text (buttons): the same hues, deep enough for white text – at least 4.5:1 along the whole gradient */
+    --g-btn: linear-gradient(110deg, #0074E0, #703BFF 60%, #9C40F2);
+    --on-g: #FFFFFF;
     --glow-o: .35;
 
     /* text: headings, body, secondary, accent (links, labels, icons, focus ring) */
@@ -99,7 +101,7 @@
 
     /* the same hues, deep enough for white text on the gradient */
     --g: linear-gradient(110deg, #0A66EE, #6A35F5 60%, #9333EA);
-    --on-g: #FFFFFF;
+    --g-btn: var(--g);
     --glow-o: .17;
 
     --t1: #0C1230;
@@ -188,6 +190,19 @@
 /* the project preview lies on a dark overlay, so it needs an opaque light surface */
 :root[data-theme="light"] .md {
     background: var(--dialog)
+}
+
+/* controls with text on the gradient use its deeper version; headings and decorations keep --g */
+.btn,
+.tab.on {
+    --g: var(--g-btn)
+}
+
+/* above the blurred background glows, which would otherwise wash the label out */
+.btn.pri,
+.tab.on {
+    position: relative;
+    z-index: 1
 }
 
 /* ---------- theme button ---------- */
